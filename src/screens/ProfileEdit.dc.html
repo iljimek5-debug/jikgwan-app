@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>프로필 수정</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&amp;display=swap">
+<style>
+body{margin:0;overflow:hidden}
+*{scrollbar-width:none}*::-webkit-scrollbar{display:none}
+main{overflow-x:hidden}
+a{color:inherit;text-decoration:none}a:hover{color:inherit}
+button{font:inherit;cursor:pointer}
+input{font:inherit}
+</style>
+</helmet>
+<div style="width:390px;height:844px;box-sizing:border-box;display:flex;flex-direction:column;background:#F3F5F8;font-family:'Noto Sans KR',sans-serif;color:#111A2E;overflow:hidden;position:relative">
+<header style="flex:none;height:56px;display:flex;align-items:center;gap:4px;padding:0 16px;background:#FFFFFF;border-bottom:1px solid #E2E6EE"><a href="My.dc.html" aria-label="뒤로" style="width:44px;height:44px;display:flex;align-items:center;justify-content:center;margin-left:-10px"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a><h1 style="margin:0;font-size:18px;font-weight:700;flex:1">프로필 수정</h1><a href="My.dc.html" style="min-height:44px;display:flex;align-items:center;padding:0 4px;font-size:15px;font-weight:700;color:#001538">저장</a></header>
+<main style="flex:1;overflow-y:auto;padding:16px 20px 32px;display:flex;flex-direction:column;gap:20px">
+<div style="display:flex;flex-direction:column;align-items:center;gap:8px"><span aria-hidden="true" style="flex:none;width:88px;height:88px;border-radius:44px;background:#C9D1DD;display:flex;align-items:flex-end;justify-content:center;overflow:hidden"><svg viewBox="0 0 24 24" width="72" height="72" aria-hidden="true"><circle cx="12" cy="9" r="4.2" fill="#FFFFFF"/><path d="M3.5 22c.6-4.6 4.1-7.4 8.5-7.4s7.9 2.8 8.5 7.4z" fill="#FFFFFF"/></svg></span><button type="button" style="min-height:36px;padding:0 14px;border-radius:999px;border:1px solid #E2E6EE;background:#FFFFFF;color:#111A2E;font-size:13px;font-weight:700">사진 변경</button></div><div style="display:flex;flex-direction:column;gap:6px"><label for="pn" style="font-size:13px;font-weight:700">닉네임</label><input id="pn" value="상암직관러" style="height:48px;border:1px solid #E2E6EE;border-radius:12px;padding:0 14px;font-size:15px;background:#FFFFFF"></div><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px"><div style="display:flex;flex-direction:column;gap:6px"><label for="pa" style="font-size:13px;font-weight:700">나이</label><select id="pa" value="{{age}}" onChange="{{onAge}}" style="height:48px;border:1px solid #E2E6EE;border-radius:12px;padding:0 14px;font-size:15px;background:#FFFFFF;color:#111A2E;font-family:inherit;width:100%"><option value="14">14세</option><option value="15">15세</option><option value="16">16세</option><option value="17">17세</option><option value="18">18세</option><option value="19">19세</option><option value="20">20세</option><option value="21">21세</option><option value="22">22세</option><option value="23">23세</option><option value="24">24세</option><option value="25">25세</option><option value="26">26세</option><option value="27">27세</option><option value="28">28세</option><option value="29">29세</option><option value="30">30세</option><option value="31">31세</option><option value="32">32세</option><option value="33">33세</option><option value="34">34세</option><option value="35">35세</option><option value="36">36세</option><option value="37">37세</option><option value="38">38세</option><option value="39">39세</option><option value="40">40세</option><option value="41">41세</option><option value="42">42세</option><option value="43">43세</option><option value="44">44세</option><option value="45">45세</option><option value="46">46세</option><option value="47">47세</option><option value="48">48세</option><option value="49">49세</option><option value="50">50세</option><option value="51">51세</option><option value="52">52세</option><option value="53">53세</option><option value="54">54세</option><option value="55">55세</option><option value="56">56세</option><option value="57">57세</option><option value="58">58세</option><option value="59">59세</option><option value="60">60세</option><option value="61">61세</option><option value="62">62세</option><option value="63">63세</option><option value="64">64세</option><option value="65">65세</option><option value="66">66세</option><option value="67">67세</option><option value="68">68세</option><option value="69">69세</option><option value="70">70세</option><option value="71">71세</option><option value="72">72세</option><option value="73">73세</option><option value="74">74세</option><option value="75">75세</option><option value="76">76세</option><option value="77">77세</option><option value="78">78세</option><option value="79">79세</option><option value="80">80세</option><option value="81">81세</option><option value="82">82세</option><option value="83">83세</option><option value="84">84세</option><option value="85">85세</option><option value="86">86세</option><option value="87">87세</option><option value="88">88세</option><option value="89">89세</option><option value="90">90세</option><option value="91">91세</option><option value="92">92세</option><option value="93">93세</option><option value="94">94세</option><option value="95">95세</option><option value="96">96세</option><option value="97">97세</option><option value="98">98세</option><option value="99">99세</option></select></div><div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:13px;font-weight:700">성별</span><div role="radiogroup" aria-label="성별" style="display:flex;gap:6px"><sc-for list="{{genders}}" as="g" hint-placeholder-count="2"><button type="button" role="radio" aria-checked="{{g.on}}" onClick="{{g.pick}}" style="{{g.box}}">{{g.label}}</button></sc-for></div></div></div><span style="font-size:12px;color:#5B6475;margin-top:-6px">나이와 성별은 동행 모집 조건(연령대·성별)을 확인할 때 쓰여요.</span><div style="display:flex;flex-direction:column;gap:6px"><label for="pb" style="font-size:13px;font-weight:700">소개글</label><textarea id="pb" rows="3" style="border:1px solid #E2E6EE;border-radius:12px;padding:12px 14px;font:inherit;font-size:15px;line-height:1.6;background:#FFFFFF;resize:none">N석 단골. 응원가 다 외움. 경기 끝나고 국밥 필수.</textarea></div><div style="display:flex;flex-direction:column;gap:8px"><span style="font-size:13px;font-weight:700">응원 · 직관 유형</span><a href="#" style="display:flex;align-items:center;justify-content:space-between;min-height:52px;padding:0 14px;border:1px solid #E2E6EE;border-radius:12px;background:#FFFFFF"><span style="font-size:15px">응원팀</span><span style="display:flex;align-items:center;gap:4px;font-size:13px;color:#5B6475">서울<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span></a><a href="Style.dc.html" style="display:flex;align-items:center;justify-content:space-between;min-height:52px;padding:0 14px;border:1px solid #E2E6EE;border-radius:12px;background:#FFFFFF"><span style="font-size:15px">직관 유형</span><span style="display:flex;align-items:center;gap:4px;font-size:13px;color:#5B6475">응원단장형 · 테스트 다시 하기<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span></a></div><div style="display:flex;flex-direction:column;gap:6px"><label for="pm" style="font-size:13px;font-weight:700">MBTI</label><select id="pm" style="height:48px;border:1px solid #E2E6EE;border-radius:12px;padding:0 12px;font-size:15px;background:#FFFFFF;color:#111A2E"><option>선택 안 함</option><option selected>ENFP</option><option>ISTJ</option><option>INFP</option></select></div><div style="display:flex;flex-direction:column;gap:8px"><span style="font-size:13px;font-weight:700">계정 인증</span><div style="display:flex;align-items:center;justify-content:space-between;min-height:52px;padding:0 14px;border:1px solid #E2E6EE;border-radius:12px;background:#FFFFFF"><span style="font-size:15px">본인인증</span><span style="display:flex;align-items:center;gap:4px;font-size:13px;font-weight:700;color:#001538"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>완료</span></div><div style="display:flex;align-items:center;justify-content:space-between;min-height:52px;padding:0 14px;border:1px solid #E2E6EE;border-radius:12px;background:#FFFFFF"><span style="font-size:15px">인스타그램 연동</span><button type="button" onClick="{{toggleInsta}}" style="min-height:36px;padding:0 12px;border-radius:999px;border:1px solid #E2E6EE;background:#FFFFFF;color:#3D4452;font-size:13px;font-weight:700">{{instaLabel}}</button></div></div></main>
+<div style="position:absolute;right:16px;bottom:152px;z-index:40"><dc-import name="Bot" hint-size="56px,56px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 390, "height": 844}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); const pf = this.sget('jg-profile-v1') || {}; this.state = { insta: true, age: String(pf.age || 27), gender: pf.gender || 'male' }; }
+  sget(k) {
+    const c = [];
+    try { if (window.top && window.top['__' + k]) c.push(window.top['__' + k]); } catch (e) {}
+    try { if (window['__' + k]) c.push(window['__' + k]); } catch (e) {}
+    try { c.push(JSON.parse(window.localStorage.getItem(k) || 'null')); } catch (e) {}
+    try { c.push(JSON.parse(window.sessionStorage.getItem(k) || 'null')); } catch (e) {}
+    let b = null;
+    c.forEach((v) => { if (v && typeof v === 'object' && (!b || (v.t || 0) > (b.t || 0))) b = v; });
+    return b;
+  }
+  sset(k, d) {
+    const v = Object.assign({}, d, { t: Date.now() });
+    const raw = JSON.stringify(v);
+    try { window.localStorage.setItem(k, raw); } catch (e) {}
+    try { window.sessionStorage.setItem(k, raw); } catch (e) {}
+    try { window['__' + k] = v; } catch (e) {}
+    try { window.top['__' + k] = v; } catch (e) {}
+    return v;
+  }
+  renderVals() { const i = this.state.insta, s = this.state;
+    const save = (patch) => { const pf = this.sget('jg-profile-v1') || {}; this.sset('jg-profile-v1', { ...pf, ...patch }); this.setState(patch); };
+    return { instaLabel: i ? '@sangam_fan · 해제' : '연결하기', toggleInsta: () => this.setState({ insta: !i }),
+      age: s.age, onAge: (e) => save({ age: e.target.value }),
+      genders: [['male', '남성'], ['female', '여성']].map(([id, l]) => ({ label: l, on: s.gender === id, pick: () => save({ gender: id }),
+        box: 'flex:1;min-height:48px;border-radius:12px;font-size:15px;font-weight:700;border:' + (s.gender === id ? '2px solid #001538' : '1px solid #E2E6EE') + ';background:' + (s.gender === id ? '#E6EBF4' : '#FFFFFF') + ';color:' + (s.gender === id ? '#001538' : '#3D4452') })) }; }
+}
+</script>
+</body>
+</html>

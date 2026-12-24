@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>직관 기록 추가</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&amp;display=swap">
+<style>
+body{margin:0;overflow:hidden}
+*{scrollbar-width:none}*::-webkit-scrollbar{display:none}
+main{overflow-x:hidden}main>*{flex-shrink:0}
+a{color:inherit;text-decoration:none}a:hover{color:inherit}
+button{font:inherit;cursor:pointer}
+input,textarea{font:inherit}
+.anger-range{-webkit-appearance:none;appearance:none;height:10px;border-radius:5px;outline:none;margin:9px 0;box-shadow:inset 0 0 0 1px #DDE2EA}
+.anger-range::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:24px;height:24px;border-radius:50%;background:#FFFFFF;border:3px solid currentColor;box-shadow:0 1px 4px rgba(17,26,46,0.25);cursor:pointer}
+.anger-range::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#FFFFFF;border:3px solid currentColor;cursor:pointer}
+.anger-range::-moz-range-track{background:transparent}
+.anger-range:focus-visible{box-shadow:inset 0 0 0 1px #DDE2EA,0 0 0 3px rgba(0,21,56,0.25)}
+</style>
+</helmet>
+<div style="width:390px;height:844px;box-sizing:border-box;display:flex;flex-direction:column;background:#F3F5F8;font-family:'Noto Sans KR',sans-serif;color:#111A2E;overflow:hidden;position:relative">
+<header style="flex:none;height:56px;display:flex;align-items:center;gap:4px;padding:0 16px;background:#FFFFFF;border-bottom:1px solid #E2E6EE"><a href="Record.dc.html" aria-label="닫기" style="width:44px;height:44px;display:flex;align-items:center;justify-content:center;margin-left:-10px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></a><h1 style="margin:0;font-size:18px;font-weight:700;flex:1">직관 기록 추가</h1></header>
+<main style="flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px">
+<section style="background:#FFFFFF;border-radius:16px;padding:18px 16px;display:flex;flex-direction:column;gap:10px"><h2 style="margin:0;font-size:16px;font-weight:900">기록 유형 <span style="color:#C8102E">*</span></h2><div style="display:flex;gap:8px"><sc-for list="{{kinds}}" as="k" hint-placeholder-count="2"><button type="button" onClick="{{k.pick}}" aria-pressed="{{k.on}}" style="{{k.box}}"><span style="font-size:15px;font-weight:700">{{k.label}}</span><span style="{{k.subStyle}}">{{k.sub}}</span></button></sc-for></div><sc-if value="{{noKind}}" hint-placeholder-val="{{false}}"><span style="font-size:12px;color:#5B6475">유형을 고르면 그에 맞는 입력 항목이 아래에 나와요.</span></sc-if></section>
+<sc-if value="{{kindSet}}" hint-placeholder-val="{{true}}"><div style="display:flex;flex-direction:column;gap:12px">
+
+<section style="background:#FFFFFF;border-radius:16px;padding:18px 16px;display:flex;flex-direction:column;gap:10px"><h2 style="margin:0;font-size:16px;font-weight:900">직관 사진 <span style="color:#C8102E">*</span></h2><span style="font-size:13px;color:#5B6475">사진을 1장 이상 첨부해 주세요. (최대 10장) 사진을 누르면 대표 사진으로 설정돼요.</span><div style="display:flex;gap:8px;overflow-x:auto;padding-bottom:2px"><button type="button" onClick="{{addPhoto}}" disabled="{{photoMax}}" style="flex:none;width:92px;height:92px;border-radius:14px;border:1px solid #D5DAE3;background:#EEF1F6;color:#001538;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span style="font-size:12px;font-weight:700">사진 추가</span><span style="font-size:12px;color:#3D4452">{{photos}}장</span></button><sc-for list="{{thumbs}}" as="p" hint-placeholder-count="0"><div style="position:relative;flex:none;width:92px;height:92px"><button type="button" onClick="{{p.cover}}" aria-label="{{p.coverAria}}" aria-pressed="{{p.isCover}}" style="{{p.box}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg><sc-if value="{{p.isCover}}" hint-placeholder-val="{{false}}"><span style="position:absolute;left:6px;bottom:6px;font-size:11px;font-weight:700;padding:2px 7px;border-radius:999px;background:#001538;color:#FFFFFF">대표</span></sc-if></button><button type="button" onClick="{{p.remove}}" aria-label="{{p.aria}}" style="position:absolute;top:4px;right:4px;width:24px;height:24px;border:none;border-radius:12px;background:rgba(17,26,46,0.65);color:#FFFFFF;display:flex;align-items:center;justify-content:center;padding:0"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div></sc-for></div></section>
+
+<section style="background:#FFFFFF;border-radius:16px;padding:18px 16px;display:flex;flex-direction:column;gap:10px"><h2 style="margin:0;font-size:16px;font-weight:900">경기 정보 <span style="color:#C8102E">*</span></h2><button type="button" onClick="{{openPicker}}" style="{{matchBtn}}"><span style="display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:0"><sc-if value="{{hasMatch}}" hint-placeholder-val="{{false}}"><span style="font-size:12px;font-weight:700;color:#5B6475">{{matchComp}}</span></sc-if><span style="{{matchTextStyle}}">{{matchText}}</span></span><svg style="flex:none" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></section>
+
+<sc-if value="{{showResult}}" hint-placeholder-val="{{true}}"><section style="background:#FFFFFF;border-radius:16px;padding:18px 16px;display:flex;flex-direction:column;gap:12px"><h2 style="margin:0;font-size:16px;font-weight:900">경기 결과 <span style="color:#C8102E">*</span></h2><div style="display:flex;gap:8px"><sc-for list="{{results}}" as="r" hint-placeholder-count="3"><button type="button" onClick="{{r.pick}}" aria-pressed="{{r.on}}" style="{{r.box}}">{{r.label}}</button></sc-for></div></section></sc-if>
+<sc-if value="{{showRating}}" hint-placeholder-val="{{false}}"><section style="background:#FFFFFF;border-radius:16px;padding:18px 16px;display:flex;flex-direction:column;gap:10px"><h2 style="margin:0;font-size:16px;font-weight:900">경기 만족도 <span style="color:#C8102E">*</span></h2><span style="font-size:13px;color:#5B6475">마이팀 경기가 아닐 때는 승패 대신 경기가 얼마나 재밌었는지 별점(0.5점 단위)으로 남겨요.</span><div style="display:flex;align-items:center;flex-wrap:wrap;gap:4px"><sc-for list="{{stars}}" as="t" hint-placeholder-count="5"><span style="position:relative;flex:none;width:40px;height:40px;display:block"><svg width="32" height="32" viewBox="0 0 24 24" fill="#FFFFFF" stroke="#C9CFDA" stroke-width="1.3" stroke-linejoin="round" aria-hidden="true" style="position:absolute;left:4px;top:4px"><path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg><span style="{{t.fillBox}}"><svg width="32" height="32" viewBox="0 0 24 24" fill="#F5B800" stroke="#E0A100" stroke-width="1.3" stroke-linejoin="round" aria-hidden="true" style="display:block"><path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg></span><button type="button" onClick="{{t.half}}" aria-label="{{t.halfAria}}" style="position:absolute;left:0;top:0;width:20px;height:40px;border:none;background:transparent;padding:0;cursor:pointer"></button><button type="button" onClick="{{t.full}}" aria-label="{{t.fullAria}}" style="position:absolute;right:0;top:0;width:20px;height:40px;border:none;background:transparent;padding:0;cursor:pointer"></button></span></sc-for><span style="margin-left:6px;font-size:14px;font-weight:700;color:#8A5D00;white-space:nowrap">{{ratingText}}</span></div></section></sc-if>
+
+<section style="background:#FFFFFF;border-radius:16px;padding:18px 16px;display:flex;flex-direction:column;gap:12px"><h2 style="margin:0;font-size:16px;font-weight:900">동행 여부 <span style="color:#C8102E">*</span></h2><div style="display:flex;gap:8px"><sc-for list="{{mates}}" as="w" hint-placeholder-count="2"><button type="button" onClick="{{w.pick}}" aria-pressed="{{w.on}}" style="{{w.box}}"><sc-if value="{{w.solo}}" hint-placeholder-val="{{true}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M5 21v-1a6 6 0 0 1 6-6h2a6 6 0 0 1 6 6v1"/></svg></sc-if><sc-if value="{{w.group}}" hint-placeholder-val="{{false}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 20v-1a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v1"/><circle cx="9.5" cy="8" r="3.5"/><path d="M21 20v-1a4 4 0 0 0-3-3.9M16 4.3a3.5 3.5 0 0 1 0 6.5"/></svg></sc-if>{{w.label}}</button></sc-for></div></section>
+
+<sc-if value="{{showAnger}}" hint-placeholder-val="{{true}}"><section style="background:#FFFFFF;border-radius:16px;padding:18px 16px;display:flex;flex-direction:column;gap:12px"><div style="display:flex;align-items:center;gap:6px"><span style="color:#E2622A;display:flex"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21c-3.9 0-7-2.8-7-6.6 0-3.4 2.5-5.6 4-8.4.4 2 1.3 3.2 2.6 3.9.3-2.6 1.5-5 3.4-6.9.4 3.3 4 5.6 4 10.9 0 4-3 7.1-7 7.1z"/></svg></span><h2 style="margin:0;font-size:16px;font-weight:900;flex:1">화남 지수</h2><b style="{{angerNumStyle}}">{{anger}}점</b></div><div style="{{faceBox}}"><sc-if value="{{faceGood}}" hint-placeholder-val="{{true}}"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 14c1 1.6 2.4 2.4 4 2.4s3-.8 4-2.4"/><path d="M9 9.5h.01M15 9.5h.01" stroke-width="2.6"/></svg></sc-if><sc-if value="{{faceMid}}" hint-placeholder-val="{{false}}"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 15h7"/><path d="M9 9.5h.01M15 9.5h.01" stroke-width="2.6"/></svg></sc-if><sc-if value="{{faceBad}}" hint-placeholder-val="{{false}}"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 16.4c1-1.6 2.4-2.4 4-2.4s3 .8 4 2.4"/><path d="M7.5 8.5l3 1.2M16.5 8.5l-3 1.2"/></svg></sc-if><span style="font-size:15px;font-weight:700">{{faceLabel}}</span></div><label style="display:flex;flex-direction:column;gap:6px"><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">화남 지수 (1~100점)</span><input class="anger-range" type="range" min="1" max="100" step="1" value="{{anger}}" onInput="{{onAnger}}" onChange="{{onAnger}}" style="{{rangeStyle}}"></label><div style="display:flex;gap:2px;border-radius:4px;overflow:hidden"><span style="flex:1;height:8px;background:#1B7F3B"></span><span style="flex:1;height:8px;background:#4CAF50"></span><span style="flex:1;height:8px;background:#E6B400"></span><span style="flex:1;height:8px;background:#F08A24"></span><span style="flex:1;height:8px;background:#D93025"></span></div><div style="display:flex;font-size:11px;line-height:1.4;color:#5B6475"><span style="flex:1;text-align:center">매우 좋음<br>1~20</span><span style="flex:1;text-align:center">좋음<br>21~40</span><span style="flex:1;text-align:center">보통<br>41~60</span><span style="flex:1;text-align:center">화남<br>61~80</span><span style="flex:1;text-align:center">매우 화남<br>81~100</span></div><span style="font-size:12px;color:#5B6475;line-height:1.6">오늘 직관에서 느낀 감정을 점수로 표현해 보세요. 낮을수록 웃은 경기, 높을수록 화난 경기예요.</span></section></sc-if>
+
+<section style="background:#FFFFFF;border-radius:16px;padding:18px 16px;display:flex;flex-direction:column;gap:10px"><div style="display:flex;align-items:center;gap:6px"><span style="color:#001538;display:flex"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3l-5 3 2 4 2-1v12h10V9l2 1 2-4-5-3c-.5 1.5-2 2.5-4 2.5S8.5 4.5 8 3z"/></svg></span><h2 style="margin:0;font-size:16px;font-weight:900;flex:1">착용한 굿즈</h2><span style="font-size:13px;color:#5B6475">선택</span></div><span style="font-size:13px;color:#5B6475">오늘 직관에서 착용한 굿즈를 골라 주세요. 등록한 굿즈에서 불러와요.</span>
+<button type="button" onClick="{{toggleGoods}}" aria-expanded="{{goodsOpen}}" style="{{goodsBtn}}"><span>{{goodsLabel}}</span><sc-if value="{{goodsOpen}}" hint-placeholder-val="{{false}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></sc-if><sc-if value="{{goodsClosed}}" hint-placeholder-val="{{true}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></sc-if></button>
+<sc-if value="{{goodsOpen}}" hint-placeholder-val="{{false}}"><div style="display:flex;flex-direction:column;gap:8px"><div style="display:flex;gap:6px;overflow-x:auto;padding-bottom:2px"><sc-for list="{{gCats}}" as="c" hint-placeholder-count="5"><button type="button" onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="{{c.box}}">{{c.label}}</button></sc-for></div><sc-for list="{{goodsList}}" as="g" hint-placeholder-count="4"><button type="button" onClick="{{g.toggle}}" aria-pressed="{{g.on}}" style="{{g.box}}"><span aria-hidden="true" style="flex:none;width:44px;height:44px;border-radius:10px;background:#E3E8F0;color:#5B6475;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3l-5 3 2 4 2-1v12h10V9l2 1 2-4-5-3c-.5 1.5-2 2.5-4 2.5S8.5 4.5 8 3z"/></svg></span><span style="flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left"><span style="font-size:14px;font-weight:700">{{g.name}}</span><span style="font-size:12px;color:#5B6475">{{g.cat}}{{g.detail}}</span></span><span aria-hidden="true" style="{{g.check}}"><sc-if value="{{g.on}}" hint-placeholder-val="{{false}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></sc-if></span></button></sc-for><sc-if value="{{noGoods}}" hint-placeholder-val="{{false}}"><p style="margin:4px 0;text-align:center;font-size:13px;color:#5B6475">이 종류로 등록한 굿즈가 없어요.</p></sc-if><a href="GoodsAdd.dc.html" onClick="{{goGoodsAdd}}" style="display:flex;align-items:center;justify-content:center;gap:4px;min-height:44px;border-radius:12px;border:1px dashed #A8B0BE;font-size:13px;font-weight:700;color:#3D4452"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>새 굿즈 등록하기</a><button type="button" onClick="{{toggleGoods}}" style="min-height:48px;border:none;border-radius:12px;background:#111A2E;color:#FFFFFF;font-size:15px;font-weight:700">선택 완료</button></div></sc-if>
+<sc-if value="{{hasSel}}" hint-placeholder-val="{{false}}"><div style="display:flex;flex-wrap:wrap;gap:6px"><sc-for list="{{selChips}}" as="c" hint-placeholder-count="2"><span style="display:inline-flex;align-items:center;gap:2px;padding:0 4px 0 10px;min-height:32px;border-radius:8px;background:#E6EBF4;color:#001538;font-size:13px;font-weight:700">{{c.name}}<button type="button" onClick="{{c.remove}}" aria-label="{{c.aria}}" style="width:28px;height:28px;border:none;background:none;color:#3D4452;display:flex;align-items:center;justify-content:center;padding:0"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></span></sc-for></div></sc-if></section>
+
+<section style="background:#FFFFFF;border-radius:16px;padding:18px 16px;display:flex;flex-direction:column;gap:10px"><div style="display:flex;align-items:center"><h2 style="margin:0;font-size:16px;font-weight:900;flex:1">직관 후기</h2><span style="font-size:13px;color:#5B6475">선택</span></div><textarea value="{{review}}" onChange="{{onReview}}" maxlength="500" rows="4" placeholder="오늘의 직관을 자유롭게 기록해 보세요." aria-label="직관 후기" style="border:1px solid #E2E6EE;border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.6;resize:none;color:#111A2E"></textarea><span style="align-self:flex-end;font-size:12px;color:#5B6475">{{reviewLen}} / 500자</span></section>
+<span style="font-size:12px;color:#5B6475;text-align:center">{{missText}}</span>
+</div></sc-if>
+</main>
+<div style="flex:none;padding:12px 16px 20px;background:#FFFFFF;border-top:1px solid #E2E6EE"><button type="button" onClick="{{save}}" disabled="{{cantSave}}" style="{{saveBox}}">직관 기록 저장</button></div>
+
+<sc-if value="{{pickerOpen}}" hint-placeholder-val="{{false}}"><div role="dialog" aria-modal="true" aria-label="경기 선택" style="position:absolute;inset:0;z-index:30;background:#FFFFFF;display:flex;flex-direction:column"><header style="flex:none;height:56px;display:flex;align-items:center;gap:4px;padding:0 16px;border-bottom:1px solid #E2E6EE"><button type="button" onClick="{{closePicker}}" aria-label="닫기" style="width:44px;height:44px;margin-left:-10px;border:none;background:none;color:#111A2E;display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><h2 style="margin:0;font-size:17px;font-weight:700;flex:1">경기 선택</h2></header><div role="tablist" style="flex:none;display:flex;padding:0 8px;border-bottom:1px solid #E2E6EE"><sc-for list="{{pTabs}}" as="t" hint-placeholder-count="2"><button type="button" role="tab" aria-selected="{{t.on}}" onClick="{{t.pick}}" style="{{t.box}}">{{t.label}}</button></sc-for></div><div style="flex:1;overflow-y:auto;padding:14px 16px 24px;display:flex;flex-direction:column;gap:12px">
+<sc-if value="{{pByDate}}" hint-placeholder-val="{{true}}"><div style="display:flex;flex-direction:column;gap:12px"><div style="display:flex;align-items:center;justify-content:center;gap:8px"><button type="button" onClick="{{calPrev}}" disabled="{{calNoPrev}}" aria-label="이전 달" style="{{calPrevBox}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><b style="font-size:16px;min-width:96px;text-align:center">{{calLabel}}</b><button type="button" onClick="{{calNext}}" disabled="{{calNoNext}}" aria-label="다음 달" style="{{calNextBox}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div><div style="display:grid;grid-template-columns:repeat(7,minmax(0,1fr));text-align:center;font-size:12px;color:#5B6475"><span style="color:#C8102E">일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span style="color:#1F4FB8">토</span></div><div style="display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px"><sc-for list="{{cal}}" as="c" hint-placeholder-count="35"><button type="button" onClick="{{c.pick}}" disabled="{{c.off}}" aria-pressed="{{c.on}}" aria-label="{{c.aria}}" style="{{c.box}}"><span>{{c.num}}</span><span style="{{c.dot}}"></span></button></sc-for></div><span style="font-size:13px;font-weight:700;color:#3D4452">{{dayLabel}}</span></div></sc-if>
+<sc-if value="{{pByTeam}}" hint-placeholder-val="{{false}}"><div style="display:flex;flex-direction:column;gap:10px"><sc-if value="{{kMine}}" hint-placeholder-val="{{true}}"><div style="display:flex;flex-direction:column;gap:10px"><span style="font-size:12px;font-weight:700;color:#5B6475;margin-top:4px">마이팀</span><button type="button" onClick="{{myTeamPick}}" aria-pressed="{{myTeamOn}}" style="{{myTeamBox}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="#F5B800" stroke="#E0A100" stroke-width="1" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg><span style="flex:1;text-align:left">{{myTeam}}</span><span style="font-size:12px;font-weight:500;opacity:0.85">{{myTeamCnt}}경기</span></button></div></sc-if><sc-if value="{{kOther}}" hint-placeholder-val="{{false}}"><div style="display:flex;flex-direction:column;gap:10px"><span style="font-size:12px;font-weight:700;color:#5B6475;margin-top:4px">국가대표</span><button type="button" onClick="{{natPick}}" aria-pressed="{{natOn}}" style="{{natBox}}"><span aria-hidden="true" style="font-size:16px">🇰🇷</span><span style="flex:1;text-align:left">대한민국</span><span style="font-size:12px;font-weight:500;opacity:0.85">{{natCnt}}경기</span></button><span style="font-size:12px;font-weight:700;color:#5B6475;margin-top:4px">K리그1</span><div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px"><sc-for list="{{tK1}}" as="t" hint-placeholder-count="14"><button type="button" onClick="{{t.pick}}" aria-pressed="{{t.on}}" style="{{t.box}}">{{t.label}}</button></sc-for></div><span style="font-size:12px;font-weight:700;color:#5B6475;margin-top:4px">K리그2</span><div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px"><sc-for list="{{tK2}}" as="t" hint-placeholder-count="15"><button type="button" onClick="{{t.pick}}" aria-pressed="{{t.on}}" style="{{t.box}}">{{t.label}}</button></sc-for></div></div></sc-if><span style="font-size:13px;font-weight:700;color:#3D4452;margin-top:6px">{{teamLabel}}</span></div></sc-if>
+<sc-for list="{{fixtures}}" as="m" hint-placeholder-count="3"><button type="button" onClick="{{m.pick}}" style="{{m.box}}"><div style="display:flex;align-items:center;gap:6px"><span style="{{m.badge}}">{{m.comp}}</span><span style="font-size:12px;font-weight:700;color:#3D4452">{{m.round}}</span><span style="font-size:12px;color:#5B6475">{{m.date}} {{m.time}}</span></div><div style="display:flex;align-items:center;gap:6px;font-size:15px;font-weight:700"><span>{{m.home}}</span><span style="font-size:13px;color:#5B6475;font-weight:500">vs</span><span>{{m.away}}</span></div><span style="font-size:12px;color:#5B6475">{{m.stadium}}</span></button></sc-for><sc-if value="{{noFix}}" hint-placeholder-val="{{false}}"><p style="margin:12px 0 0;text-align:center;font-size:14px;color:#5B6475">{{noFixText}}</p></sc-if>
+</div></div></sc-if>
+
+<sc-if value="{{doneOpen}}" hint-placeholder-val="{{false}}"><div style="position:absolute;inset:0;z-index:40;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(17,26,46,0.5)"><div role="dialog" aria-modal="true" aria-label="직관 기록 저장 완료" style="width:100%;background:#FFFFFF;border-radius:20px;padding:26px 20px 18px;display:flex;flex-direction:column;gap:10px;text-align:center"><span style="align-self:center;width:56px;height:56px;border-radius:28px;background:#DDF3EE;color:#0F6B5C;display:flex;align-items:center;justify-content:center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><h2 style="margin:0;font-size:19px;font-weight:900">직관 기록이 저장됐어요!</h2><p style="margin:0;font-size:14px;line-height:1.6;color:#3D4452">{{doneText}}</p><a href="Record.dc.html" style="display:flex;align-items:center;justify-content:center;min-height:48px;margin-top:8px;border-radius:12px;background:#001538;color:#FFFFFF;font-size:15px;font-weight:700">직관 기록 보기</a></div></div></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 390, "height": 844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    const draft = this.sget('jg-recdraft-v1');
+    const base = { photos: 0, cover: 0, match: null, result: null, rating: 0, withMate: null, anger: 37, goodsOpen: false, gCat: '전체', sel: [], review: '',
+      picker: false, pTab: 'team', calM: 10, day: null, pTeam: null, done: false, kind: null };
+    if (draft && draft.keep && draft.s) Object.assign(base, draft.s, { picker: false, done: false, goodsOpen: true });
+    this.sset('jg-recdraft-v1', { keep: false, s: null });
+    this.state = base;
+  }
+  sget(k) {
+    const c = [];
+    try { if (window.top && window.top['__' + k]) c.push(window.top['__' + k]); } catch (e) {}
+    try { if (window['__' + k]) c.push(window['__' + k]); } catch (e) {}
+    try { c.push(JSON.parse(window.localStorage.getItem(k) || 'null')); } catch (e) {}
+    try { c.push(JSON.parse(window.sessionStorage.getItem(k) || 'null')); } catch (e) {}
+    let b = null;
+    c.forEach((v) => { if (v && typeof v === 'object' && (!b || (v.t || 0) > (b.t || 0))) b = v; });
+    return b;
+  }
+  sset(k, d) {
+    const v = Object.assign({}, d, { t: Date.now() });
+    const raw = JSON.stringify(v);
+    try { window.localStorage.setItem(k, raw); } catch (e) {}
+    try { window.sessionStorage.setItem(k, raw); } catch (e) {}
+    try { window['__' + k] = v; } catch (e) {}
+    try { window.top['__' + k] = v; } catch (e) {}
+    return v;
+  }
+  shortT(t) { return ({ '수원 삼성': '수원', '서울 이랜드': '서울E', '충남 아산': '충남아산', '충북 청주': '충북청주' }[t] || t); }
+  goods() {
+    const BASE = [
+      { id: 'g1', cat: '유니폼', name: '2026 홈 유니폼', season: '2026시즌', no: '10', mark: '' },
+      { id: 'g2', cat: '유니폼', name: '2026 원정 유니폼', season: '2026시즌', no: '', mark: '' },
+      { id: 'g3', cat: '유니폼', name: '2025 홈 유니폼', season: '2025시즌', no: '7', mark: '' },
+      { id: 'g4', cat: '머플러', name: '구단 머플러', season: '', no: '', mark: '' },
+      { id: 'g5', cat: '머플러', name: '슬로건 타월 머플러', season: '2026시즌', no: '', mark: '' },
+      { id: 'g6', cat: '의류', name: '구단 트레이닝 재킷', season: '2026시즌', no: '', mark: '' },
+      { id: 'g7', cat: '기타', name: '구단 볼캡', season: '', no: '', mark: '' },
+      { id: 'g8', cat: '기타', name: '키링 세트', season: '2026시즌', no: '', mark: '' },
+    ];
+    const NC = { '머플러·타월': '머플러', '모자·의류': '의류', '액세서리': '기타' };
+    const added = ((this.sget('jg-goods-v1') || {}).list || []).map((g) => ({ ...g, cat: NC[g.cat] || g.cat }));
+    return added.concat(BASE);
+  }
+  fixtures() {
+    if (this._fx) return this._fx;
+    const K1 = ['서울', '울산', '전북', '포항', '대전', '강원', '광주', '제주', '안양', '인천', '부천', '대구', '수원 삼성', '수원FC'];
+    const K2 = ['서울 이랜드', '부산', '성남', '전남', '경남', '충남 아산', '천안', '김포', '안산', '충북 청주', '화성', '용인', '파주', '김해', '상무'];
+    const ST = { '서울': '서울월드컵경기장', '울산': '울산문수축구경기장', '전북': '전주월드컵경기장', '포항': '포항스틸야드', '대전': '대전월드컵경기장', '강원': '춘천송암스포츠타운', '광주': '광주월드컵경기장',
+      '제주': '제주월드컵경기장', '안양': '안양종합운동장', '인천': '인천축구전용경기장', '부천': '부천종합운동장', '대구': '대구iM뱅크PARK', '수원 삼성': '수원월드컵경기장', '수원FC': '수원종합운동장',
+      '서울 이랜드': '목동종합운동장', '부산': '부산구덕운동장', '성남': '탄천종합운동장', '전남': '광양축구전용구장', '경남': '창원축구센터', '충남 아산': '이순신종합운동장', '천안': '천안종합운동장',
+      '김포': '김포솔터축구장', '안산': '안산 와~스타디움', '충북 청주': '청주종합경기장', '화성': '화성종합경기타운', '용인': '용인미르스타디움', '파주': '[파주 홈구장]', '김해': '김해종합운동장', '상무': '[상무 홈구장]' };
+    const DAYS = [[[9, 12], [9, 13]], [[9, 19], [9, 20]], [[9, 26], [9, 27]], [[10, 3], [10, 4]], [[10, 17], [10, 18]], [[10, 24], [10, 25]], [[10, 31], [11, 1]], [[11, 7], [11, 8]], [[11, 21], [11, 22]], [[11, 28], [11, 29]]];
+    const DOW = ['일', '월', '화', '수', '목', '금', '토'];
+    const TIMES = ['14:00', '16:30', '19:00'];
+    const out = [];
+    const rr = (teams, comp, start) => {
+      const t = teams.slice(); if (t.length % 2) t.push(null);
+      const n = t.length;
+      for (let r = 0; r < DAYS.length; r++) {
+        const pairs = [];
+        for (let i = 0; i < n / 2; i++) { const a = t[i], b = t[n - 1 - i]; if (a && b) pairs.push(r % 2 ? [b, a] : [a, b]); }
+        pairs.forEach((pr, i) => {
+          const d = DAYS[r][i % DAYS[r].length];
+          const dt = new Date(2026, d[0] - 1, d[1]);
+          out.push({ comp, round: (start + r) + 'R', home: pr[0], away: pr[1], m: d[0], d: d[1], date: d[0] + '/' + d[1] + '(' + DOW[dt.getDay()] + ')', ts: 20260000 + d[0] * 100 + d[1],
+            time: TIMES[(i + r) % 3], stadium: ST[pr[0]] });
+        });
+        t.splice(1, 0, t.pop());
+      }
+    };
+    rr(K1, 'K리그1', 29); rr(K2, 'K리그2', 30);
+    [[10, 10, '20:00', '[상대국 A]', '서울월드컵경기장'], [10, 13, '20:00', '[상대국 B]', '대전월드컵경기장'], [11, 14, '20:00', '[상대국 C]', '고양종합운동장'], [11, 17, '20:00', '[상대국 D]', '서울월드컵경기장']].forEach((x) => {
+      const dt = new Date(2026, x[0] - 1, x[1]);
+      out.push({ comp: '국가대표', round: 'A매치 친선', home: '대한민국', away: x[3], m: x[0], d: x[1], date: x[0] + '/' + x[1] + '(' + DOW[dt.getDay()] + ')', ts: 20260000 + x[0] * 100 + x[1], time: x[2], stadium: x[4] });
+    });
+    out.sort((a, b) => a.ts - b.ts || a.time.localeCompare(b.time));
+    this._fx = out;
+    return out;
+  }
+  renderVals() {
+    const s = this.state;
+    const pf = this.sget('jg-profile-v1') || {};
+    const MY = pf.team && pf.team !== 'none' ? pf.team : '서울';
+    const m = s.match;
+    const kMine = s.kind !== 'other';
+    const cover = Math.min(s.cover || 0, Math.max(s.photos - 1, 0));
+    const isMine = kMine;
+    const pill = (on) => 'flex:1;display:flex;align-items:center;justify-content:center;gap:6px;min-height:52px;border-radius:12px;font-size:15px;font-weight:700;border:1px solid ' + (on ? '#001538' : '#E2E6EE') + ';background:' + (on ? '#E6EBF4' : '#FFFFFF') + ';color:' + (on ? '#001538' : '#3D4452');
+    // picker (동행 만들기와 같은 방식)
+    const fxAll = this.fixtures();
+    const fx = fxAll.filter((x) => { const my = x.home === MY || x.away === MY; return kMine ? my : !my; });
+    const calM = s.calM;
+    const first = new Date(2026, calM, 1), nD = new Date(2026, calM + 1, 0).getDate();
+    const cal = [];
+    const blank = { num: '', off: true, on: false, aria: '', pick: () => {}, dot: 'width:5px;height:5px', box: 'min-height:44px;border:none;background:none' };
+    for (let i = 0; i < first.getDay(); i++) cal.push(blank);
+    for (let d = 1; d <= nD; d++) {
+      const has = fx.some((x) => x.m === calM + 1 && x.d === d), on = s.day === d, w = new Date(2026, calM, d).getDay();
+      cal.push({ num: d, off: !has, on, aria: (calM + 1) + '월 ' + d + '일' + (has ? ', 경기 있음' : ''), pick: () => this.setState({ day: d }),
+        dot: 'width:5px;height:5px;border-radius:3px;background:' + (has ? (on ? '#FFFFFF' : '#1F4FB8') : 'transparent'),
+        box: 'display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:44px;border-radius:10px;border:none;font-size:14px;font-weight:' + (has ? '700' : '400') + ';background:' + (on ? '#001538' : 'transparent') + ';color:' + (on ? '#FFFFFF' : !has ? '#C9CFDA' : w === 0 ? '#C8102E' : w === 6 ? '#1F4FB8' : '#111A2E') });
+    }
+    while (cal.length % 7) cal.push(blank);
+    const tm = kMine ? MY : (s.pTeam || '대한민국');
+    let list = [];
+    if (s.pTab === 'date') list = s.day ? fx.filter((x) => x.m === calM + 1 && x.d === s.day) : [];
+    else list = fx.filter((x) => x.home === tm || x.away === tm).slice().reverse();
+    const pickM = (x) => () => this.setState({ match: { comp: x.comp, round: x.round, home: x.home, away: x.away, date: x.date, ts: x.ts, time: x.time, stadium: x.stadium, m: x.m, d: x.d }, picker: false, result: null, rating: 0 });
+    const teamBox = (on) => 'min-height:40px;padding:0 2px;border-radius:10px;font-size:12px;font-weight:700;border:1px solid ' + (on ? '#001538' : '#E2E6EE') + ';background:' + (on ? '#001538' : '#FFFFFF') + ';color:' + (on ? '#FFFFFF' : '#3D4452');
+    const tList = (arr) => arr.map((t) => ({ label: this.shortT(t), on: tm === t, pick: () => this.setState({ pTeam: t }), box: teamBox(tm === t) }));
+    const arrow = (dis) => 'width:40px;height:40px;border:none;border-radius:8px;background:none;display:flex;align-items:center;justify-content:center;color:' + (dis ? '#C9CFDA' : '#111A2E');
+    // goods
+    const G = this.goods();
+    const CATS = ['전체', '유니폼', '머플러', '의류', '기타'];
+    const gl = G.filter((g) => s.gCat === '전체' || g.cat === s.gCat);
+    const toggleSel = (id) => { const on = s.sel.indexOf(id) >= 0; this.setState({ sel: on ? s.sel.filter((x) => x !== id) : s.sel.concat(id) }); };
+    const selG = s.sel.map((id) => G.find((g) => g.id === id)).filter(Boolean);
+    // anger
+    const a = s.anger;
+    const LVL = [[20, '매우 좋음', '#1B7F3B', '#1B7F3B'], [40, '좋음', '#4CAF50', '#2E7D32'], [60, '보통', '#E6B400', '#9A7400'], [80, '화남', '#F08A24', '#C25E00'], [100, '매우 화남', '#D93025', '#C0261C']].find((l) => a <= l[0]);
+    const mood = [LVL[1], LVL[3], LVL[2]];
+    // validation
+    const miss = [];
+    if (s.photos < 1) miss.push('사진'); if (!m) miss.push('경기');
+    if (m && isMine && !s.result) miss.push('경기 결과'); if (m && !isMine && !s.rating) miss.push('만족도');
+    if (s.withMate === null) miss.push('동행 여부');
+    const cant = miss.length > 0;
+    const RT = ['', '아쉬웠어요', '그저 그랬어요', '볼 만했어요', '재밌었어요', '최고였어요'];
+    return {
+      photos: s.photos, photoMax: s.photos >= 10, addPhoto: () => this.setState({ photos: Math.min(10, s.photos + 1) }),
+      thumbs: Array.from({ length: s.photos }, (_, i) => ({ aria: '사진 ' + (i + 1) + ' 삭제', remove: () => this.setState({ photos: s.photos - 1, cover: s.cover > i ? s.cover - 1 : s.cover === i ? 0 : s.cover }),
+        isCover: i === cover, coverAria: '사진 ' + (i + 1) + (i === cover ? ' (대표 사진)' : ' 대표 사진으로 설정'), cover: () => this.setState({ cover: i }),
+        box: 'position:relative;width:92px;height:92px;border-radius:14px;padding:0;display:flex;align-items:center;justify-content:center;color:#7A8396;background:' + ['#DCE1EA', '#D3D9E4', '#CDD4E0'][i % 3] + ';border:' + (i === cover ? '3px solid #001538' : '1px solid #E2E6EE') })),
+      openPicker: () => this.setState({ picker: true }), closePicker: () => this.setState({ picker: false }),
+      hasMatch: !!m, matchComp: m ? m.comp + ' · ' + m.round : '', matchText: m ? this.shortT(m.home) + ' vs ' + this.shortT(m.away) + ' · ' + m.date + ' ' + m.time : '경기를 선택해 주세요',
+      matchTextStyle: 'font-size:15px;font-weight:' + (m ? '700' : '400') + ';color:' + (m ? '#111A2E' : '#5B6475'),
+      matchBtn: 'display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:56px;padding:8px 14px;border:1px solid ' + (m ? '#001538' : '#E2E6EE') + ';border-radius:12px;background:#FFFFFF;color:#111A2E;text-align:left',
+      isMine, kindText: isMine ? '마이팀 직관으로 기록돼요' : '마이팀 외 직관으로 기록돼요',
+      kMine, kOther: !kMine, kindSet: !!s.kind, noKind: !s.kind,
+      kinds: [{ id: 'mine', label: '마이팀 직관', sub: '' }, { id: 'other', label: '마이팀 외 직관', sub: '국가대표, 타 팀' }].map((k) => ({ ...k, on: s.kind === k.id,
+        pick: () => { if (s.kind === k.id) return; this.setState({ kind: k.id, match: null, result: null, rating: 0, day: null, pTeam: null }); },
+        subStyle: (k.sub ? '' : 'display:none;') + 'font-size:12px;font-weight:500;color:' + (s.kind === k.id ? '#3D4452' : '#5B6475'),
+        box: 'flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:64px;border-radius:12px;border:' + (s.kind === k.id ? '2px solid #001538' : '1px solid #E2E6EE') + ';background:' + (s.kind === k.id ? '#E6EBF4' : '#FFFFFF') + ';color:' + (s.kind === k.id ? '#001538' : '#3D4452') })),
+      kindHint: kMine ? MY + ' 경기만 고를 수 있어요. 승패와 화남 지수를 남겨요.' : '국가대표·타 팀 경기를 고를 수 있어요. 승패 대신 경기 만족도를 남겨요.',
+      natOn: tm === '대한민국', natCnt: fx.filter((x) => x.home === '대한민국').length, natPick: () => this.setState({ pTeam: '대한민국' }),
+      natBox: 'display:flex;align-items:center;gap:8px;min-height:52px;padding:0 14px;border-radius:12px;font-size:15px;font-weight:700;border:2px solid #C8102E;background:' + (tm === '대한민국' ? '#001538' : '#FFF1F1') + ';color:' + (tm === '대한민국' ? '#FFFFFF' : '#111A2E'),
+      kindBox: 'display:flex;align-items:center;gap:6px;min-height:34px;padding:0 12px;border-radius:10px;font-size:13px;font-weight:700;' + (isMine ? 'color:#8A5D00;background:#FFF8E1' : 'color:#0F6B5C;background:#DDF3EE'),
+      showResult: isMine, showRating: !isMine, showAnger: isMine,
+      results: ['승리', '무승부', '패배'].map((r) => ({ label: r, on: s.result === r, pick: () => this.setState({ result: r }),
+        box: 'flex:1;min-height:52px;border-radius:12px;font-size:15px;font-weight:700;border:1px solid ' + (s.result === r ? '#1F3FA8' : '#E2E6EE') + ';background:' + (s.result === r ? '#1F3FA8' : '#FFFFFF') + ';color:' + (s.result === r ? '#FFFFFF' : '#3D4452') })),
+      stars: [1, 2, 3, 4, 5].map((n) => ({ half: () => this.setState({ rating: n - 0.5 }), full: () => this.setState({ rating: n }), halfAria: '별점 ' + (n - 0.5) + '점', fullAria: '별점 ' + n + '점',
+        fillBox: 'position:absolute;left:4px;top:4px;height:32px;overflow:hidden;pointer-events:none;width:' + (s.rating >= n ? 32 : s.rating >= n - 0.5 ? 16 : 0) + 'px' })),
+      ratingText: s.rating ? s.rating + '점 · ' + RT[Math.ceil(s.rating)] : '별의 왼쪽·오른쪽을 눌러 0.5점 단위로 줘요',
+      mates: [{ v: false, label: '혼자 직관' }, { v: true, label: '동행 직관' }].map((x) => ({ label: x.label, solo: !x.v, group: x.v, on: s.withMate === x.v, pick: () => this.setState({ withMate: x.v }), box: pill(s.withMate === x.v) })),
+      anger: a, onAnger: (e) => this.setState({ anger: parseInt(e.target.value, 10) || 1 }),
+      angerNumStyle: 'font-size:22px;font-weight:900;color:' + mood[1],
+      faceGood: a <= 40, faceMid: a > 40 && a <= 60, faceBad: a > 60, faceLabel: mood[0],
+      faceBox: 'display:flex;flex-direction:column;align-items:center;gap:4px;padding:4px 0;color:' + mood[1],
+      rangeStyle: 'width:100%;cursor:pointer;color:' + mood[2] + ';background:linear-gradient(to right,' + mood[2] + ' 0%,' + mood[2] + ' ' + ((a - 1) / 99 * 100).toFixed(1) + '%,#FFFFFF ' + ((a - 1) / 99 * 100).toFixed(1) + '%,#FFFFFF 100%)',
+      goodsOpen: s.goodsOpen, goodsClosed: !s.goodsOpen, toggleGoods: () => this.setState({ goodsOpen: !s.goodsOpen }),
+      goodsLabel: selG.length ? '굿즈 ' + selG.length + '개 선택' : '착용한 굿즈를 선택해 주세요',
+      goodsBtn: 'display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:52px;padding:0 16px;border-radius:12px;border:1px solid ' + (s.goodsOpen || selG.length ? '#001538' : '#E2E6EE') + ';background:#FFFFFF;font-size:15px;font-weight:' + (selG.length ? '700' : '400') + ';color:' + (selG.length ? '#001538' : '#5B6475'),
+      gCats: CATS.map((c) => ({ label: c, on: s.gCat === c, pick: () => this.setState({ gCat: c }),
+        box: 'flex:none;min-height:34px;padding:0 12px;border-radius:999px;font-size:13px;font-weight:700;border:1px solid ' + (s.gCat === c ? '#001538' : '#E2E6EE') + ';background:' + (s.gCat === c ? '#001538' : '#FFFFFF') + ';color:' + (s.gCat === c ? '#FFFFFF' : '#3D4452') })),
+      goodsList: gl.map((g) => { const on = s.sel.indexOf(g.id) >= 0; return { name: g.name, cat: g.cat, detail: g.season ? ' · ' + g.season : '', on, toggle: () => toggleSel(g.id),
+        box: 'display:flex;align-items:center;gap:12px;width:100%;padding:10px 12px;border-radius:14px;border:1px solid ' + (on ? '#001538' : '#E2E6EE') + ';background:' + (on ? '#EEF2FA' : '#FFFFFF') + ';color:#111A2E',
+        check: 'flex:none;width:24px;height:24px;border-radius:12px;display:flex;align-items:center;justify-content:center;' + (on ? 'background:#001538;color:#FFFFFF' : 'background:#FFFFFF;border:2px solid #C9CFDA;box-sizing:border-box') }; }),
+      noGoods: gl.length === 0,
+      goGoodsAdd: () => { this.sset('jg-recdraft-v1', { keep: true, s: { kind: s.kind, cover: s.cover, photos: s.photos, match: s.match, result: s.result, rating: s.rating, withMate: s.withMate, anger: s.anger, sel: s.sel, review: s.review, gCat: s.gCat } }); this.sset('jg-goodsadd-from-v1', { from: 'RecordAdd' }); },
+      hasSel: selG.length > 0, selChips: selG.map((g) => ({ name: g.name, aria: g.name + ' 선택 해제', remove: () => toggleSel(g.id) })),
+      review: s.review, onReview: (e) => this.setState({ review: e.target.value.slice(0, 500) }), reviewLen: s.review.length,
+      missText: cant ? '필수 항목: ' + miss.join(', ') : '모든 필수 항목을 입력했어요',
+      cantSave: cant,
+      saveBox: 'width:100%;border:none;border-radius:12px;min-height:52px;font-size:16px;font-weight:700;color:#FFFFFF;background:' + (cant ? '#C9CFDA' : '#14295A'),
+      save: () => {
+        if (cant) return;
+        const rec = { id: 'R' + Date.now(), mine: isMine, ts: m.ts, round: m.round, time: m.time, cover, home: this.shortT(m.home), away: this.shortT(m.away), stadium: m.stadium, dateShort: m.m + '/' + m.d, comp: m.comp,
+          result: isMine ? s.result : null, rating: isMine ? 0 : s.rating, anger: isMine ? s.anger : 0, withMate: !!s.withMate, goods: s.sel.slice(), photos: s.photos, review: s.review };
+        const prev = ((this.sget('jg-records-v1') || {}).list || []);
+        this.sset('jg-records-v1', { list: [rec].concat(prev) });
+        this.sset('jg-record-ui-v1', { tab: isMine ? 'mine' : 'neutral' });
+        this.setState({ done: true });
+      },
+      doneOpen: s.done, doneText: (isMine ? '마이팀 직관' : '마이팀 외 직관') + ' 기록에 추가했어요.' + (s.sel.length ? ' 착용한 굿즈의 직관 횟수에도 반영돼요.' : ''),
+      pickerOpen: s.picker,
+      pTabs: [{ id: 'team', label: '팀으로 선택' }, { id: 'date', label: '날짜로 선택' }].map((t) => ({ ...t, on: s.pTab === t.id, pick: () => this.setState({ pTab: t.id }),
+        box: 'flex:1;min-height:46px;border:none;background:none;font-size:15px;font-weight:' + (s.pTab === t.id ? '700' : '500') + ';color:' + (s.pTab === t.id ? '#111A2E' : '#5B6475') + ';border-bottom:3px solid ' + (s.pTab === t.id ? '#001538' : 'transparent') })),
+      pByDate: s.pTab === 'date', pByTeam: s.pTab === 'team',
+      calLabel: '2026년 ' + (calM + 1) + '월', calNoPrev: calM <= 8, calNoNext: calM >= 10, calPrevBox: arrow(calM <= 8), calNextBox: arrow(calM >= 10),
+      calPrev: () => { if (calM > 8) this.setState({ calM: calM - 1, day: null }); }, calNext: () => { if (calM < 10) this.setState({ calM: calM + 1, day: null }); },
+      cal, dayLabel: s.day ? (calM + 1) + '월 ' + s.day + '일 경기 ' + list.length + '개' : '경기가 있는 날짜를 골라주세요',
+      myTeam: MY, myTeamOn: tm === MY, myTeamCnt: fx.filter((x) => x.home === MY || x.away === MY).length, myTeamPick: () => this.setState({ pTeam: MY }),
+      myTeamBox: 'display:flex;align-items:center;gap:8px;min-height:52px;padding:0 14px;border-radius:12px;font-size:15px;font-weight:700;border:2px solid #F5B800;background:' + (tm === MY ? '#001538' : '#FFF8E1') + ';color:' + (tm === MY ? '#FFFFFF' : '#111A2E'),
+      tK1: tList(['서울', '울산', '전북', '포항', '대전', '강원', '광주', '제주', '안양', '인천', '부천', '대구', '수원 삼성', '수원FC'].filter((t) => t !== MY)),
+      tK2: tList(['서울 이랜드', '부산', '성남', '전남', '경남', '충남 아산', '천안', '김포', '안산', '충북 청주', '화성', '용인', '파주', '김해', '상무'].filter((t) => t !== MY)),
+      teamLabel: (tm === '대한민국' ? '국가대표' : tm) + ' 경기 · ' + list.length + '경기',
+      fixtures: list.map((x) => ({ ...x, home: this.shortT(x.home), away: this.shortT(x.away), pick: pickM(x),
+        box: 'display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:12px 14px;border-radius:12px;text-align:left;color:#111A2E;background:#FFFFFF;border:' + (m && m.ts === x.ts && m.home === x.home ? '2px solid #001538' : '1px solid #E2E6EE') + (x.home === MY || x.away === MY ? ';box-shadow:inset 4px 0 0 #F5B800' : ''),
+        badge: 'font-size:11px;font-weight:700;color:#FFFFFF;padding:2px 7px;border-radius:5px;background:' + (x.comp === 'K리그1' ? '#1F4FB8' : x.comp === '국가대표' ? '#C8102E' : '#B04A12') })),
+      noFix: list.length === 0 && (s.pTab === 'team' || !!s.day), noFixText: '선택한 조건의 경기가 없어요',
+    };
+  }
+}
+</script>
+</body>
+</html>

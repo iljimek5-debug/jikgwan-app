@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>경기장 정보</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&amp;display=swap">
+<style>
+body{margin:0;overflow:hidden}
+*{scrollbar-width:none}*::-webkit-scrollbar{display:none}
+main{overflow-x:hidden}
+a{color:inherit;text-decoration:none}a:hover{color:inherit}
+button{font:inherit;cursor:pointer}
+input{font:inherit}
+</style>
+</helmet>
+<div style="width:390px;height:844px;box-sizing:border-box;display:flex;flex-direction:column;background:#F3F5F8;font-family:'Noto Sans KR',sans-serif;color:#111A2E;overflow:hidden;position:relative">
+<header style="flex:none;height:56px;display:flex;align-items:center;gap:4px;padding:0 16px;background:#FFFFFF;border-bottom:1px solid #E2E6EE"><a href="{{backHref}}" onClick="{{goBack}}" aria-label="뒤로" style="width:44px;height:44px;display:flex;align-items:center;justify-content:center;margin-left:-10px"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a><h1 style="margin:0;font-size:18px;font-weight:700;flex:1">경기장 정보</h1></header>
+<main style="flex:1;overflow-y:auto;padding:16px 16px 96px;display:flex;flex-direction:column;gap:14px">
+<section style="{{heroBox}}"><span style="font-size:13px;font-weight:700;opacity:0.85">{{homeLabel}}</span><h2 style="margin:0;font-size:24px;font-weight:900;line-height:1.3">{{name}}</h2><span style="display:flex;align-items:flex-start;gap:6px;font-size:13px;opacity:0.92;line-height:1.5"><svg style="flex:none;margin-top:2px" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>{{addr}}</span><div style="display:flex;gap:8px;margin-top:6px"><button type="button" onClick="{{openMap}}" style="flex:1;display:flex;align-items:center;justify-content:center;gap:6px;min-height:46px;border-radius:12px;border:none;background:#FFFFFF;color:#111A2E;font-size:14px;font-weight:700"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg>지도 · 길찾기</button><button type="button" onClick="{{openNear}}" style="flex:1;display:flex;align-items:center;justify-content:center;gap:6px;min-height:46px;border-radius:12px;border:1px solid rgba(255,255,255,0.7);background:rgba(255,255,255,0.12);color:#FFFFFF;font-size:14px;font-weight:700"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3v8a2 2 0 0 0 2 2h0V21M5 3v5a2 2 0 0 0 4 0V3M17 21V3c-2 0-4 2-4 6v4h4"/></svg>주변 정보</button></div></section>
+<section style="display:flex;flex-direction:column;gap:2px;background:#FFFFFF;border:1px solid #E2E6EE;border-radius:16px;padding:14px 16px"><h3 style="margin:0 0 6px;font-size:15px">기본 정보</h3><sc-for list="{{basics}}" as="b" hint-placeholder-count="4"><div style="display:flex;gap:12px;font-size:14px;padding:7px 0"><span style="width:72px;flex:none;color:#5B6475">{{b.k}}</span><span style="font-weight:500;line-height:1.5">{{b.v}}</span></div></sc-for></section>
+<div role="tablist" style="display:flex;gap:6px"><sc-for list="{{stabs}}" as="t" hint-placeholder-count="2"><button type="button" role="tab" aria-selected="{{t.on}}" onClick="{{t.pick}}" style="{{t.box}}">{{t.label}}</button></sc-for></div>
+<sc-if value="{{isSeat}}" hint-placeholder-val="{{true}}"><section style="background:#FFFFFF;border:1px solid #E2E6EE;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:14px"><div role="group" aria-label="좌석 선택" style="display:flex;flex-wrap:wrap;gap:8px"><sc-for list="{{seats}}" as="z" hint-placeholder-count="7"><button type="button" role="checkbox" aria-checked="{{z.on}}" onClick="{{z.pick}}" style="{{z.chip}}"><span style="{{z.box}}"><sc-if value="{{z.on}}" hint-placeholder-val="{{false}}"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></sc-if></span>{{z.label}}</button></sc-for></div><sc-if value="{{hasDesc}}" hint-placeholder-val="{{false}}"><div style="{{descBox}}"><b style="font-size:14px">{{descTitle}}</b><span style="font-size:13px;line-height:1.65;color:#3D4452">{{descText}}</span></div></sc-if><sc-if value="{{allSel}}" hint-placeholder-val="{{true}}"><p style="margin:0;font-size:13px;color:#5B6475">좌석을 하나 고르면 위치와 설명을 따로 볼 수 있어요.</p></sc-if><div role="img" aria-label="{{mapAria}}" style="position:relative;width:100%;aspect-ratio:300/270"><span style="position:absolute;font-size:12px;font-weight:700;color:#5B6475;left:50%;top:0;transform:translateX(-50%)">E</span><span style="position:absolute;font-size:12px;font-weight:700;color:#5B6475;left:50%;bottom:0;transform:translateX(-50%)">W</span><span style="position:absolute;font-size:12px;font-weight:700;color:#5B6475;left:0;top:50%;transform:translateY(-50%)">N</span><span style="position:absolute;font-size:12px;font-weight:700;color:#5B6475;right:0;top:50%;transform:translateY(-50%)">S</span><sc-for list="{{shapes}}" as="r" hint-placeholder-count="20"><span style="{{r}}"></span></sc-for><sc-for list="{{zoneLabels}}" as="l" hint-placeholder-count="8"><span style="{{l.st}}">{{l.t}}</span></sc-for></div><div style="display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:#3D4452"><sc-for list="{{legend}}" as="g" hint-placeholder-count="3"><span style="display:flex;align-items:center;gap:6px"><span style="{{g.sw}}"></span>{{g.t}}</span></sc-for></div><p style="{{mapNoteBox}}">{{mapNote}}</p></section></sc-if>
+<sc-if value="{{isWay}}" hint-placeholder-val="{{false}}"><div style="display:flex;flex-direction:column;gap:8px"><sc-for list="{{ways}}" as="x" hint-placeholder-count="3"><div style="background:#FFFFFF;border:1px solid #E2E6EE;border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:4px"><span style="font-size:14px;font-weight:700">{{x.t}}</span><span style="font-size:13px;color:#5B6475;line-height:1.55">{{x.d}}</span></div></sc-for></div></sc-if>
+<h2 style="margin:6px 0 0;font-size:17px;font-weight:700">이 경기장의 다음 경기</h2>
+<div style="background:#FFFFFF;border:1px solid #E2E6EE;border-radius:16px;padding:4px 16px"><sc-if value="{{noNext}}" hint-placeholder-val="{{false}}"><p style="margin:0;padding:14px 0;font-size:14px;color:#5B6475">2027시즌 홈 경기장이 정해지면 일정이 표시돼요.</p></sc-if><sc-for list="{{nexts}}" as="n" hint-placeholder-count="3"><div style="display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid #EEF0F4"><span style="{{n.badge}}">{{n.lg}}</span><span style="font-size:13px;color:#3D4452;width:92px;flex:none">{{n.when}}</span><span style="font-size:14px;font-weight:700">{{n.vs}}</span></div></sc-for></div></main>
+<nav aria-label="하단 메뉴" style="flex:none;height:72px;display:flex;align-items:stretch;background:#FFFFFF;border-top:1px solid #E2E6EE;padding:0 4px 8px"><a href="Match.dc.html" style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#001538;font-size:11px;font-weight:700"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>경기</span></a><a href="Mates.dc.html" style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#5B6475;font-size:11px;font-weight:500"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 20v-1a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v1"/><circle cx="9" cy="8" r="3.5"/><path d="M22 20v-1a4 4 0 0 0-3-3.9M16 4.2a3.5 3.5 0 0 1 0 6.6"/></svg><span>동행</span></a><a href="Home.dc.html" style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:2px;color:#5B6475;font-size:11px;font-weight:700"><span style="width:52px;height:52px;margin-top:-16px;border-radius:26px;background:#2B3550;color:#FFFFFF;display:flex;align-items:center;justify-content:center;border:4px solid #FFFFFF"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5l4 2.9-1.5 4.6h-5L8 10.4z"/><path d="M12 3v4.5M16 10.4l4.3-1.4M14.5 15l2.6 3.6M9.5 15l-2.6 3.6M8 10.4L3.7 9"/></svg></span>마이팀</a><a href="Community.dc.html" style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#5B6475;font-size:11px;font-weight:500"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg><span>커뮤니티</span></a><a href="My.dc.html" style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#5B6475;font-size:11px;font-weight:500"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></svg><span>내 프로필</span></a></nav>
+<sc-if value="{{mapOpen}}" hint-placeholder-val="{{false}}"><div style="position:absolute;inset:0;z-index:30;display:flex;flex-direction:column;justify-content:flex-end"><button type="button" aria-label="닫기" onClick="{{closeMap}}" style="position:absolute;inset:0;border:none;background:rgba(17,26,46,0.45)"></button><div role="dialog" aria-label="경기장 지도" style="position:relative;background:#FFFFFF;border-radius:24px 24px 0 0;padding:12px 16px 24px;display:flex;flex-direction:column;gap:12px"><span aria-hidden="true" style="align-self:center;width:40px;height:4px;border-radius:2px;background:#D5DAE3"></span><div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0;font-size:18px;font-weight:900">{{name}}</h2><button type="button" onClick="{{closeMap}}" style="min-height:40px;border:none;background:none;color:#5B6475;font-size:14px">닫기</button></div><div role="img" aria-label="지도 영역 (프로토타입 미리보기)" style="position:relative;height:240px;border-radius:14px;overflow:hidden;background:#EEF0E8;border:1px solid #E2E6EE"><span style="position:absolute;left:0;right:0;top:62%;height:14px;background:#FFFFFF;transform:rotate(-8deg)"></span><span style="position:absolute;top:0;bottom:0;left:30%;width:12px;background:#FFFFFF;transform:rotate(14deg)"></span><span style="position:absolute;left:0;right:0;top:22%;height:8px;background:#FFFFFF"></span><span style="position:absolute;left:8%;top:8%;width:34%;height:30%;border-radius:12px;background:#D7E8CF"></span><span style="position:absolute;right:6%;bottom:6%;width:36%;height:22%;background:#CFE0F0;border-radius:40% 20% 30% 50%"></span><span style="position:absolute;left:48%;top:30%;width:96px;height:64px;margin-left:-20px;border-radius:50%;background:#C9CFDC;border:3px solid #FFFFFF"></span><span style="position:absolute;left:50%;top:26%;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center"><span style="background:#111A2E;color:#FFFFFF;font-size:12px;font-weight:700;padding:4px 8px;border-radius:6px;white-space:nowrap">{{name}}</span><span style="color:#C8102E;display:flex"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span></span><span style="position:absolute;left:10px;bottom:10px;font-size:11px;font-weight:700;color:#3D4452;background:rgba(255,255,255,0.9);padding:4px 8px;border-radius:6px">지도 영역 · 미리보기</span></div><div style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:#3D4452"><span style="display:flex;gap:8px"><b style="width:56px;flex:none;color:#111A2E">주소</b>{{addr}}</span><span style="display:flex;gap:8px"><b style="width:56px;flex:none;color:#111A2E">가는 길</b>{{wayShort}}</span></div><div style="display:flex;gap:8px"><a href="{{mapLink}}" target="_blank" rel="noopener" style="flex:1;display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:12px;border:1px solid #E2E6EE;background:#FFFFFF;font-size:14px;font-weight:700">카카오맵에서 보기</a><a href="{{routeLink}}" target="_blank" rel="noopener" style="flex:1;display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:12px;background:#FEE500;color:#191919;font-size:14px;font-weight:700">길찾기</a></div></div></div></sc-if>
+<sc-if value="{{nearOpen}}" hint-placeholder-val="{{false}}"><div role="dialog" aria-label="주변 정보" style="position:absolute;inset:0;z-index:30;background:#F3F5F8;display:flex;flex-direction:column"><header style="flex:none;height:56px;display:flex;align-items:center;gap:4px;padding:0 16px;background:#FFFFFF;border-bottom:1px solid #E2E6EE"><button type="button" onClick="{{closeNear}}" aria-label="뒤로" style="width:44px;height:44px;display:flex;align-items:center;justify-content:center;margin-left:-10px;border:none;background:none;color:#111A2E"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div style="flex:1;display:flex;flex-direction:column"><h2 style="margin:0;font-size:17px;font-weight:700">주변 정보</h2><span style="font-size:12px;color:#5B6475">{{name}}</span></div></header><div style="flex:none;display:flex;gap:6px;padding:12px 16px;background:#FFFFFF;border-bottom:1px solid #E2E6EE;overflow-x:auto"><sc-for list="{{ncats}}" as="c" hint-placeholder-count="4"><button type="button" onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="{{c.box}}">{{c.label}}</button></sc-for></div><div style="flex:1;overflow-y:auto;padding:14px 16px 24px;display:flex;flex-direction:column;gap:10px"><sc-for list="{{nears}}" as="p" hint-placeholder-count="3"><div style="background:#FFFFFF;border:1px solid #E2E6EE;border-radius:14px;padding:14px;display:flex;gap:12px;align-items:center"><span style="{{p.thumb}}">{{p.icon}}</span><div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:3px"><span style="font-size:14px;font-weight:700">{{p.t}}</span><span style="font-size:12px;color:#5B6475">{{p.d}}</span><span style="display:flex;gap:4px;flex-wrap:wrap"><sc-for list="{{p.tags}}" as="g" hint-placeholder-count="2"><span style="font-size:11px;font-weight:700;color:#3D4452;background:#F3F5F8;padding:2px 7px;border-radius:5px">{{g}}</span></sc-for></span></div><span style="flex:none;font-size:12px;font-weight:700;color:#001538">{{p.dist}}</span></div></sc-for><p style="margin:4px 0 0;font-size:12px;color:#5B6475;line-height:1.6">주변 정보 화면은 예시예요. 실제 서비스에서는 지도 API와 동행 후기 데이터를 연결할 예정이에요.</p></div></div></sc-if>
+<div style="position:absolute;right:16px;bottom:152px;z-index:40"><dc-import name="Bot" hint-size="56px,56px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 390, "height": 844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { tab: 'seat', seat: 'all', map: false, near: false, ncat: 'food', key: this.pickKey() };
+    const st = this.readStored();
+    this.from = st && (st.from === 'Home' || st.from === 'Match') ? st.from : 'Match';
+  }
+  sdata() {
+    if (this._sd) return this._sd;
+    const B = (t) => ['버스', t];
+    const P = (t) => ['주차', t];
+    const PK = '경기일에는 매우 혼잡해요. 대중교통을 권장해요.';
+    this._sd = {
+      '서울': { tier2: true, full: 'FC 서울', lg: 'K1', color: '#B3122F', name: '서울월드컵경기장', addr: '서울 마포구 월드컵로 240', cap: '66,704석', open: '2001년', kind: '축구전용구장', sup: 'N', group: '수호신', table: true, special: '스카이박스·커플석', park: PK,
+        way: [['지하철', '6호선 월드컵경기장역 1·2번 출구에서 바로 연결돼요.'], B('월드컵경기장 정류장 하차 (간선·지선 다수)'), P('경기장 주차장은 경기일 사전 예약제로 운영될 수 있어요. ' + PK)] },
+      '울산': { tier2: true, full: '울산 HD FC', lg: 'K1', color: '#1A4FA0', name: '울산문수축구경기장', addr: '울산 남구 문수로 44', cap: '37,897석', open: '2001년', kind: '축구전용구장', sup: 'N', group: '처용전', table: true, special: '가족석', park: '경기장 주변 주차장이 넓지만 경기 후 출차가 오래 걸려요.',
+        way: [['시내버스', '문수축구경기장 정류장 하차'], ['KTX', '울산역에서 리무진 버스 또는 택시 약 30분'], P('경기장 주차장 이용 가능 · 경기 후 혼잡')] },
+      '전북': { tier2: true, full: '전북 현대 모터스', lg: 'K1', color: '#0B6B37', name: '전주월드컵경기장', addr: '전북 전주시 덕진구 기린대로 1055', cap: '42,477석', open: '2001년', kind: '축구전용구장', sup: 'N', group: 'MGB', table: true, special: '팬존·가족석', park: '경기장 주차장이 넓은 편이지만 빅매치엔 일찍 만차돼요.',
+        way: [['시내버스', '월드컵경기장 정류장 하차 (전주역·터미널에서 환승)'], ['KTX', '전주역에서 택시 약 15분'], P('경기장 주차장 이용 가능')] },
+      '포항': { full: '포항 스틸러스', lg: 'K1', color: '#141414', name: '포항스틸야드', addr: '경북 포항시 남구 동해안로6213번길 20', cap: '15,521석', open: '1990년', kind: '축구전용구장', sup: 'N', group: '', table: true, special: '피크닉석', park: '주차 공간이 좁아 경기 2시간 전에도 만차될 수 있어요.',
+        way: [['시내버스', '스틸야드 인근 정류장 하차'], ['KTX', '포항역에서 택시 약 25분'], P('인근 공영주차장 이용 권장')] },
+      '대전': { tier2: true, full: '대전하나시티즌', lg: 'K1', color: '#7A1F4E', name: '대전월드컵경기장', addr: '대전 유성구 월드컵대로 32', cap: '40,903석', open: '2001년', kind: '축구전용구장', sup: 'N', group: '', table: true, special: '패밀리석', park: PK,
+        way: [['지하철', '대전 1호선 월드컵경기장역 하차 후 도보 약 5분'], B('월드컵경기장 정류장 하차'), P('경기장 주차장 이용 가능 · ' + PK)] },
+      '강원': { full: '강원 FC', lg: 'K1', color: '#C2510E', name: '강릉 하이원 아레나', addr: '강원 강릉시 남부로 222', cap: '21,146석', open: '1984년', kind: '종합운동장', sup: 'N', group: '', table: true, special: '잔디석', park: '경기장 주차장과 주변 공영주차장을 이용할 수 있어요.',
+        way: [['KTX', '강릉역에서 시내버스 또는 택시 약 10분'], B('종합운동장 정류장 하차'), P('경기장 주차장 이용 가능')] },
+      '광주': { tier2: true, full: '광주 FC', lg: 'K1', color: '#8A6A00', name: '광주월드컵경기장', addr: '광주 서구 금화로 240', cap: '40,245석', open: '2001년', kind: '종합운동장', sup: 'N', group: '', table: true, special: '', park: '경기장 주차장 이용 가능 · 경기일 혼잡',
+        way: [['지하철', '광주 1호선 화정역·상무역에서 버스 환승'], B('월드컵경기장 정류장 하차'), P('경기장 주차장 이용 가능')] },
+      '제주': { tier2: true, full: '제주 SK FC', lg: 'K1', color: '#C25A0C', name: '제주월드컵경기장', addr: '제주 서귀포시 월드컵로 33', cap: '29,791석', open: '2001년', kind: '축구전용구장', sup: 'N', group: '', table: true, special: '바다 전망석', park: '주차 공간이 넉넉한 편이에요.',
+        way: [['버스', '제주공항·제주시에서 급행버스 이용 후 월드컵경기장 정류장 하차'], ['택시', '서귀포 시내에서 약 10분'], P('경기장 주차장 이용 가능')] },
+      '안양': { full: 'FC 안양', lg: 'K1', color: '#5A2D82', name: '안양종합운동장', addr: '경기 안양시 동안구 평촌대로 389', cap: '17,143석', open: '1986년', kind: '종합운동장', sup: 'N', group: '', table: true, special: '가변석', park: PK,
+        way: [['지하철', '4호선 평촌역에서 버스 환승 또는 도보 약 20분'], B('종합운동장 정류장 하차'), P('경기장 주차장 이용 가능 · ' + PK)] },
+      '인천': { full: '인천 유나이티드', lg: 'K1', color: '#1B4FA0', name: '인천축구전용경기장', addr: '인천 중구 참외전로 246', cap: '20,300석', open: '2012년', kind: '축구전용구장', sup: 'S', group: '파랑검정', table: true, special: '파울라인석', park: '주차 공간이 매우 적어요. 지하철을 이용해 주세요.',
+        way: [['지하철', '1호선 도원역 1번 출구 바로 앞이에요.'], B('도원역 정류장 하차'), P('주차 공간이 적어 대중교통 권장')] },
+      '부천': { tier2: true, full: '부천 FC 1995', lg: 'K1', color: '#8E1B2B', name: '부천종합운동장', addr: '경기 부천시 원미구 소향로 125', cap: '34,456석', open: '2001년', kind: '종합운동장', sup: 'N', group: '', table: true, special: '가변석', park: '경기장 주차장 이용 가능 · 경기 후 혼잡',
+        way: [['지하철', '7호선 부천종합운동장역에서 도보 약 3분'], B('종합운동장 정류장 하차'), P('경기장 주차장 이용 가능')] },
+      '대구': { full: '대구 FC', lg: 'K1', color: '#2F6FA8', name: '대구iM뱅크PARK', addr: '대구 북구 고성로 191', cap: '12,415석', open: '2019년', kind: '축구전용구장', sup: 'N', group: '', table: true, special: '골대 뒤 테이블석', park: '전용 주차장이 거의 없어요. 대중교통을 이용해 주세요.',
+        way: [['지하철', '1호선 대구역에서 도보 약 15분 · 3호선 북구청역에서 도보 약 10분'], B('대구iM뱅크PARK 인근 정류장 하차'), P('주변 공영주차장 이용 · 매우 혼잡')] },
+      '수원 삼성': { tier2: true, full: '수원 삼성 블루윙즈', lg: 'K1', color: '#1F4FB8', name: '수원월드컵경기장', addr: '경기 수원시 팔달구 월드컵로 310', cap: '44,031석', open: '2001년', kind: '축구전용구장', sup: 'N', group: '그랑블루', table: true, special: '가족석·커플석', park: PK,
+        way: [['버스', '월드컵경기장 정류장 하차 (수원역·광교에서 다수 노선)'], ['지하철', '수인분당선 매탄권선역에서 도보 약 20분'], P('경기장 주차장 이용 가능 · ' + PK)] },
+      '수원FC': { full: '수원 FC', lg: 'K1', color: '#A3122A', name: '수원종합운동장', addr: '경기 수원시 장안구 경수대로 893', cap: '11,808석', open: '1971년', kind: '종합운동장', sup: 'N', group: '', table: true, special: '가변석', park: PK,
+        way: [['버스', '수원종합운동장 정류장 하차'], ['지하철', '1호선 화서역에서 버스 환승'], P('경기장 주차장 이용 가능 · 혼잡')] },
+      '서울 이랜드': { full: '서울 이랜드 FC', lg: 'K2', color: '#24396B', name: '목동종합운동장', addr: '서울 양천구 안양천로 939', cap: '15,511석', open: '1989년', kind: '종합운동장', sup: 'N', group: '', table: true, special: '가변석', park: PK,
+        way: [['지하철', '5호선 오목교역에서 도보 약 10분'], B('목동운동장 정류장 하차'), P('경기장 주차장 이용 가능 · ' + PK)] },
+      '부산': { full: '부산 아이파크', lg: 'K2', color: '#B01230', name: '부산구덕운동장', addr: '부산 서구 구덕로 210', cap: '12,349석', open: '1928년', kind: '종합운동장', sup: 'N', group: '', table: true, special: '가변석', park: '주차 공간이 적어요.',
+        way: [['지하철', '1호선 동대신역에서 도보 약 10분'], B('구덕운동장 정류장 하차'), P('주변 공영주차장 이용')] },
+      '성남': { full: '성남 FC', lg: 'K2', color: '#222222', name: '탄천종합운동장', addr: '경기 성남시 분당구 탄천로 215', cap: '16,146석', open: '2002년', kind: '종합운동장', sup: 'N', group: '', table: true, special: '가변석', park: '경기장 주차장 이용 가능',
+        way: [['지하철', '수인분당선 야탑역에서 도보 약 15분'], B('탄천종합운동장 정류장 하차'), P('경기장 주차장 이용 가능')] },
+      '전남': { full: '전남 드래곤즈', lg: 'K2', color: '#8E6A00', name: '광양축구전용구장', addr: '전남 광양시 백운로 1655', cap: '13,496석', open: '1993년', kind: '축구전용구장', sup: 'N', group: '', table: true, special: '가족석', park: '경기장 주차장 이용 가능',
+        way: [['버스', '광양 시내에서 축구전용구장 정류장 하차'], ['기차', '광양역에서 택시 약 15분'], P('경기장 주차장 이용 가능')] },
+      '경남': { full: '경남 FC', lg: 'K2', color: '#A31D2C', name: '창원축구센터', addr: '경남 창원시 성산구 비음로 97', cap: '15,074석', open: '2009년', kind: '축구전용구장', sup: 'N', group: '', table: true, special: '가족석', park: '경기장 주차장 이용 가능',
+        way: [['버스', '창원축구센터 정류장 하차'], ['기차', '창원중앙역에서 택시 약 15분'], P('경기장 주차장 이용 가능')] },
+      '충남 아산': { full: '충남아산 FC', lg: 'K2', color: '#1F57A5', name: '이순신종합운동장', addr: '충남 아산시 남부로 370-24', cap: '19,283석', open: '2009년', kind: '종합운동장', sup: 'N', group: '', table: true, special: '가변석', park: '경기장 주차장 이용 가능',
+        way: [['KTX', '천안아산역에서 택시 약 20분'], B('이순신종합운동장 정류장 하차'), P('경기장 주차장 이용 가능')] },
+      '천안': { tier2: true, full: '천안 시티 FC', lg: 'K2', color: '#1A5E9C', name: '천안종합운동장', addr: '충남 천안시 서북구 번영로 208', cap: '26,000석', open: '2001년', kind: '종합운동장', sup: 'N', group: '', table: true, special: '가변석', park: '경기장 주차장 이용 가능',
+        way: [['지하철', '1호선 천안역·두정역에서 버스 환승'], B('종합운동장 정류장 하차'), P('경기장 주차장 이용 가능')] },
+      '김포': { full: '김포 FC', lg: 'K2', color: '#1E6B45', name: '김포솔터축구장', addr: '경기 김포시 구래동 (솔터체육공원 내)', cap: '5,076석', open: '2021년', kind: '축구전용구장', sup: 'N', group: '', table: false, special: '잔디석', park: '주차 공간이 적어요.',
+        way: [['지하철', '김포골드라인 구래역에서 도보 약 15분'], B('솔터체육공원 정류장 하차'), P('솔터체육공원 주차장 · 혼잡')] },
+      '안산': { tier2: true, full: '안산 그리너스 FC', lg: 'K2', color: '#3A2A7A', name: '안산 와~스타디움', addr: '경기 안산시 단원구 화랑로 260', cap: '35,000석', open: '2007년', kind: '종합운동장', sup: 'N', group: '', table: true, special: '가변석', park: '경기장 주차장 이용 가능',
+        way: [['지하철', '4호선 고잔역에서 도보 약 15분'], B('와~스타디움 정류장 하차'), P('경기장 주차장 이용 가능')] },
+      '충북 청주': { full: '충북청주 FC', lg: 'K2', color: '#6B2C3A', name: '청주종합경기장', addr: '충북 청주시 서원구 사직대로 229', cap: '16,280석', open: '1979년', kind: '종합운동장', sup: 'N', group: '', table: false, special: '가변석', park: '주변 공영주차장 이용',
+        way: [['버스', '청주종합경기장 정류장 하차'], ['기차', '오송역에서 급행버스 약 30분'], P('경기장 주변 공영주차장 이용')] },
+      '화성': { tier2: true, full: '화성 FC', lg: 'K2', color: '#B0441A', name: '화성종합경기타운', addr: '경기 화성시 향남읍 향남로 (화성종합경기타운)', cap: '35,270석', open: '2011년', kind: '종합운동장', sup: 'N', group: '', table: true, special: '가변석(서포팅존)', park: '경기장 주차장 이용 가능',
+        way: [['버스', '종합경기타운 정류장 하차'], ['지하철', '서해선 향남역 개통 전까지는 버스·자가용 이용'], P('경기장 주차장 이용 가능')] },
+      '용인': { tier2: true, full: '용인 FC', lg: 'K2', color: '#2E6B3A', name: '용인미르스타디움', addr: '경기 용인시 처인구 백옥대로 1157 (삼가동)', cap: '37,155석', open: '2017년', kind: '종합운동장', sup: 'N', group: '', table: true, special: '가변석', park: '경기장 주차장 이용 가능 · 경기 후 혼잡',
+        way: [['지하철', '용인경전철(에버라인) 운동장·송담대역에서 도보 약 15분'], B('미르스타디움 정류장 하차'), P('경기장 주차장 이용 가능')] },
+      '파주': { full: '파주 프런티어 FC', lg: 'K2', color: '#1C5D8C', name: '파주스타디움', addr: '경기 파주시 (파주스타디움)', cap: '구단 공지 확인', open: '-', kind: '종합운동장', sup: 'N', group: '', table: false, special: '가변석', park: '경기장 주차장 이용 가능',
+        way: [['지하철', '경의중앙선 금촌역에서 버스 환승'], B('파주스타디움 정류장 하차'), P('경기장 주차장 이용 가능')] },
+      '김해': { full: '김해 FC 2008', lg: 'K2', color: '#B5121B', name: '김해종합운동장', addr: '경남 김해시 (김해종합운동장)', cap: '15,066석', open: '2024년 (리모델링)', kind: '종합운동장', sup: 'N', group: '', table: true, special: '가변석', park: '경기장 주차장 이용 가능',
+        way: [['경전철', '부산김해경전철 김해시청역에서 버스 환승'], B('김해종합운동장 정류장 하차'), P('경기장 주차장 이용 가능')] },
+      '상무': { full: '상무', lg: 'K2', color: '#6B1E2E', name: '2027 홈 경기장 미정', addr: '2027시즌은 프로축구연맹 직영으로 운영되며, 새 연고지와 홈 경기장은 아직 정해지지 않았어요.', cap: '-', open: '-', kind: '-', sup: 'N', group: '', table: false, special: '', none: true, park: '-',
+        way: [['안내', '홈 경기장이 정해지면 교통 정보가 업데이트돼요.']] },
+    };
+    return this._sd;
+  }
+  lay(team) {
+    // 면 기준: N=왼쪽, S=오른쪽, E=위, W=아래(본부석). 세그먼트 = [구역, 비율, 라벨]
+    const L = (o) => Object.assign({ shape: 'rect', track: false, t2: [], v: [], corners: null, ok: false, note: {} }, o);
+    const home = (sup) => sup === 'S' ? { N: [['away', 1, '원정석']], S: [['sup', 1, '응원석']] } : { N: [['sup', 1, '응원석']], S: [['away', 1, '원정석']] };
+    const W3 = [['w', 0.34, '일반 W'], ['table', 0.32, '테이블'], ['w', 0.34, '']];
+    const STD = (o) => L(Object.assign({ E: [['e', 1, '일반석 E']], W: [['w', 1, '일반석 W']] }, home(o && o.sup), o || {}));
+    const M = {
+      '서울': L({ shape: 'bowl', t2: ['N', 'S', 'E', 'W'], ok: true, N: [['sup', 1, 'N석 응원석']], S: [['away', 1, 'S석 원정석']], E: [['e', 1, 'E석 일반석']], W: [['w', 0.36, 'W석'], ['table', 0.28, '테이블'], ['w', 0.36, '']], corners: 'gen',
+        note: { sup: '수호신 서포터즈가 모이는 N석이에요. 경기 내내 서서 응원가를 불러요.', away: 'FC서울은 중립석 대신 S구역 전체를 원정석으로 운영해요.', w: '선수단 벤치와 가장 가까운 쪽이라 가격이 높은 편이에요.', e: '벤치 맞은편이에요. 치어리더가 있고 가족·학생 팬이 많아요. 낮 경기엔 햇빛이 강해요.', table: 'W석 K·L구역에 테이블석이 있어요.' } }),
+      '울산': L({ shape: 'bowl', t2: ['N', 'S', 'E', 'W'], ok: true, N: [['away', 1, 'N석 원정석']], S: [['sup', 1, 'S석 응원석']], E: [['e', 1, 'E석 일반석']], W: [['w', 1, 'W석 본부석']], corners: 'gen',
+        note: { sup: '2015시즌부터 S구역이 처용전사 응원석이에요. 전광판을 등지고 응원해요.', away: '원정석은 N구역이에요.', w: '여름 낮 경기엔 W석과 S석 쪽에 그늘이 생겨요.', e: '낮 경기엔 직사광선을 그대로 받아요.' } }),
+      '전북': L({ shape: 'bowl', t2: ['N', 'S', 'E', 'W'], ok: true, N: [['sup', 1, 'N석 스탠딩']], S: [['away', 1, 'S석 원정석']], E: [['e', 1, 'E석 일반석']], W: [['w', 1, 'W석 본부석']], corners: 'gen',
+        note: { sup: '북측 스탠딩석에서 MGB가 서서 응원해요. 2022년에 스탠딩석이 크게 넓어졌어요.' } }),
+      '포항': L({ ok: true, t2: ['W'], N: [['sup', 1, 'N석 서포팅존']], S: [['away', 0.5, '원정석'], ['table', 0.5, '바테이블']], E: [['e', 1, '청암 E석']], W: [['w', 0.3, 'W석'], ['special', 0.4, '프리미엄'], ['w', 0.3, '']],
+        note: { sup: 'N석 1층 서포팅존이에요. 일반석보다 간격이 넓어요.', table: 'S구역 1층에 바 테이블석과 2인 테이블석, 프라이빗 라운지가 있어요. 2인 테이블석은 원정석에도 있어요.', special: 'W석 1층 프리미엄석이에요. 선수단 벤치 바로 뒤쪽이에요.', e: '2026시즌 접이식 의자로 바뀐 청암 E석이에요.', neutral: '홈·원정 팬이 함께 앉는 올팬존도 운영해요.' } }),
+      '대전': STD({ shape: 'bowl', t2: ['N', 'S', 'E', 'W'], corners: 'gen', note: { special: '데크존 같은 특성화석과 치어리더 응원존을 운영해요.' } }),
+      '강원': L({ track: true, v: ['N', 'E'], ok: true, N: [['sup', 1, 'N 가변석']], S: [['away', 1, '원정석']], E: [['e', 1, 'E석']], W: [['w', 0.35, 'W석'], ['special', 0.3, '스카이'], ['w', 0.35, '']],
+        note: { sup: '트랙 위 N구역 가변석이 응원석이에요. 매 경기 매진될 만큼 인기예요.', special: '스카이라운지 같은 특수 좌석이 있어요.', e: '춘천 경기 땐 E구역에도 가변석과 테이블석이 설치돼요.' } }),
+      '광주': STD({ track: true, t2: ['E', 'W'], corners: null, note: { sup: '2025시즌부터 광주월드컵경기장을 홈으로 써요. 구역 배치는 구단 공지를 확인해 주세요.' } }),
+      '제주': STD({ shape: 'bowl', t2: ['E', 'W'], corners: 'gen', S: [['away', 0.5, '원정석'], ['neutral', 0.5, '올팬존']], note: { neutral: '2025년부터 상호 응원 존중에 동의한 관중이 홈·원정 함께 앉는 올팬존을 운영해요.', special: '이름을 새길 수 있는 프리미엄석이 있어요.' } }),
+      '안양': L({ track: true, ok: true, N: [['sup', 1, '응원석']], S: [['away', 1, '원정석']], E: [['e', 1, 'E석']], W: [['w', 1, 'W석 본부석']], corners: 'special',
+        note: { special: '2026년 주경기장 북측에 돗자리·테이블로 보는 피크닉 관람석(288석)이 생겼어요.', sup: '서포터즈 RED가 응원하는 구역이에요.' } }),
+      '인천': L({ ok: true, N: [['away', 0.55, '원정석'], ['neutral', 0.45, '가족석']], S: [['sup', 1, 'S석 스탠딩']], E: [['e', 0.6, 'E석'], ['table', 0.4, '테이블']], W: [['w', 0.35, 'W석'], ['special', 0.3, '프리미엄'], ['w', 0.35, '']],
+        note: { sup: 'S석은 서서 응원하는 스탠딩석이에요. 2024년 하단에서 상단까지 넓혀 좌석이 2배가 됐어요.', away: 'N석에 원정석이 있고 따로 마련된 문으로 입장해요.', neutral: 'N석 일부는 가족 응원석이에요.', table: 'E석에 2인 테이블석이 있어요.', special: 'W석에 프리미엄석과 우대석이 있어요.' } }),
+      '부천': L({ track: true, v: ['N', 'E'], ok: true, t2: ['W'], N: [['sup', 1, 'N 가변석']], S: [['away', 1, '원정석']], E: [['e', 0.65, 'E 가변석'], ['table', 0.35, '테이블']], W: [['w', 1, 'W석 본부석']],
+        note: { sup: '트랙 위 N석 가변석에서 헤르메스가 응원해요.', table: 'E석·N석 가변석 안에 스탠딩석과 테이블석이 있어요.' } }),
+      '대구': L({ ok: true, N: [['away', 0.5, '원정석'], ['neutral', 0.5, '중립석']], S: [['sup', 1, 'S석 응원석']], E: [['e', 1, 'E석']], W: [['w', 1, 'W석 본부석']],
+        note: { away: 'N석 가운데 출입구 왼쪽이 원정 응원석이에요.', neutral: 'N석 출입구 오른쪽은 중립 응원석이에요.', sup: '관중석과 그라운드가 아주 가까운 축구전용구장이에요.' } }),
+      '수원 삼성': L({ shape: 'bowl', t2: ['N', 'S', 'E', 'W'], ok: true, N: [['sup', 1, 'N석 응원석']], S: [['away', 1, 'S석 원정석']], E: [['e', 1, 'E석']], W: [['w', 1, 'W석 본부석']], corners: 'gen',
+        note: { sup: '프렌테 트리콜로가 모이는 N석이에요.', away: '원정 팬은 S석 쪽에 앉아요.', e: '모든 구역이 2층 구조예요. 하층 22.9도, 상층 33.9도 경사라 어디서든 시야가 좋아요.' } }),
+      '수원FC': L({ track: true, v: ['N'], ok: true, N: [['sup', 1, 'N 가변석']], S: [['away', 1, '원정석']], E: [['e', 1, 'E석']], W: [['w', 1, 'W석 본부석']],
+        note: { sup: '2016년부터 N석 중심으로 가변석을 운영해요.', away: '원정석에는 가변석이 없어요.' } }),
+      '서울 이랜드': L({ track: true, ok: true, N: [['away', 1, '원정석']], S: [['sup', 1, 'S석 응원석']], E: [['e', 1, 'E석']], W: [['w', 1, 'W석 본부석']],
+        note: { sup: '홈 팬은 S석에 모여 응원해요. 가변석은 아직 없어서 트랙만큼 그라운드와 거리가 있어요.' } }),
+      '부산': L({ track: true, N: [['sup', 1, '응원석']], S: [['away', 1, '원정석']], E: [['e', 1, 'E석 (지붕 없음)']], W: [['w', 0.35, 'W석'], ['table', 0.3, '테이블'], ['w', 0.35, '']],
+        note: { table: '본부석 중앙에 테이블석과 VIP석이 있어요.', e: '본부석 맞은편은 지붕이 없어 비 오는 날엔 우비를 챙기세요.' } }),
+      '성남': L({ track: true, v: ['N'], ok: true, N: [['sup', 1, 'N 가변석']], S: [['away', 0.5, '원정석'], ['neutral', 0.5, '올팬존']], E: [['e', 1, 'E석']], W: [['w', 0.35, 'W석'], ['table', 0.3, '테이블'], ['w', 0.35, '']],
+        note: { sup: '서포터즈석인 N석 앞 트랙에 720석 가변석이 있어요.', neutral: '2026시즌부터 올팬존을 운영해요.', table: '2026시즌 테이블석이 생겼어요. 위치는 예매 좌석도를 확인해 주세요.' } }),
+      '전남': STD({}),
+      '경남': STD({}),
+      '충남 아산': STD({ track: true, v: ['N'], note: { sup: '2025년 새로 가변석을 설치했어요.' } }),
+      '천안': STD({ track: true }),
+      '김포': STD({ W: [['w', 1, 'W석']] }),
+      '안산': STD({ track: true, t2: ['W'] }),
+      '충북 청주': STD({ track: true }),
+      '화성': L({ track: true, v: ['N'], ok: true, t2: ['W'], N: [['sup', 1, 'N 서포팅존']], S: [['away', 1, '원정석']], E: [['e', 1, 'E석']], W: [['w', 1, 'W석 본부석']],
+        note: { sup: 'N석 앞 육상 트랙에 가변석(서포팅존)이 있어요. 2026시즌 400석으로 두 배 늘었어요.' } }),
+      '용인': STD({ track: true, t2: ['E', 'W'] }),
+      '파주': STD({ track: true, v: ['N'], note: { sup: '2026시즌 처음 가변석을 선보였어요.' } }),
+      '김해': STD({ track: true }),
+      '상무': STD({}),
+    };
+    return M[team] || STD({});
+  }
+  readStored() {
+    const c = [];
+    try { if (window.top && window.top.__jgStad) c.push(window.top.__jgStad); } catch (e) {}
+    try { if (window.__jgStad) c.push(window.__jgStad); } catch (e) {}
+    try { c.push(JSON.parse(window.localStorage.getItem('jg-stadium-v1') || 'null')); } catch (e) {}
+    try { c.push(JSON.parse(window.sessionStorage.getItem('jg-stadium-v1') || 'null')); } catch (e) {}
+    let b = null;
+    c.forEach((v) => { if (v && typeof v === 'object' && (!b || (v.t || 0) > (b.t || 0))) b = v; });
+    return b;
+  }
+  readTeam() {
+    const c = [];
+    try { if (window.top && window.top.__jgProf) c.push(window.top.__jgProf); } catch (e) {}
+    try { c.push(JSON.parse(window.localStorage.getItem('jg-profile-v1') || 'null')); } catch (e) {}
+    let b = null;
+    c.forEach((v) => { if (v && typeof v === 'object' && (!b || (v.t || 0) > (b.t || 0))) b = v; });
+    return b && b.team;
+  }
+  pickKey() {
+    const D = this.sdata();
+    const st = this.readStored();
+    if (st) {
+      if (st.team && D[st.team] && (!st.stadium || D[st.team].name === st.stadium)) return st.team;
+      const hit = Object.keys(D).find((k) => D[k].name === st.stadium);
+      if (hit) return hit;
+      if (st.stadium && st.stadium.indexOf('서울월드컵') >= 0) return '서울';
+      if (st.team && D[st.team]) return st.team;
+    }
+    const t = this.readTeam();
+    return t && D[t] ? t : '서울';
+  }
+  renderVals() {
+    const s = this.state;
+    const D = this.sdata();
+    const d = D[s.key] || D['서울'];
+    const team = s.key;
+    const supName = d.group ? '서포터즈 ' + d.group : '홈 서포터즈';
+    const lay = this.lay(team);
+    const SEATC = { sup: '#E03A3E', away: '#334155', neutral: '#8B5CF6', e: '#2F6FDB', w: '#12A3B5', table: '#E8A317', special: '#22A06B', gen: '#9AA6B8' };
+    const sideOf = (id) => ['N', 'S', 'E', 'W'].filter((k) => (lay[k] || []).some((g) => g[0] === id));
+    const sideName = { N: 'N석', S: 'S석', E: 'E석', W: 'W석' };
+    const where = (id) => { const a = sideOf(id); return a.length ? a.map((k) => sideName[k]).join('·') : (id === 'special' && lay.corners === 'special' ? '코너' : ''); };
+    const GEN = {
+      sup: supName + '이 서서 응원가를 부르며 90분 내내 응원하는 구역이에요. 응원 열기를 제대로 느끼고 싶다면 추천해요.',
+      away: '원정팀 팬 전용 구역이에요. 원정팀 유니폼·응원 도구는 이 구역에서만 사용할 수 있어요.',
+      neutral: '어느 팀을 응원하든 함께 앉을 수 있는 구역이에요. 상대 팀을 향한 과한 응원은 자제해요.',
+      e: '측면 좌석이라 경기 전체 흐름이 잘 보여요. 낮 경기에는 햇빛을 마주 볼 수 있어요.',
+      w: '본부석·선수단 벤치 쪽 측면 좌석이에요. 중계 화면과 비슷한 시야예요.',
+      table: '테이블이 있어 음식을 두고 편하게 볼 수 있어요. 2~4인 단위로 파는 경우가 많아 동행과 예매하기 좋아요.',
+      special: '좌석 수가 적은 이색 좌석이에요. 빨리 매진되니 예매 오픈 시간을 미리 확인하세요.',
+    };
+    const NAME = { sup: '응원석', away: '원정석', neutral: '중립석', e: '일반석(E)', w: '일반석(W)', table: '테이블석', special: '특성화석' };
+    const present = ['sup', 'away', 'neutral', 'e', 'w', 'table', 'special'].filter((id) => sideOf(id).length || (id === 'special' && lay.corners === 'special'));
+    const SEATS = [{ id: 'all', label: '전체' }].concat(present.map((id) => ({ id, label: NAME[id], t: NAME[id] + (where(id) ? ' · ' + where(id) : ''),
+      d: (lay.note[id] ? lay.note[id] + ' ' : '') + GEN[id] })));
+    const sel = present.indexOf(s.seat) >= 0 ? s.seat : 'all';
+    const VW = 300, VH = 270;
+    const P = (r) => 'left:' + (r.x / VW * 100) + '%;top:' + (r.y / VH * 100) + '%;width:' + (r.w / VW * 100) + '%;height:' + (r.h / VH * 100) + '%';
+    const lit = (id) => id === 'gen' ? sel === 'all' : (sel === 'all' || sel === id);
+    const track = !!lay.track, t2 = lay.t2 || [], bowl = lay.shape === 'bowl';
+    const shapes = [], LBL = [];
+    const box = (r, bg, rx, extra) => shapes.push('position:absolute;' + P(r) + ';box-sizing:border-box;border-radius:' + rx + 'px;background:' + bg + (extra ? ';' + extra : '') + ';transition:background .15s');
+    const GRAY = '#E1E5EC', GRAY2 = '#EDF0F4';
+    const col = (id) => lit(id) ? SEATC[id] : GRAY;
+    const col2 = (id) => lit(id) ? SEATC[id] + '6E' : GRAY2;
+    const A = { x0: 14, y0: 18, x1: 286, y1: 252 };
+    box({ x: A.x0, y: A.y0, w: A.x1 - A.x0, h: A.y1 - A.y0 }, '#F3F5F8', bowl ? 60 : 16, 'border:1px solid #D5DAE3');
+    let B = { x0: A.x0 + 4, y0: A.y0 + 4, x1: A.x1 - 4, y1: A.y1 - 4 };
+    const segs = (side) => lay[side] || [];
+    // 면을 따라 세그먼트를 그림
+    const strip = (side, R, fill, withLabel) => {
+      const list = segs(side); const horiz = side === 'E' || side === 'W'; const len = horiz ? R.w : R.h; let pos = 0; const g = 2;
+      list.forEach((sg) => {
+        const L = len * sg[1] - (list.length > 1 ? g : 0);
+        const r = horiz ? { x: R.x + pos, y: R.y, w: L, h: R.h } : { x: R.x, y: R.y + pos, w: R.w, h: L };
+        box(r, fill(sg[0]), bowl ? 8 : 5);
+        if (withLabel && sg[2] && L > 26) LBL.push({ id: sg[0], t: sg[2], c: [r.x + r.w / 2, r.y + r.h / 2], vert: !horiz });
+        pos += len * sg[1] + (list.length > 1 ? g / (list.length - 1) : 0);
+      });
+    };
+    if (t2.length) {
+      const T2 = 12, inset = bowl ? 30 : 34;
+      if (t2.indexOf('E') >= 0) strip('E', { x: B.x0 + inset, y: B.y0, w: B.x1 - B.x0 - inset * 2, h: T2 }, col2, false);
+      if (t2.indexOf('W') >= 0) strip('W', { x: B.x0 + inset, y: B.y1 - T2, w: B.x1 - B.x0 - inset * 2, h: T2 }, col2, false);
+      if (t2.indexOf('N') >= 0) strip('N', { x: B.x0, y: B.y0 + inset, w: T2, h: B.y1 - B.y0 - inset * 2 }, col2, false);
+      if (t2.indexOf('S') >= 0) strip('S', { x: B.x1 - T2, y: B.y0 + inset, w: T2, h: B.y1 - B.y0 - inset * 2 }, col2, false);
+      B = { x0: B.x0 + T2 + 4, y0: B.y0 + T2 + 4, x1: B.x1 - T2 - 4, y1: B.y1 - T2 - 4 };
+    }
+    const T = 24, gp = 3;
+    const ex0 = B.x0 + T + gp, ex1 = B.x1 - T - gp, ey0 = B.y0 + T + gp, ey1 = B.y1 - T - gp;
+    strip('E', { x: ex0, y: B.y0, w: ex1 - ex0, h: T }, col, true);
+    strip('W', { x: ex0, y: B.y1 - T, w: ex1 - ex0, h: T }, col, true);
+    strip('N', { x: B.x0, y: ey0, w: T, h: ey1 - ey0 }, col, true);
+    strip('S', { x: B.x1 - T, y: ey0, w: T, h: ey1 - ey0 }, col, true);
+    if (lay.corners) {
+      const cc = lay.corners === 'special' ? 'special' : 'gen';
+      [[B.x0, B.y0, '0 0 0 0'], [B.x1 - T, B.y0], [B.x0, B.y1 - T], [B.x1 - T, B.y1 - T]].forEach((p) => box({ x: p[0], y: p[1], w: T, h: T }, col(cc), bowl ? 14 : 6));
+      if (cc === 'special') LBL.push({ id: 'special', t: '특성', c: [B.x0 + T / 2, B.y0 + T / 2] });
+    }
+    const IA = { x0: B.x0 + T + 6, y0: B.y0 + T + 6, x1: B.x1 - T - 6, y1: B.y1 - T - 6 };
+    const aw = IA.x1 - IA.x0, ah = IA.y1 - IA.y0, cx = (IA.x0 + IA.x1) / 2, cy = (IA.y0 + IA.y1) / 2;
+    let pW = aw * 0.7, pH = pW * 0.64;
+    if (pH > ah * 0.74) { pH = ah * 0.74; pW = pH / 0.64; }
+    if (track) {
+      pH = Math.min(ah * 0.58, (aw * 0.5) * 0.64); const th0 = pH + 20;
+      pW = Math.min(pH / 0.64, aw - th0 * 0.95 - 6); pH = Math.min(pH, pW * 0.66);
+      const th = pH + 20, tw = pW + th * 0.95;
+      box({ x: cx - tw / 2, y: cy - th / 2, w: tw, h: th }, '#C9694C', 999);
+      box({ x: cx - tw / 2 + 5, y: cy - th / 2 + 5, w: tw - 10, h: th - 10 }, 'transparent', 999, 'border:1px dashed rgba(255,255,255,0.65)');
+      // 트랙 위 가변석
+      const V = 9, vg = 3;
+      (lay.v || []).forEach((side) => {
+        const c0 = (segs(side)[0] || ['gen'])[0];
+        if (side === 'N') box({ x: cx - pW / 2 - vg - V, y: cy - pH / 2, w: V, h: pH }, col(c0), 3);
+        if (side === 'S') box({ x: cx + pW / 2 + vg, y: cy - pH / 2, w: V, h: pH }, col(c0), 3);
+        if (side === 'E') box({ x: cx - pW / 2, y: cy - pH / 2 - vg - V, w: pW, h: V }, col(c0), 3);
+        if (side === 'W') box({ x: cx - pW / 2, y: cy + pH / 2 + vg, w: pW, h: V }, col(c0), 3);
+      });
+    }
+    const I = { x0: cx - pW / 2, y0: cy - pH / 2, x1: cx + pW / 2, y1: cy + pH / 2 };
+    const pw = I.x1 - I.x0, ph = I.y1 - I.y0, LN = 'rgba(255,255,255,0.8)';
+    box({ x: I.x0, y: I.y0, w: pw, h: ph }, '#3E9A5B', 3);
+    box({ x: I.x0 + 4, y: I.y0 + 4, w: pw - 8, h: ph - 8 }, 'transparent', 0, 'border:1.5px solid ' + LN);
+    box({ x: I.x0 + pw / 2, y: I.y0 + 4, w: 0, h: ph - 8 }, 'transparent', 0, 'border-left:1.5px solid ' + LN);
+    const cr = Math.min(pw, ph) * 0.16;
+    box({ x: I.x0 + pw / 2 - cr, y: I.y0 + ph / 2 - cr, w: cr * 2, h: cr * 2 }, 'transparent', 999, 'border:1.5px solid ' + LN);
+    const bw = pw * 0.13, bh = ph * 0.46;
+    box({ x: I.x0 + 4, y: I.y0 + ph / 2 - bh / 2, w: bw, h: bh }, 'transparent', 0, 'border:1.5px solid ' + LN + ';border-left:none');
+    box({ x: I.x1 - 4 - bw, y: I.y0 + ph / 2 - bh / 2, w: bw, h: bh }, 'transparent', 0, 'border:1.5px solid ' + LN + ';border-right:none');
+    const zoneLabels = LBL.filter((l) => lit(l.id)).map((l) => ({ t: l.t,
+      st: 'position:absolute;left:' + (l.c[0] / VW * 100) + '%;top:' + (l.c[1] / VH * 100) + '%;transform:translate(-50%,-50%);font-size:' + (l.vert ? '9px' : '9.5px') + ';font-weight:700;color:#FFFFFF;white-space:nowrap;pointer-events:none' + (l.vert ? ';writing-mode:vertical-rl;letter-spacing:1px' : '') }));
+    const sw = (bg) => 'flex:none;width:14px;height:10px;border-radius:3px;background:' + bg;
+    const legend = [{ t: t2.length ? '1층' : '관중석', sw: sw('#5B6475') }];
+    if (t2.length) legend.push({ t: '2층 (연한 색)', sw: sw('#5B64756E') });
+    if (track) legend.push({ t: '육상 트랙', sw: sw('#C9694C') });
+    if ((lay.v || []).length) legend.push({ t: '트랙 위 가변석', sw: sw('#5B6475') + ';height:5px' });
+    if (lay.corners === 'gen') legend.push({ t: '코너 일반석', sw: sw(SEATC.gen) });
+    legend.push({ t: '그라운드', sw: sw('#3E9A5B') });
+    const cur = SEATS.find((x) => x.id === sel);
+
+    const NC = [{ id: 'food', label: '맛집' }, { id: 'cafe', label: '카페' }, { id: 'store', label: '편의점' }, { id: 'park', label: '주차' }];
+    const NEAR = {
+      food: [{ icon: '🍲', t: '경기 전 든든한 국밥집', d: '[예시] 경기장 정문 방향 · 영업 10:00~22:00', tags: ['혼밥 가능', '동행 후기 12'], dist: '도보 6분' },
+        { icon: '🍗', t: '치킨·맥주 펍', d: '[예시] 중계 화면 있음 · 경기 후 뒷풀이 인기', tags: ['단체석', '펍관 추천'], dist: '도보 9분' },
+        { icon: '🍜', t: '분식 포장 전문점', d: '[예시] 경기장 반입용 포장 많이 해요', tags: ['포장', '빠른 회전'], dist: '도보 4분' }],
+      cafe: [{ icon: '☕', t: '경기장 앞 카페', d: '[예시] 경기 2시간 전부터 혼잡해요', tags: ['콘센트', '동행 모임 장소'], dist: '도보 3분' },
+        { icon: '🧁', t: '디저트 카페', d: '[예시] 조용히 기다리기 좋아요', tags: ['조용함'], dist: '도보 10분' }],
+      store: [{ icon: '🏪', t: '편의점 (경기장 1층)', d: '[예시] 경기 시작 직전 줄이 길어요', tags: ['경기장 안'], dist: '경기장 안' },
+        { icon: '🏪', t: '편의점 (역 출구 앞)', d: '[예시] 입장 전에 미리 사 두면 편해요', tags: ['역 근처'], dist: '도보 5분' }],
+      park: [{ icon: '🅿️', t: '경기장 주차장', d: d.park, tags: ['경기일 혼잡'], dist: '경기장' },
+        { icon: '🅿️', t: '인근 공영주차장', d: '[예시] 경기 종료 후 출차 대기가 짧은 편', tags: ['공영'], dist: '도보 8분' }],
+    };
+    const lgName = (k) => (D[k] && D[k].lg === 'K2') ? 'K리그2' : 'K리그1';
+    const opp = (D[team] && D[team].lg === 'K2') ? ['부산', '성남', '전남'] : ['울산', '전북', '포항'];
+    const short = (t) => ({ '수원 삼성': '수원', '서울 이랜드': '이랜드', '충남 아산': '아산', '충북 청주': '청주' }[t] || t);
+    const when = ['3/1(월) 14:00', '3/13(토) 16:30', '4/3(토) 16:30'];
+    const nexts = d.none ? [] : opp.filter((o) => o !== team).slice(0, 3).map((o, i) => ({ lg: lgName(team), when: when[i], vs: short(team) + ' vs ' + short(o),
+      badge: 'flex:none;font-size:11px;font-weight:700;color:#FFFFFF;background:' + (lgName(team) === 'K리그2' ? '#B04A12' : '#1F4FB8') + ';padding:2px 7px;border-radius:5px' }));
+    const tabBox = (on) => 'min-height:38px;padding:0 16px;border-radius:999px;font-size:13px;font-weight:700;border:1px solid ' + (on ? '#111A2E' : '#E2E6EE') + ';background:' + (on ? '#111A2E' : '#FFFFFF') + ';color:' + (on ? '#FFFFFF' : '#3D4452');
+    const q = encodeURIComponent(d.none ? '' : d.name);
+    return {
+      name: d.name, addr: d.addr, homeLabel: d.full + ' 홈구장',
+      backHref: this.from + '.dc.html',
+      goBack: () => { const v = { to: this.from, t: Date.now() }; const raw = JSON.stringify(v);
+        try { window.localStorage.setItem('jg-back-v1', raw); } catch (e) {} try { window.sessionStorage.setItem('jg-back-v1', raw); } catch (e) {}
+        try { window['__jg-back-v1'] = v; } catch (e) {} try { window.top['__jg-back-v1'] = v; } catch (e) {} },
+      heroBox: 'display:flex;flex-direction:column;gap:10px;border-radius:20px;padding:20px;color:#FFFFFF;background:' + d.color,
+      basics: [{ k: '수용 인원', v: d.cap }, { k: '개장', v: d.open }, { k: '구장 형태', v: d.kind + (d.none ? '' : (lay.t2 || []).length ? ' · 관중석 1·2층' : ' · 관중석 1층') + ((lay.v || []).length ? ' · 트랙 위 가변석' : '') }, { k: '홈 팀', v: d.full + ' (' + (d.lg === 'K2' ? 'K리그2' : 'K리그1') + ')' }],
+      stabs: [{ id: 'seat', label: '좌석 안내' }, { id: 'way', label: '교통' }].map((x) => ({ ...x, on: s.tab === x.id, pick: () => this.setState({ tab: x.id }), box: tabBox(s.tab === x.id) })),
+      isSeat: s.tab === 'seat', isWay: s.tab === 'way',
+      seats: SEATS.map((x) => {
+        const on = x.id === sel, col = SEATC[x.id] || '#111A2E';
+        return { label: x.label, on, pick: () => this.setState({ seat: x.id === sel && x.id !== 'all' ? 'all' : x.id }),
+          chip: 'display:flex;align-items:center;gap:6px;min-height:36px;padding:0 12px 0 9px;border-radius:999px;font-size:13px;font-weight:700;border:1px solid ' + (on ? col : '#E2E6EE') + ';background:' + (on ? col + '14' : '#FFFFFF') + ';color:#111A2E',
+          box: 'flex:none;width:16px;height:16px;border-radius:4px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;border:2px solid ' + col + ';background:' + (on ? col : '#FFFFFF') };
+      }),
+      allSel: sel === 'all', hasDesc: sel !== 'all', descTitle: cur && cur.t || '', descText: cur && cur.d || '',
+      descBox: 'display:flex;flex-direction:column;gap:6px;border-radius:12px;padding:12px 14px;border-left:4px solid ' + (SEATC[sel] || '#111A2E') + ';background:' + ((SEATC[sel] || '#111A2E') + '12'),
+      mapNote: d.none ? '홈 경기장이 정해지면 좌석 배치가 표시돼요.' : lay.ok ? '구단 발표와 언론 보도로 확인한 구역 배치예요. 블록 번호와 세부 좌석은 시즌·경기마다 달라질 수 있으니 예매처 좌석도를 함께 확인해 주세요.' : '이 경기장은 공개된 구역 배치 정보가 부족해 일반적인 배치로 표시했어요. 예매 전에 예매처 좌석도를 꼭 확인해 주세요.',
+      mapNoteBox: 'margin:0;font-size:12px;line-height:1.6;' + (lay.ok || d.none ? 'color:#5B6475' : 'color:#7A3410;background:#FFF5F0;border-radius:10px;padding:8px 10px'),
+      shapes, zoneLabels, legend, mapAria: d.name + ' 좌석 배치도' + (t2 ? '(1·2층)' : '') + (track ? ', 육상 트랙 있음' : '') + ', ' + (sel === 'all' ? '전체 좌석' : cur.label) + ' 표시',
+      ways: d.way.map((w) => ({ t: w[0], d: w[1] })), wayShort: d.way[0][1],
+      noNext: nexts.length === 0, nexts,
+      mapOpen: s.map, openMap: () => this.setState({ map: true }), closeMap: () => this.setState({ map: false }),
+      mapLink: 'https://map.kakao.com/link/search/' + q, routeLink: 'https://map.kakao.com/?eName=' + q,
+      nearOpen: s.near, openNear: () => this.setState({ near: true }), closeNear: () => this.setState({ near: false }),
+      ncats: NC.map((c) => ({ ...c, on: s.ncat === c.id, pick: () => this.setState({ ncat: c.id }), box: tabBox(s.ncat === c.id) + ';flex:none' })),
+      nears: NEAR[s.ncat].map((p) => ({ ...p, thumb: 'flex:none;width:44px;height:44px;border-radius:12px;background:#F3F5F8;display:flex;align-items:center;justify-content:center;font-size:22px' })),
+    };
+  }
+}
+</script>
+</body>
+</html>

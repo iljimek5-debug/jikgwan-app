@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>경기장 도장 깨기</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&amp;display=swap">
+<style>
+body{margin:0;overflow:hidden}
+*{scrollbar-width:none}*::-webkit-scrollbar{display:none}
+main{overflow-x:hidden}main>*{flex-shrink:0}
+a{color:inherit;text-decoration:none}a:hover{color:inherit}
+button{font:inherit;cursor:pointer}
+</style>
+</helmet>
+<div style="width:390px;height:844px;box-sizing:border-box;display:flex;flex-direction:column;background:#F3F5F8;font-family:'Noto Sans KR',sans-serif;color:#111A2E;overflow:hidden;position:relative">
+<header style="flex:none;background:#FFFFFF;border-bottom:1px solid #E2E6EE;padding:0 16px 12px;display:flex;flex-direction:column;gap:8px"><div style="height:56px;display:flex;align-items:center;gap:4px"><a href="Record.dc.html" aria-label="뒤로" style="width:44px;height:44px;display:flex;align-items:center;justify-content:center;margin-left:-10px"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a><h1 style="margin:0;font-size:18px;font-weight:700;flex:1">경기장 도장 깨기</h1><button type="button" onClick="{{openAdd}}" style="display:flex;align-items:center;gap:4px;min-height:40px;padding:0 12px;border:1px solid #E2E6EE;border-radius:10px;background:#FFFFFF;color:#111A2E;font-size:14px;font-weight:700"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>직접 추가</button></div><div role="tablist" style="display:flex;background:#E6E9F0;border-radius:12px;padding:4px;gap:4px"><sc-for list="{{tabs}}" as="t" hint-placeholder-count="2"><button type="button" role="tab" aria-selected="{{t.on}}" onClick="{{t.pick}}" style="{{t.box}}">{{t.label}}</button></sc-for></div></header>
+<main style="flex:1;overflow-y:auto;padding:16px 16px 32px;display:flex;flex-direction:column;gap:14px">
+
+<sc-if value="{{isDom}}" hint-placeholder-val="{{true}}"><div style="display:flex;flex-direction:column;gap:14px">
+<section style="background:#0F6B5C;color:#FFFFFF;border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:12px"><span style="font-size:16px;font-weight:700;color:#FFFFFF">{{qDom}}</span><div style="display:flex;align-items:flex-end;justify-content:space-between;gap:8px"><span><b style="font-size:30px;font-weight:900">{{kDone}}</b><span style="font-size:15px;font-weight:700"> / {{kTotal}}곳</span></span><span style="font-size:13px;font-weight:700;color:#CFEDE6">{{kPct}}% 완료</span></div><div style="height:8px;border-radius:4px;background:rgba(255,255,255,0.22);overflow:hidden"><div style="{{kBar}}"></div></div><div style="height:1px;background:rgba(255,255,255,0.18)"></div><div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));text-align:center"><span style="display:flex;flex-direction:column;gap:2px"><b style="font-size:18px;font-weight:900">{{k1Done}}/{{k1Total}}</b><span style="font-size:12px;color:#CFEDE6">K리그1</span></span><span style="display:flex;flex-direction:column;gap:2px"><b style="font-size:18px;font-weight:900">{{k2Done}}/{{k2Total}}</b><span style="font-size:12px;color:#CFEDE6">K리그2</span></span><span style="display:flex;flex-direction:column;gap:2px"><b style="font-size:18px;font-weight:900">{{etcDone}}곳</b><span style="font-size:12px;color:#CFEDE6">기타 국내</span></span></div></section>
+
+<section style="background:#FFFFFF;border:1px solid #E2E6EE;border-radius:16px;padding:16px 12px;display:flex;flex-direction:column;gap:12px"><div style="display:flex;align-items:center;justify-content:space-between;padding:0 4px"><h2 style="margin:0;font-size:16px;font-weight:900">도장 지도</h2><span style="font-size:12px;color:#5B6475">두 손가락·휠로 확대, 끌어서 이동</span></div>
+<div style="position:relative;width:100%;max-width:290px;margin:0 auto"><div id="stamp-map" style="{{mapView}}"><div style="{{mapInner}}"><svg viewBox="0 0 300 523.8" width="100%" height="100%" style="position:absolute;inset:0;display:block" aria-hidden="true"><polygon points="27.8,88.1 52.5,89.9 69.8,85.3 75.0,69.5 101.2,64.9 127.5,41.7 157.5,37.1 176.2,34.3 195.8,9.3 210.0,32.4 219.8,60.3 240.0,88.1 258.7,115.9 272.2,148.3 279.0,185.4 273.8,217.9 286.5,242.9 279.7,264.2 277.5,292.0 268.5,310.6 252.8,331.9 237.7,338.4 215.3,352.3 197.2,356.9 172.5,366.2 150.0,354.1 135.0,378.2 114.8,391.2 90.0,378.2 65.3,398.6 50.3,407.9 37.5,384.7 45.0,359.7 41.2,333.7 52.5,305.9 63.7,276.3 65.3,252.2 57.7,222.5 41.2,194.7 30.0,168.7 54.8,155.7 69.8,139.1 62.2,115.9 60.0,102.0" fill="#E9EEF5" stroke="#B9C3D3" stroke-width="1.2" stroke-linejoin="round"/><ellipse cx="60.0" cy="493.2" rx="32.3" ry="15.8" fill="#E9EEF5" stroke="#B9C3D3" stroke-width="1.2"/><path d="M27.8,88.1 L75.0,69.5 L127.5,41.7 L176.2,34.3 L195.8,9.3" fill="none" stroke="#C9CFDA" stroke-width="1" stroke-dasharray="3 3"/></svg><sc-for list="{{dots}}" as="d" hint-placeholder-count="29"><button type="button" onClick="{{d.pick}}" aria-label="{{d.aria}}" style="{{d.box}}"></button></sc-for><sc-if value="{{hasSel}}" hint-placeholder-val="{{false}}"><span style="{{selTip}}">{{selName}}</span></sc-if></div></div><sc-if value="{{zoomed}}" hint-placeholder-val="{{false}}"><button type="button" onClick="{{zoomReset}}" style="position:absolute;right:6px;top:6px;z-index:6;min-height:32px;padding:0 10px;border-radius:999px;border:1px solid #E2E6EE;background:#FFFFFF;font-size:12px;font-weight:700;color:#111A2E;box-shadow:0 2px 6px rgba(17,26,46,0.12)">전체 보기</button></sc-if><span style="position:absolute;left:6px;top:6px;z-index:6;font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;background:rgba(255,255,255,0.92);color:#3D4452;border:1px solid #E2E6EE">{{zoomText}}</span></div>
+<div style="display:flex;justify-content:center;gap:14px;flex-wrap:wrap;font-size:12px;color:#3D4452"><span style="display:flex;align-items:center;gap:5px"><span style="width:12px;height:12px;border-radius:6px;background:#0F6B5C;border:2px solid #FFFFFF;box-shadow:0 0 0 1px #0F6B5C"></span>방문</span><span style="display:flex;align-items:center;gap:5px"><span style="width:12px;height:12px;border-radius:6px;background:#FFFFFF;border:2px solid #9AA6B8;box-sizing:border-box"></span>미방문</span></div>
+<sc-if value="{{hasSel}}" hint-placeholder-val="{{false}}"><div style="display:flex;align-items:center;gap:10px;background:#F3F5F8;border-radius:12px;padding:10px 12px"><span style="{{selDot}}"></span><div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px"><b style="font-size:14px">{{selName}}</b><span style="font-size:12px;color:#5B6475">{{selMeta}}</span></div></div></sc-if></section>
+
+<div style="display:flex;gap:6px"><sc-for list="{{filters}}" as="f" hint-placeholder-count="3"><button type="button" onClick="{{f.pick}}" aria-pressed="{{f.on}}" style="{{f.box}}">{{f.label}}</button></sc-for></div>
+<div style="display:flex;flex-direction:column;gap:8px"><sc-for list="{{rows}}" as="r" hint-placeholder-count="5"><div style="{{r.box}}"><button type="button" onClick="{{r.pick}}" style="flex:1;min-width:0;display:flex;align-items:center;gap:10px;border:none;background:none;padding:0;text-align:left;color:#111A2E"><span style="{{r.dot}}"></span><span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:3px"><span style="display:flex;align-items:center;gap:6px;min-width:0"><b style="font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{r.name}}</b><span style="{{r.chip}}">{{r.chipText}}</span></span><span style="font-size:12px;color:#5B6475">{{r.meta}}</span></span><span style="{{r.status}}">{{r.statusText}}</span></button><sc-if value="{{r.manual}}" hint-placeholder-val="{{false}}"><button type="button" onClick="{{r.remove}}" aria-label="{{r.removeAria}}" style="flex:none;width:36px;height:36px;border:none;background:none;color:#8A93A5;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></sc-if></div></sc-for></div>
+<span style="font-size:12px;color:#5B6475;line-height:1.5">직관 기록에 남긴 경기의 경기장은 자동으로 도장이 찍혀요. 일정에 없던 경기(친선전·연습경기 등)나 기록에 없는 경기장은 '직접 추가'로 남길 수 있어요.</span>
+</div></sc-if>
+
+<sc-if value="{{isAbroad}}" hint-placeholder-val="{{false}}"><div style="display:flex;flex-direction:column;gap:14px">
+<section style="background:#14295A;color:#FFFFFF;border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:12px"><span style="font-size:16px;font-weight:700;color:#FFFFFF">{{qAbroad}}</span><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px"><span style="display:flex;flex-direction:column;gap:2px"><span><b style="font-size:30px;font-weight:900">{{abN}}</b><span style="font-size:15px;font-weight:700">곳</span></span><span style="font-size:12px;color:#C9D3E6">다녀온 경기장</span></span><span style="display:flex;flex-direction:column;gap:2px"><span><b style="font-size:30px;font-weight:900">{{abC}}</b><span style="font-size:15px;font-weight:700">개국</span></span><span style="font-size:12px;color:#C9D3E6">방문 국가</span></span></div><div style="display:flex;flex-wrap:wrap;gap:6px"><sc-for list="{{abFlags}}" as="c" hint-placeholder-count="3"><span style="font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,0.14);color:#FFFFFF">{{c}}</span></sc-for></div></section>
+<sc-for list="{{abGroups}}" as="g" hint-placeholder-count="2"><section style="background:#FFFFFF;border:1px solid #E2E6EE;border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:10px"><div style="display:flex;align-items:center;gap:8px"><span style="font-size:18px" aria-hidden="true">{{g.flag}}</span><h2 style="margin:0;font-size:16px;font-weight:900;flex:1">{{g.country}}</h2><span style="font-size:13px;font-weight:700;color:#14295A">{{g.n}}곳</span></div><sc-for list="{{g.items}}" as="r" hint-placeholder-count="1"><div style="display:flex;align-items:center;gap:10px;border-top:1px solid #EEF0F4;padding-top:10px"><span style="color:#14295A;display:flex"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px"><b style="font-size:15px">{{r.name}}</b><span style="font-size:12px;color:#5B6475">{{r.meta}}</span></span><button type="button" onClick="{{r.remove}}" aria-label="{{r.removeAria}}" style="flex:none;width:36px;height:36px;border:none;background:none;color:#8A93A5;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div></sc-for></section></sc-for>
+<sc-if value="{{abEmpty}}" hint-placeholder-val="{{false}}"><div style="background:#FFFFFF;border:1px dashed #C9CFDA;border-radius:16px;padding:28px 16px;text-align:center;font-size:14px;color:#5B6475">아직 다녀온 해외 경기장이 없어요.</div></sc-if>
+
+<span style="font-size:12px;color:#5B6475;line-height:1.5">해외 경기장은 오른쪽 위 '직접 추가'로 남길 수 있어요.</span>
+</div></sc-if>
+</main>
+<nav aria-label="하단 메뉴" style="flex:none;height:72px;display:flex;align-items:stretch;background:#FFFFFF;border-top:1px solid #E2E6EE;padding:0 4px 8px"><a href="Match.dc.html" style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#5B6475;font-size:11px;font-weight:500"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>경기</span></a><a href="Mates.dc.html" style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#5B6475;font-size:11px;font-weight:500"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 20v-1a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v1"/><circle cx="9" cy="8" r="3.5"/><path d="M22 20v-1a4 4 0 0 0-3-3.9M16 4.2a3.5 3.5 0 0 1 0 6.6"/></svg><span>동행</span></a><a href="Home.dc.html" style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:2px;color:#5B6475;font-size:11px;font-weight:700"><span style="width:52px;height:52px;margin-top:-16px;border-radius:26px;background:#2B3550;color:#FFFFFF;display:flex;align-items:center;justify-content:center;border:4px solid #FFFFFF"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5l4 2.9-1.5 4.6h-5L8 10.4z"/><path d="M12 3v4.5M16 10.4l4.3-1.4M14.5 15l2.6 3.6M9.5 15l-2.6 3.6M8 10.4L3.7 9"/></svg></span>마이팀</a><a href="Community.dc.html" style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#5B6475;font-size:11px;font-weight:500"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg><span>커뮤니티</span></a><a href="My.dc.html" style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#001538;font-size:11px;font-weight:700"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></svg><span>내 프로필</span></a></nav>
+
+<sc-if value="{{addOpen}}" hint-placeholder-val="{{false}}"><div style="position:absolute;inset:0;z-index:50;display:flex;flex-direction:column;justify-content:flex-end;background:rgba(17,26,46,0.5)"><div role="dialog" aria-modal="true" aria-label="경기장 직접 추가" style="background:#FFFFFF;border-radius:20px 20px 0 0;padding:8px 16px 20px;display:flex;flex-direction:column;gap:14px;max-height:88%;overflow-y:auto"><div style="display:flex;align-items:center;height:48px"><h2 style="margin:0;font-size:18px;font-weight:900;flex:1">경기장 직접 추가</h2><button type="button" onClick="{{closeAdd}}" aria-label="닫기" style="width:44px;height:44px;border:none;background:none;display:flex;align-items:center;justify-content:center;margin-right:-10px;color:#111A2E"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div role="tablist" style="display:flex;background:#E6E9F0;border-radius:12px;padding:4px;gap:4px"><sc-for list="{{fTabs}}" as="t" hint-placeholder-count="2"><button type="button" role="tab" aria-selected="{{t.on}}" onClick="{{t.pick}}" style="{{t.box}}">{{t.label}}</button></sc-for></div>
+<label style="display:flex;flex-direction:column;gap:8px"><span style="font-size:14px;font-weight:700">경기장 이름 <span style="color:#C8102E">*</span></span><input type="text" value="{{fName}}" onInput="{{onName}}" onChange="{{onName}}" maxlength="30" placeholder="{{namePh}}" style="height:46px;border-radius:10px;border:1px solid #E2E6EE;padding:0 12px;font-size:15px;background:#FFFFFF;color:#111A2E;font-family:inherit;box-sizing:border-box;width:100%"></label>
+<sc-if value="{{fDom}}" hint-placeholder-val="{{true}}"><label style="display:flex;flex-direction:column;gap:8px"><span style="font-size:14px;font-weight:700">지역 <span style="color:#C8102E">*</span></span><select value="{{fRegion}}" onChange="{{onRegion}}" style="height:46px;border-radius:10px;border:1px solid #E2E6EE;padding:0 12px;font-size:15px;background:#FFFFFF;color:#111A2E;font-family:inherit;box-sizing:border-box;width:100%"><option value="">시·도 선택</option><option value="서울">서울</option><option value="부산">부산</option><option value="대구">대구</option><option value="인천">인천</option><option value="광주">광주</option><option value="대전">대전</option><option value="울산">울산</option><option value="세종">세종</option><option value="경기">경기</option><option value="강원">강원</option><option value="충북">충북</option><option value="충남">충남</option><option value="전북">전북</option><option value="전남">전남</option><option value="경북">경북</option><option value="경남">경남</option><option value="제주">제주</option></select><span style="font-size:12px;color:#5B6475">지도에는 고른 지역 위치에 표시돼요.</span></label></sc-if>
+<sc-if value="{{fAbroad}}" hint-placeholder-val="{{false}}"><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px"><label style="display:flex;flex-direction:column;gap:8px"><span style="font-size:14px;font-weight:700">국가 <span style="color:#C8102E">*</span></span><select value="{{fCountry}}" onChange="{{onCountry}}" style="height:46px;border-radius:10px;border:1px solid #E2E6EE;padding:0 12px;font-size:15px;background:#FFFFFF;color:#111A2E;font-family:inherit;box-sizing:border-box;width:100%"><option value="">국가 선택</option><option value="잉글랜드">잉글랜드</option><option value="스페인">스페인</option><option value="독일">독일</option><option value="이탈리아">이탈리아</option><option value="프랑스">프랑스</option><option value="네덜란드">네덜란드</option><option value="포르투갈">포르투갈</option><option value="스코틀랜드">스코틀랜드</option><option value="일본">일본</option><option value="중국">중국</option><option value="사우디아라비아">사우디아라비아</option><option value="카타르">카타르</option><option value="미국">미국</option><option value="기타">기타</option></select></label><label style="display:flex;flex-direction:column;gap:8px"><span style="font-size:14px;font-weight:700">도시</span><input type="text" value="{{fCity}}" onInput="{{onCity}}" onChange="{{onCity}}" maxlength="20" placeholder="예) 런던" style="height:46px;border-radius:10px;border:1px solid #E2E6EE;padding:0 12px;font-size:15px;background:#FFFFFF;color:#111A2E;font-family:inherit;box-sizing:border-box;width:100%"></label></div></sc-if>
+<label style="display:flex;flex-direction:column;gap:8px"><span style="font-size:14px;font-weight:700">방문 날짜 <span style="color:#C8102E">*</span></span><input type="date" value="{{fDate}}" onInput="{{onDate}}" onChange="{{onDate}}" style="height:46px;border-radius:10px;border:1px solid #E2E6EE;padding:0 12px;font-size:15px;background:#FFFFFF;color:#111A2E;font-family:inherit;box-sizing:border-box;width:100%"></label>
+<label style="display:flex;flex-direction:column;gap:8px"><span style="font-size:14px;font-weight:700">본 경기 <span style="font-size:13px;font-weight:400;color:#5B6475">(선택)</span></span><input type="text" value="{{fMatch}}" onInput="{{onMatch}}" onChange="{{onMatch}}" maxlength="40" placeholder="예) 대한민국 vs [상대국] 친선전" style="height:46px;border-radius:10px;border:1px solid #E2E6EE;padding:0 12px;font-size:15px;background:#FFFFFF;color:#111A2E;font-family:inherit;box-sizing:border-box;width:100%"></label>
+<span style="font-size:12px;color:#5B6475">{{fMiss}}</span>
+<button type="button" onClick="{{saveAdd}}" disabled="{{fCant}}" style="{{saveBox}}">도장 찍기</button></div></div></sc-if>
+<div style="position:absolute;right:16px;bottom:88px;z-index:40"><dc-import name="Bot" hint-size="56px,56px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 390, "height": 844}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { tab: 'dom', filter: 'done', zoom: 1, sel: null, add: false, fKind: 'dom', fName: '', fRegion: '', fCountry: '', fCity: '', fDate: '', fMatch: '', tick: 0 }; }
+  sget(k) {
+    const c = [];
+    try { if (window.top && window.top['__' + k]) c.push(window.top['__' + k]); } catch (e) {}
+    try { if (window['__' + k]) c.push(window['__' + k]); } catch (e) {}
+    try { c.push(JSON.parse(window.localStorage.getItem(k) || 'null')); } catch (e) {}
+    try { c.push(JSON.parse(window.sessionStorage.getItem(k) || 'null')); } catch (e) {}
+    let b = null;
+    c.forEach((v) => { if (v && typeof v === 'object' && (!b || (v.t || 0) > (b.t || 0))) b = v; });
+    return b;
+  }
+  sset(k, d) {
+    const v = Object.assign({}, d, { t: Date.now() });
+    const raw = JSON.stringify(v);
+    try { window.localStorage.setItem(k, raw); } catch (e) {}
+    try { window.sessionStorage.setItem(k, raw); } catch (e) {}
+    try { window['__' + k] = v; } catch (e) {}
+    try { window.top['__' + k] = v; } catch (e) {}
+    return v;
+  }
+  manual() {
+    const st = this.sget('jg-stamps-v1');
+    if (st && st.list) return st.list;
+    return [
+      { id: 'S1', kind: 'dom', name: '고양종합운동장', region: '경기', date: '2025-11-14', match: '대한민국 vs [상대국] A매치' },
+      { id: 'S2', kind: 'abroad', name: '토트넘 홋스퍼 스타디움', country: '잉글랜드', city: '런던', date: '2025-08-23', match: '토트넘 vs [상대팀]' },
+      { id: 'S3', kind: 'abroad', name: '시그널 이두나 파크', country: '독일', city: '도르트문트', date: '2024-10-05', match: '도르트문트 vs [상대팀]' },
+      { id: 'S4', kind: 'abroad', name: '사이타마 스타디움 2002', country: '일본', city: '사이타마', date: '2024-04-20', match: '' },
+    ];
+  }
+  componentDidMount() {
+    const MAXZ = 4;
+    const mapEl = () => document.getElementById('stamp-map');
+    const apply = (z, ax, ay) => { // ax, ay: point inside the map box (px) that stays put
+      const el = mapEl(); if (!el) return; const inner = el.firstElementChild; if (!inner) return;
+      const old = this._z || this.state.zoom || 1; z = Math.max(1, Math.min(MAXZ, z)); if (Math.abs(z - old) < 0.001) return;
+      const px = (el.scrollLeft + ax) / el.scrollWidth, py = (el.scrollTop + ay) / el.scrollHeight;
+      this._z = z; el.style.overflow = z > 1 ? 'auto' : 'hidden'; inner.style.width = (z * 100).toFixed(1) + '%';
+      el.scrollLeft = px * el.scrollWidth - ax; el.scrollTop = py * el.scrollHeight - ay;
+      clearTimeout(this._zt); this._zt = setTimeout(() => this.setState({ zoom: this._z }), 120);
+    };
+    const inMap = (t) => { const el = mapEl(); return el && t && el.contains(t) ? el : null; };
+    this._onWheel = (e) => { const el = inMap(e.target); if (!el) return; const z = this._z || this.state.zoom || 1;
+      if (e.deltaY > 0 && z <= 1) return; e.preventDefault(); const r = el.getBoundingClientRect();
+      apply(z * Math.exp(-e.deltaY * (e.ctrlKey ? 0.01 : 0.0025)), e.clientX - r.left, e.clientY - r.top); };
+    let pinch = null, drag = null;
+    const dist = (a, b) => Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY);
+    this._onTs = (e) => { const el = inMap(e.target); if (!el || e.touches.length !== 2) return; const r = el.getBoundingClientRect();
+      pinch = { d: dist(e.touches[0], e.touches[1]), z: this._z || this.state.zoom || 1, x: (e.touches[0].clientX + e.touches[1].clientX) / 2 - r.left, y: (e.touches[0].clientY + e.touches[1].clientY) / 2 - r.top }; };
+    this._onTm = (e) => { if (!pinch || e.touches.length !== 2) return; e.preventDefault(); apply(pinch.z * dist(e.touches[0], e.touches[1]) / pinch.d, pinch.x, pinch.y); };
+    this._onTe = (e) => { if (e.touches.length < 2) pinch = null; };
+    this._onPd = (e) => { if (e.pointerType !== 'mouse') return; const el = inMap(e.target); if (!el || (this._z || this.state.zoom || 1) <= 1) return;
+      drag = { el, x: e.clientX, y: e.clientY, sl: el.scrollLeft, st: el.scrollTop }; };
+    this._onPm = (e) => { if (!drag) return; drag.el.scrollLeft = drag.sl - (e.clientX - drag.x); drag.el.scrollTop = drag.st - (e.clientY - drag.y); };
+    this._onPu = () => { drag = null; };
+    document.addEventListener('wheel', this._onWheel, { passive: false });
+    document.addEventListener('touchstart', this._onTs, { passive: true });
+    document.addEventListener('touchmove', this._onTm, { passive: false });
+    document.addEventListener('touchend', this._onTe);
+    document.addEventListener('pointerdown', this._onPd);
+    document.addEventListener('pointermove', this._onPm);
+    document.addEventListener('pointerup', this._onPu);
+  }
+  componentWillUnmount() {
+    document.removeEventListener('wheel', this._onWheel); document.removeEventListener('touchstart', this._onTs); document.removeEventListener('touchmove', this._onTm);
+    document.removeEventListener('touchend', this._onTe); document.removeEventListener('pointerdown', this._onPd); document.removeEventListener('pointermove', this._onPm); document.removeEventListener('pointerup', this._onPu);
+  }
+  saveManual(list) { this.sset('jg-stamps-v1', { list }); this.setState({ tick: this.state.tick + 1 }); }
+  renderVals() {
+    const s = this.state;
+    const DOM = [{"name": "서울월드컵경기장", "team": "FC 서울", "lg": "K1", "x": 28.68, "y": 20.04}, {"name": "울산문수축구경기장", "team": "울산 HD", "lg": "K1", "x": 87.72, "y": 56.0}, {"name": "전주월드컵경기장", "team": "전북 현대", "lg": "K1", "x": 32.85, "y": 50.12}, {"name": "포항스틸야드", "team": "포항 스틸러스", "lg": "K1", "x": 90.23, "y": 47.65}, {"name": "대전월드컵경기장", "team": "대전하나시티즌", "lg": "K1", "x": 39.38, "y": 41.33}, {"name": "춘천송암스포츠타운", "team": "강원 FC", "lg": "K1", "x": 48.57, "y": 14.99}, {"name": "강릉종합운동장", "team": "강원 FC", "lg": "K1", "x": 78.67, "y": 16.46}, {"name": "광주월드컵경기장", "team": "광주 FC", "lg": "K1", "x": 28.12, "y": 63.12}, {"name": "제주월드컵경기장", "team": "제주 SK", "lg": "K1", "x": 18.98, "y": 96.53}, {"name": "안양종합운동장", "team": "FC 안양", "lg": "K1", "x": 29.93, "y": 22.92}, {"name": "인천축구전용경기장", "team": "인천 유나이티드", "lg": "K1", "x": 22.33, "y": 21.84}, {"name": "부천종합운동장", "team": "부천 FC 1995", "lg": "K1", "x": 26.17, "y": 21.27}, {"name": "대구iM뱅크PARK", "team": "대구 FC", "lg": "K1", "x": 70.95, "y": 49.89}, {"name": "수원월드컵경기장", "team": "수원 삼성", "lg": "K1", "x": 32.18, "y": 25.01}, {"name": "수원종합운동장", "team": "수원 FC", "lg": "K1", "x": 31.55, "y": 24.81}, {"name": "목동종합운동장", "team": "서울 이랜드", "lg": "K2", "x": 28.28, "y": 20.69}, {"name": "부산구덕운동장", "team": "부산 아이파크", "lg": "K2", "x": 81.65, "y": 63.42}, {"name": "탄천종합운동장", "team": "성남 FC", "lg": "K2", "x": 34.25, "y": 22.87}, {"name": "광양축구전용구장", "team": "전남 드래곤즈", "lg": "K2", "x": 48.62, "y": 66.6}, {"name": "창원축구센터", "team": "경남 FC", "lg": "K2", "x": 73.15, "y": 61.49}, {"name": "이순신종합운동장", "team": "충남아산 FC", "lg": "K2", "x": 31.4, "y": 33.89}, {"name": "천안종합운동장", "team": "천안 시티", "lg": "K2", "x": 34.18, "y": 33.29}, {"name": "김포솔터축구장", "team": "김포 FC", "lg": "K2", "x": 22.85, "y": 18.67}, {"name": "안산 와~스타디움", "team": "안산 그리너스", "lg": "K2", "x": 26.8, "y": 24.58}, {"name": "청주종합경기장", "team": "충북청주 FC", "lg": "K2", "x": 43.03, "y": 36.53}, {"name": "화성종합경기타운", "team": "화성 FC", "lg": "K2", "x": 28.1, "y": 26.96}, {"name": "용인미르스타디움", "team": "용인 FC", "lg": "K2", "x": 36.48, "y": 25.7}, {"name": "[파주 홈구장]", "team": "파주 프런티어", "lg": "K2", "x": 25.75, "y": 16.64}, {"name": "김해종합운동장", "team": "김해 FC", "lg": "K2", "x": 78.18, "y": 61.2}];
+    const REG = {"서울": [30.75, 20.18], "부산": [83.25, 62.3], "대구": [71.25, 50.09], "인천": [23.75, 21.95], "광주": [27.5, 62.65], "대전": [40.75, 41.59], "울산": [89.0, 55.93], "세종": [38.5, 39.29], "경기": [40.0, 23.89], "강원": [63.75, 17.7], "충북": [50.0, 34.51], "충남": [27.5, 38.94], "전북": [35.0, 52.74], "전남": [31.0, 67.96], "경북": [77.5, 40.71], "경남": [63.75, 60.18], "제주": [20.0, 93.81]};
+    const EXTRA = {"고양종합운동장": ["경기", 24.85, 18.11]};
+    const FLAG = { '잉글랜드': '🇬🇧', '스페인': '🇪🇸', '독일': '🇩🇪', '이탈리아': '🇮🇹', '프랑스': '🇫🇷', '네덜란드': '🇳🇱', '포르투갈': '🇵🇹', '스코틀랜드': '🇬🇧', '일본': '🇯🇵', '중국': '🇨🇳', '사우디아라비아': '🇸🇦', '카타르': '🇶🇦', '미국': '🇺🇸', '기타': '🌍' };
+    // 직관 기록에서 자동으로 찍히는 도장 (예시 + 새로 저장한 기록)
+    const BASE = { '서울월드컵경기장': [9, '11/22'], '전주월드컵경기장': [1, '10/4'], '울산문수축구경기장': [1, '11/29'], '포항스틸야드': [1, '11/8'], '인천축구전용경기장': [1, '10/18'], '수원월드컵경기장': [2, '9/27'], '광주월드컵경기장': [1, '8/30'] };
+    const auto = {};
+    Object.keys(BASE).forEach((k) => { auto[k] = { n: BASE[k][0], last: BASE[k][1] }; });
+    ((this.sget('jg-records-v1') || {}).list || []).forEach((r) => { if (!r.stadium) return; const a = auto[r.stadium] || { n: 0, last: r.dateShort }; a.n += 1; a.last = r.dateShort || a.last; auto[r.stadium] = a; });
+    const man = this.manual();
+    const manDom = man.filter((m) => m.kind === 'dom');
+    const fmt = (d) => { if (!d) return ''; const p = d.split('-'); return p.length === 3 ? p[0] + '.' + parseInt(p[1], 10) + '.' + parseInt(p[2], 10) : d; };
+    // 국내 목록: K리그 경기장 + 기록/직접 추가로 생긴 기타 경기장
+    const items = DOM.map((d) => { const a = auto[d.name]; const mm = manDom.filter((m) => m.name === d.name);
+      return { key: d.name, name: d.name, sub: d.team + ' 홈', lg: d.lg, x: d.x, y: d.y, visited: !!a || mm.length > 0, n: (a ? a.n : 0) + mm.length, last: a ? a.last : fmt(mm[0] && mm[0].date), manual: null, etc: false }; });
+    Object.keys(auto).forEach((k) => { if (DOM.some((d) => d.name === k)) return; const e = EXTRA[k]; const pos = e ? [e[1], e[2]] : null;
+      items.push({ key: k, name: k, sub: e ? e[0] + ' · 기록에서' : '기록에서', lg: 'ETC', x: pos ? pos[0] : null, y: pos ? pos[1] : null, visited: true, n: auto[k].n, last: auto[k].last, manual: null, etc: true }); });
+    manDom.forEach((m) => { if (items.some((it) => it.name === m.name)) return; const e = EXTRA[m.name]; const pos = e ? [e[1], e[2]] : REG[m.region];
+      items.push({ key: m.id, name: m.name, sub: (m.region || '') + (m.match ? ' · ' + m.match : ''), lg: 'ETC', x: pos ? pos[0] : null, y: pos ? pos[1] : null, visited: true, n: 1, last: fmt(m.date), manual: m.id, etc: true }); });
+    const ks = items.filter((it) => !it.etc);
+    const kDone = ks.filter((it) => it.visited).length;
+    const k1 = ks.filter((it) => it.lg === 'K1'), k2 = ks.filter((it) => it.lg === 'K2');
+    const color = (it) => !it.visited ? null : '#0F6B5C';
+    const selIt = items.find((it) => it.key === s.sel) || null;
+    const dots = items.filter((it) => it.x !== null).sort((a, b) => (a.visited === b.visited ? 0 : a.visited ? 1 : -1)).map((it) => { const on = s.sel === it.key, c = color(it), sz = on ? 18 : 12;
+      return { aria: it.name + (it.visited ? ', 방문' : ', 미방문'), pick: () => this.setState({ sel: on ? null : it.key }),
+        box: 'position:absolute;left:' + it.x + '%;top:' + it.y + '%;width:' + sz + 'px;height:' + sz + 'px;margin:' + (-sz / 2) + 'px 0 0 ' + (-sz / 2) + 'px;padding:0;border-radius:50%;box-sizing:border-box;cursor:pointer;z-index:' + (on ? 3 : it.visited ? 2 : 1) + ';'
+          + (c ? 'background:' + c + ';border:2px solid #FFFFFF;box-shadow:0 0 0 1px ' + c + (on ? ',0 0 0 5px rgba(15,107,92,0.25)' : '') : 'background:#FFFFFF;border:2px solid #9AA6B8' + (on ? ';box-shadow:0 0 0 5px rgba(154,166,184,0.35)' : '')) }; });
+    const F = [['done', '방문'], ['todo', '미방문']];
+    const vis = items.filter((it) => s.filter === 'all' || (s.filter === 'done' ? it.visited : !it.visited));
+    vis.sort((a, b) => (a.visited === b.visited ? 0 : a.visited ? -1 : 1));
+    const chipC = { K1: ['K리그1', '#1F4FB8', '#E7EEFF'], K2: ['K리그2', '#B04A12', '#FDEBDD'], ETC: ['기타', '#5B6475', '#EDF0F5'] };
+    const abroad = man.filter((m) => m.kind === 'abroad');
+    const countries = abroad.map((m) => m.country).filter((v, i, a) => a.indexOf(v) === i);
+    const tabBox = (on) => 'flex:1;min-height:40px;border:none;border-radius:9px;font-size:14px;font-weight:700;background:' + (on ? '#FFFFFF' : 'transparent') + ';color:' + (on ? '#001538' : '#5B6475');
+    const removeM = (id) => () => { this.saveManual(man.filter((m) => m.id !== id)); if (s.sel === id) this.setState({ sel: null }); };
+    // 직접 추가 폼
+    const fDom = s.fKind === 'dom';
+    const miss = [];
+    if (!s.fName.trim()) miss.push('경기장 이름'); if (fDom && !s.fRegion) miss.push('지역'); if (!fDom && !s.fCountry) miss.push('국가'); if (!s.fDate) miss.push('방문 날짜');
+    const openForm = (k) => () => this.setState({ add: true, fKind: k, fName: '', fRegion: '', fCountry: '', fCity: '', fDate: '', fMatch: '' });
+    const pf = this.sget('jg-profile-v1') || {};
+    const nick = (pf.nick || '').trim() || '상암직관러';
+    const lc = nick.charCodeAt(nick.length - 1); const josa = lc >= 0xAC00 && lc <= 0xD7A3 ? ((lc - 0xAC00) % 28 ? '이' : '가') : '이';
+    const zf = s.zoom || 1;
+    return {
+      qDom: nick + josa + ' 올해 방문한 경기장은?', qAbroad: nick + josa + ' 올해 방문한 해외 경기장은?',
+      mapView: 'position:relative;width:100%;aspect-ratio:300/523.8;border-radius:12px;touch-action:' + (zf > 1 ? 'pan-x pan-y' : 'pan-y') + ';overflow:' + (zf > 1 ? 'auto' : 'hidden') + ';background:' + (zf > 1 ? '#F7F9FC' : 'transparent') + ';cursor:' + (zf > 1 ? 'grab' : 'default'),
+      mapInner: 'position:relative;width:' + (zf * 100).toFixed(1) + '%;aspect-ratio:300/523.8',
+      zoomed: zf > 1.01, zoomText: zf > 1.01 ? zf.toFixed(1) + '배' : '전체 보기', zoomReset: () => { this._z = 1; this.setState({ zoom: 1 }); },
+      tabs: [['dom', '국내'], ['abroad', '해외']].map(([id, l]) => ({ label: l, on: s.tab === id, pick: () => this.setState({ tab: id }), box: tabBox(s.tab === id) })),
+      isDom: s.tab === 'dom', isAbroad: s.tab === 'abroad',
+      kDone, kTotal: ks.length, kPct: Math.round(kDone / ks.length * 100), kBar: 'height:100%;border-radius:4px;background:#FFFFFF;width:' + Math.round(kDone / ks.length * 100) + '%',
+      k1Done: k1.filter((it) => it.visited).length, k1Total: k1.length, k2Done: k2.filter((it) => it.visited).length, k2Total: k2.length, etcDone: items.filter((it) => it.etc).length,
+      dots, hasSel: !!selIt, selName: selIt ? selIt.name : '',
+      selMeta: selIt ? (selIt.sub + ' · ' + (selIt.visited ? selIt.n + '회 방문 · 최근 ' + selIt.last : '미방문')) : '',
+      selDot: 'flex:none;width:12px;height:12px;border-radius:6px;' + (selIt && selIt.visited ? 'background:' + color(selIt) : 'background:#FFFFFF;border:2px solid #9AA6B8;box-sizing:border-box'),
+      selTip: selIt && selIt.x !== null ? 'position:absolute;left:' + selIt.x + '%;top:' + selIt.y + '%;transform:translate(' + (selIt.x > 60 ? '-100%' : selIt.x < 30 ? '0' : '-50%') + ',-30px);z-index:4;white-space:nowrap;font-size:12px;font-weight:700;padding:4px 8px;border-radius:8px;background:#111A2E;color:#FFFFFF;pointer-events:none' : 'display:none',
+      filters: F.map(([id, l]) => ({ label: l + ' ' + (id === 'done' ? items.filter((it) => it.visited).length : items.filter((it) => !it.visited).length), on: s.filter === id, pick: () => this.setState({ filter: id }),
+        box: 'flex:none;min-height:36px;padding:0 12px;border-radius:999px;font-size:13px;font-weight:700;border:1px solid ' + (s.filter === id ? '#001538' : '#E2E6EE') + ';background:' + (s.filter === id ? '#001538' : '#FFFFFF') + ';color:' + (s.filter === id ? '#FFFFFF' : '#3D4452') })),
+      rows: vis.map((it) => { const c = color(it), cc = chipC[it.lg], on = s.sel === it.key;
+        return { name: it.name, meta: it.sub, chipText: cc[0], manual: !!it.manual, remove: it.manual ? removeM(it.manual) : () => {}, removeAria: it.name + ' 삭제',
+          pick: () => this.setState({ sel: on ? null : it.key }),
+          box: 'display:flex;align-items:center;gap:4px;background:' + (it.visited ? '#FFFFFF' : '#F7F8FA') + ';border:' + (on ? '2px solid #0F6B5C' : '1px solid #E2E6EE') + ';border-radius:14px;padding:12px 8px 12px 14px',
+          dot: 'flex:none;width:12px;height:12px;border-radius:6px;' + (c ? 'background:' + c : 'background:#FFFFFF;border:2px solid #9AA6B8;box-sizing:border-box'),
+          chip: 'flex:none;font-size:11px;font-weight:700;padding:2px 6px;border-radius:5px;color:' + cc[1] + ';background:' + cc[2],
+          statusText: it.visited ? it.n + '회' : '미방문',
+          status: 'flex:none;font-size:13px;font-weight:700;color:' + (it.visited ? (c || '#0F6B5C') : '#9AA6B8') }; }),
+      abN: abroad.length, abC: countries.length, abFlags: countries.map((c) => (FLAG[c] || '🌍') + ' ' + c), abEmpty: abroad.length === 0,
+      abGroups: countries.map((c) => { const its = abroad.filter((m) => m.country === c); return { country: c, flag: FLAG[c] || '🌍', n: its.length,
+        items: its.map((m) => ({ name: m.name, meta: [m.city, fmt(m.date), m.match].filter(Boolean).join(' · '), remove: removeM(m.id), removeAria: m.name + ' 삭제' })) }; }),
+      openAdd: openForm(s.tab === 'abroad' ? 'abroad' : 'dom'), openAddAbroad: openForm('abroad'), closeAdd: () => this.setState({ add: false }), addOpen: s.add,
+      fTabs: [['dom', '국내 경기장'], ['abroad', '해외 경기장']].map(([id, l]) => ({ label: l, on: s.fKind === id, pick: () => this.setState({ fKind: id }), box: tabBox(s.fKind === id) })),
+      fDom, fAbroad: !fDom, fName: s.fName, fRegion: s.fRegion, fCountry: s.fCountry, fCity: s.fCity, fDate: s.fDate, fMatch: s.fMatch,
+      namePh: fDom ? '예) 고양종합운동장' : '예) 안필드',
+      onName: (e) => this.setState({ fName: e.target.value }), onRegion: (e) => this.setState({ fRegion: e.target.value }), onCountry: (e) => this.setState({ fCountry: e.target.value }),
+      onCity: (e) => this.setState({ fCity: e.target.value }), onDate: (e) => this.setState({ fDate: e.target.value }), onMatch: (e) => this.setState({ fMatch: e.target.value }),
+      fMiss: miss.length ? '필수 항목: ' + miss.join(', ') : '모든 필수 항목을 입력했어요', fCant: miss.length > 0,
+      saveBox: 'width:100%;border:none;border-radius:12px;min-height:52px;font-size:16px;font-weight:700;color:#FFFFFF;background:' + (miss.length ? '#C9CFDA' : '#0F6B5C'),
+      saveAdd: () => { if (miss.length) return; const m = { id: 'S' + Date.now(), kind: s.fKind, name: s.fName.trim(), date: s.fDate, match: s.fMatch.trim() };
+        if (fDom) m.region = s.fRegion; else { m.country = s.fCountry; m.city = s.fCity.trim(); }
+        this.saveManual([m].concat(man)); this.setState({ add: false, tab: s.fKind, sel: fDom ? m.id : null, filter: 'done' }); },
+    };
+  }
+}
+</script>
+</body>
+</html>

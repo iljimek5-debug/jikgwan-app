@@ -1,0 +1,8 @@
+node_modules
+dist
+dist-single
+android/build
+android/keystore
+*.apk
+*.idsig
+*.zip

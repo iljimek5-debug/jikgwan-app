@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>마이팀</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&amp;display=swap">
+<style>
+body{margin:0;overflow:hidden}
+*{scrollbar-width:none}*::-webkit-scrollbar{display:none}
+main{overflow-x:hidden}main>*{flex-shrink:0}
+a{color:inherit;text-decoration:none}a:hover{color:inherit}
+button{font:inherit;cursor:pointer}
+input{font:inherit}
+</style>
+</helmet>
+<div style="width:390px;height:844px;box-sizing:border-box;display:flex;flex-direction:column;background:#F3F5F8;font-family:'Noto Sans KR',sans-serif;color:#111A2E;overflow:hidden;position:relative">
+<header style="flex:none;height:56px;display:flex;align-items:center;gap:4px;padding:0 8px 0 16px;background:#FFFFFF;border-bottom:1px solid #E2E6EE"><span style="font-size:20px;font-weight:900;color:#001538;flex:1">직관갈래</span><div style="display:flex"><dc-import name="TopActions" hint-size="88px,44px"></dc-import></div></header>
+<main style="flex:1;overflow-y:auto;overflow-x:hidden;padding:16px;display:flex;flex-direction:column;gap:16px">
+<sc-if value="{{hasTeam}}" hint-placeholder-val="{{true}}"><div style="display:flex;flex-direction:column;gap:16px"><section style="{{hero}}"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span style="min-width:0;font-size:13px;font-weight:700;line-height:1.4">{{cheer}}</span><button type="button" onClick="{{openSheet}}" style="flex:none;min-height:32px;padding:0 12px;border-radius:999px;border:1px solid rgba(255,255,255,0.6);background:transparent;color:#FFFFFF;font-size:12px;font-weight:700">팀 변경</button></div><div style="display:flex;flex-direction:column;gap:4px"><span style="font-size:25px;font-weight:900;line-height:1.3;word-break:keep-all">{{fullName}}</span><span style="font-size:13px;opacity:0.92">{{lgName}} · {{rank}}위 · 승점 {{pts}}</span></div><div style="background:#FFFFFF;color:#111A2E;border-radius:16px;padding:14px 14px 14px;display:flex;flex-direction:column;gap:12px"><div style="display:flex;align-items:center;justify-content:space-between"><h3 style="margin:0;font-size:15px;font-weight:900">{{fixLabel}}</h3><span style="{{fix.ddBox}}">{{fix.ddText}}</span></div><div style="display:flex;align-items:center;gap:2px"><div style="flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:10px"><span style="display:flex;align-items:center;gap:6px"><span style="{{fix.badge}}">{{fix.comp}}</span><span style="font-size:12px;font-weight:700;color:#5B6475">{{fix.round}}</span></span><div style="display:flex;align-items:center;justify-content:center;gap:2px;width:calc(100% + 16px);margin:0 -8px"><button type="button" onClick="{{fixPrev}}" disabled="{{noPrev}}" aria-label="이전 경기" style="{{prevBox}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><span style="flex:1;min-width:0;display:flex;align-items:center;justify-content:flex-end;gap:3px;font-size:18px;font-weight:900;white-space:nowrap"><sc-if value="{{fix.homeMine}}" hint-placeholder-val="{{true}}"><svg role="img" aria-label="마이팀" style="flex:none" width="15" height="15" viewBox="0 0 24 24" fill="#F5B800" stroke="#E0A100" stroke-width="1" stroke-linejoin="round"><path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg></sc-if><span>{{fix.home}}</span></span><span style="flex:none;min-width:34px;margin:0 8px;text-align:center;font-size:{{fix.midSize}};font-weight:900;color:#3D4452">{{fix.mid}}</span><span style="flex:1;min-width:0;display:flex;align-items:center;justify-content:flex-start;gap:3px;font-size:18px;font-weight:900;white-space:nowrap"><span>{{fix.away}}</span><sc-if value="{{fix.awayMine}}" hint-placeholder-val="{{false}}"><svg role="img" aria-label="마이팀" style="flex:none" width="15" height="15" viewBox="0 0 24 24" fill="#F5B800" stroke="#E0A100" stroke-width="1" stroke-linejoin="round"><path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg></sc-if></span><button type="button" onClick="{{fixNext}}" disabled="{{noNext}}" aria-label="다음 경기" style="{{nextBox}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div><span style="font-size:15px;font-weight:700">{{fix.whenBig}}</span><sc-if value="{{fix.done}}" hint-placeholder-val="{{false}}"><span style="{{fix.resBox}}">{{fix.res}}</span></sc-if><a href="Stadium.dc.html" onClick="{{goStadium}}" aria-label="{{fix.stadium}} 경기장 정보 보기" style="display:inline-flex;align-items:center;gap:3px;min-height:28px;padding:0 7px 0 8px;border-radius:7px;background:#F3F5F8;border:1px solid #E2E6EE;font-size:12px;font-weight:500;color:#3D4452;white-space:nowrap"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>{{fix.stadium}}<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></div></div><sc-if value="{{fix.upcoming}}" hint-placeholder-val="{{true}}"><div style="display:flex;gap:6px"><button type="button" onClick="{{toggleAlarm}}" aria-pressed="{{alarm}}" style="{{alarmBtn}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg>{{alarmLabel}}</button><a href="Mates.dc.html" style="flex:1;display:flex;align-items:center;justify-content:center;gap:5px;min-height:40px;border-radius:10px;background:#E6EBF4;color:#001538;font-size:12px;font-weight:700"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 20v-1a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v1"/><circle cx="9.5" cy="8" r="3.5"/><path d="M21 20v-1a4 4 0 0 0-3-3.9M16 4.3a3.5 3.5 0 0 1 0 6.5"/></svg><span>{{fix.mateLabel}}</span></a></div></sc-if></div></section><div style="display:flex;align-items:center;gap:8px"><span style="{{bar}}"></span><h2 style="margin:0;font-size:17px;font-weight:700;flex:1">마이팀 소식</h2></div><div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px"><sc-for list="{{channels}}" as="c" hint-placeholder-count="6"><a href="{{c.href}}" target="_blank" rel="noopener noreferrer" aria-label="{{c.aria}}" style="display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 4px;background:#FFFFFF;border:1px solid #E2E6EE;border-radius:14px;font-size:12px;font-weight:700;color:#111A2E"><span style="{{c.iconBox}}"><sc-if value="{{c.i0}}" hint-placeholder-val="{{false}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4h3l6 4V6L7 10z"/><path d="M17 9a4 4 0 0 1 0 6"/></svg></sc-if><sc-if value="{{c.i1}}" hint-placeholder-val="{{false}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4.5"/><circle cx="12" cy="12" r="3.6"/><path d="M16.8 7.2h.01"/></svg></sc-if><sc-if value="{{c.i2}}" hint-placeholder-val="{{false}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9l1.5-5h13L20 9"/><path d="M4 9h16v11H4z"/><path d="M9 20v-6h6v6"/></svg></sc-if><sc-if value="{{c.i3}}" hint-placeholder-val="{{false}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/></svg></sc-if><sc-if value="{{c.i4}}" hint-placeholder-val="{{false}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></sc-if><sc-if value="{{c.i5}}" hint-placeholder-val="{{false}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="3"/><path d="M10.5 9.5l4 2.5-4 2.5z"/></svg></sc-if></span>{{c.label}}</a></sc-for></div><div style="background:#FFFFFF;border:1px solid #E2E6EE;border-radius:16px;padding:0 14px"><sc-for list="{{news}}" as="n" hint-placeholder-count="3"><a href="{{n.href}}" target="_blank" rel="noopener noreferrer" style="display:flex;align-items:center;gap:10px;min-height:56px;border-bottom:1px solid #EEF0F4"><span style="{{n.tag}}">{{n.src}}</span><span style="flex:1;font-size:14px;font-weight:500;line-height:1.4">{{n.title}}</span><span style="flex:none;font-size:12px;color:#5B6475">{{n.date}}</span></a></sc-for></div><section style="background:#FFFFFF;border:1px solid #E2E6EE;border-radius:18px;padding:14px 12px;display:flex;flex-direction:column;gap:12px"><div style="display:flex;align-items:center;justify-content:space-between;padding:0 4px"><h2 style="margin:0;font-size:17px;font-weight:700">리그 순위</h2><sc-if value="{{canNear}}" hint-placeholder-val="{{true}}"><button type="button" onClick="{{toggleNear}}" aria-pressed="{{near}}" style="min-height:32px;padding:0 10px;border-radius:999px;border:1px solid #E2E6EE;background:#FFFFFF;color:#3D4452;font-size:12px;font-weight:700">{{nearLabel}}</button></sc-if></div><div role="tablist" style="display:flex;background:#E6E9F0;border-radius:10px;padding:3px;gap:3px"><sc-for list="{{lgTabs}}" as="t" hint-placeholder-count="2"><button type="button" role="tab" aria-selected="{{t.on}}" onClick="{{t.pick}}" style="{{t.box}}">{{t.label}}</button></sc-for></div><div role="table" aria-label="리그 순위표" style="display:flex;flex-direction:column"><div role="row" style="display:grid;grid-template-columns:28px minmax(0,1fr) 30px 24px 24px 24px 34px 36px;gap:2px;align-items:center;font-size:11px;color:#5B6475;padding:0 6px 6px;border-bottom:1px solid #E2E6EE;text-align:center"><span>순위</span><span style="text-align:left">팀</span><span>경기</span><span>승</span><span>무</span><span>패</span><span>득실</span><span>승점</span></div><sc-for list="{{rows}}" as="r" hint-placeholder-count="14"><div role="row" style="{{r.box}}"><span style="{{r.rankBox}}">{{r.rank}}</span><span style="text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{r.team}}</span><span>{{r.p}}</span><span>{{r.w}}</span><span>{{r.d}}</span><span>{{r.l}}</span><span>{{r.gd}}</span><b>{{r.pts}}</b></div></sc-for></div><div style="display:flex;gap:12px;flex-wrap:wrap;font-size:11px;color:#5B6475;padding:0 4px"><sc-for list="{{zones}}" as="z" hint-placeholder-count="2"><span style="display:flex;align-items:center;gap:4px"><span style="{{z.dot}}"></span>{{z.label}}</span></sc-for></div><span style="font-size:11px;color:#5B6475;padding:0 4px">예시 데이터</span></section><div style="display:flex;align-items:center;gap:8px"><span style="{{bar}}"></span><h2 style="margin:0;font-size:17px;font-weight:700;flex:1">매치센터</h2></div><section style="background:#FFFFFF;border:1px solid #E2E6EE;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:14px"><div style="display:flex;align-items:center;justify-content:space-between"><h3 style="margin:0;font-size:16px;font-weight:900">최근 5경기</h3><span style="font-size:14px;font-weight:900;display:flex;gap:4px"><span style="color:#1F4FB8">{{rec.w}}승</span><span style="color:#5B6475">{{rec.d}}무</span><span style="color:#C8102E">{{rec.l}}패</span></span></div><div style="position:relative"><div style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;padding:0 14px"><sc-for list="{{form}}" as="f" hint-placeholder-count="5"><button type="button" onClick="{{f.pick}}" aria-pressed="{{f.on}}" aria-label="{{f.aria}}" style="{{f.box}}">{{f.r}}</button></sc-for></div><sc-if value="{{formOpen}}" hint-placeholder-val="{{false}}"><div role="tooltip" style="position:absolute;top:calc(100% + 8px);left:0;right:0;z-index:20;box-sizing:border-box;display:flex;flex-direction:column;gap:8px;background:#111A2E;color:#FFFFFF;border-radius:12px;padding:12px 14px;box-shadow:0 10px 24px rgba(0,0,0,0.28)"><span aria-hidden="true" style="{{formSel.arrow}}"></span><button type="button" onClick="{{closeForm}}" aria-label="닫기" style="position:absolute;top:6px;right:6px;width:32px;height:32px;border:none;border-radius:8px;background:none;color:#C9CFDC;display:flex;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div style="display:flex;align-items:center;gap:8px;padding-right:32px"><span style="flex:none;{{formSel.resBox}}">{{formSel.res}}</span><span style="min-width:0;font-size:12px;line-height:1.5;color:#C9CFDC">{{formSel.date}}</span></div><div style="display:flex;align-items:center;justify-content:center;gap:10px;padding:4px 0 2px"><span style="flex:1;min-width:0;text-align:right;font-size:14px;font-weight:700">{{formSel.home}}</span><span style="flex:none;font-size:18px;font-weight:900">{{formSel.score}}</span><span style="flex:1;min-width:0;text-align:left;font-size:14px;font-weight:700">{{formSel.away}}</span></div></div></sc-if></div><div style="height:1px;background:#EEF0F4"></div><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px"><div style="display:flex;flex-direction:column;gap:6px;min-width:0"><span style="display:flex;align-items:center;gap:5px;font-size:13px;font-weight:700;padding:0 4px"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5l4 2.9-1.5 4.6h-5L8 10.4z"/><path d="M12 3v4.5M16 10.4l4.3-1.4M14.5 15l2.6 3.6M9.5 15l-2.6 3.6M8 10.4L3.7 9"/></svg>득점 순위</span><sc-for list="{{scorers}}" as="p" hint-placeholder-count="3"><div style="{{p.row}}"><b style="{{p.rankStyle}}">{{p.rank}}</b><span style="{{p.nameStyle}}">{{p.name}}</span><b style="font-size:13px">{{p.v}}</b></div></sc-for></div><div style="display:flex;flex-direction:column;gap:6px;min-width:0"><span style="display:flex;align-items:center;gap:5px;font-size:13px;font-weight:700;padding:0 4px"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>도움 순위</span><sc-for list="{{assists}}" as="p" hint-placeholder-count="3"><div style="{{p.row}}"><b style="{{p.rankStyle}}">{{p.rank}}</b><span style="{{p.nameStyle}}">{{p.name}}</span><b style="font-size:13px">{{p.v}}</b></div></sc-for></div></div><a href="Players.dc.html" style="display:flex;align-items:center;justify-content:center;gap:6px;min-height:46px;border-radius:12px;background:#F3F5F8;font-size:14px;font-weight:700;color:#111A2E"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 20v-6M12 20V6M18 20v-10"/></svg>전체 선수 기록<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></section></div></sc-if><sc-if value="{{noTeam}}" hint-placeholder-val="{{false}}"><div style="display:flex;flex-direction:column;gap:16px"><section style="background:#FFFFFF;border:1px solid #E2E6EE;border-radius:20px;padding:24px 20px;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center"><span style="width:64px;height:64px;border-radius:32px;background:#E6EBF4;color:#001538;display:flex;align-items:center;justify-content:center"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5l4 2.9-1.5 4.6h-5L8 10.4z"/><path d="M12 3v4.5M16 10.4l4.3-1.4M14.5 15l2.6 3.6M9.5 15l-2.6 3.6M8 10.4L3.7 9"/></svg></span><h2 style="margin:0;font-size:19px;font-weight:900">아직 좋아하는 팀이 없어요</h2><p style="margin:0;font-size:14px;color:#3D4452;line-height:1.6">마이팀을 정하면 다음 경기, 구단 소식, 선수 기록을 이곳에 모아서 보여드려요. 천천히 둘러보고 정해도 괜찮아요.</p><button type="button" onClick="{{openSheet}}" style="align-self:stretch;min-height:48px;border:none;border-radius:12px;background:#001538;color:#FFFFFF;font-size:15px;font-weight:700">마이팀 고르기</button></section><section style="background:#FFFFFF;border:1px solid #E2E6EE;border-radius:18px;padding:14px 12px;display:flex;flex-direction:column;gap:12px"><div style="display:flex;align-items:center;justify-content:space-between;padding:0 4px"><h2 style="margin:0;font-size:17px;font-weight:700">리그 순위</h2><sc-if value="{{canNear}}" hint-placeholder-val="{{true}}"><button type="button" onClick="{{toggleNear}}" aria-pressed="{{near}}" style="min-height:32px;padding:0 10px;border-radius:999px;border:1px solid #E2E6EE;background:#FFFFFF;color:#3D4452;font-size:12px;font-weight:700">{{nearLabel}}</button></sc-if></div><div role="tablist" style="display:flex;background:#E6E9F0;border-radius:10px;padding:3px;gap:3px"><sc-for list="{{lgTabs}}" as="t" hint-placeholder-count="2"><button type="button" role="tab" aria-selected="{{t.on}}" onClick="{{t.pick}}" style="{{t.box}}">{{t.label}}</button></sc-for></div><div role="table" aria-label="리그 순위표" style="display:flex;flex-direction:column"><div role="row" style="display:grid;grid-template-columns:28px minmax(0,1fr) 30px 24px 24px 24px 34px 36px;gap:2px;align-items:center;font-size:11px;color:#5B6475;padding:0 6px 6px;border-bottom:1px solid #E2E6EE;text-align:center"><span>순위</span><span style="text-align:left">팀</span><span>경기</span><span>승</span><span>무</span><span>패</span><span>득실</span><span>승점</span></div><sc-for list="{{rows}}" as="r" hint-placeholder-count="14"><div role="row" style="{{r.box}}"><span style="{{r.rankBox}}">{{r.rank}}</span><span style="text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{r.team}}</span><span>{{r.p}}</span><span>{{r.w}}</span><span>{{r.d}}</span><span>{{r.l}}</span><span>{{r.gd}}</span><b>{{r.pts}}</b></div></sc-for></div><div style="display:flex;gap:12px;flex-wrap:wrap;font-size:11px;color:#5B6475;padding:0 4px"><sc-for list="{{zones}}" as="z" hint-placeholder-count="2"><span style="display:flex;align-items:center;gap:4px"><span style="{{z.dot}}"></span>{{z.label}}</span></sc-for></div><span style="font-size:11px;color:#5B6475;padding:0 4px">예시 데이터</span></section></div></sc-if></main>
+<nav aria-label="하단 메뉴" style="flex:none;height:72px;display:flex;align-items:stretch;background:#FFFFFF;border-top:1px solid #E2E6EE;padding:0 4px 8px"><a href="Match.dc.html" style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#5B6475;font-size:11px;font-weight:500"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>경기</span></a><a href="Mates.dc.html" style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#5B6475;font-size:11px;font-weight:500"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 20v-1a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v1"/><circle cx="9" cy="8" r="3.5"/><path d="M22 20v-1a4 4 0 0 0-3-3.9M16 4.2a3.5 3.5 0 0 1 0 6.6"/></svg><span>동행</span></a><a href="Home.dc.html" style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:2px;color:#001538;font-size:11px;font-weight:700"><span style="width:52px;height:52px;margin-top:-16px;border-radius:26px;background:#001538;color:#FFFFFF;display:flex;align-items:center;justify-content:center;border:4px solid #FFFFFF"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5l4 2.9-1.5 4.6h-5L8 10.4z"/><path d="M12 3v4.5M16 10.4l4.3-1.4M14.5 15l2.6 3.6M9.5 15l-2.6 3.6M8 10.4L3.7 9"/></svg></span>마이팀</a><a href="Community.dc.html" style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#5B6475;font-size:11px;font-weight:500"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg><span>커뮤니티</span></a><a href="My.dc.html" style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#5B6475;font-size:11px;font-weight:500"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></svg><span>내 프로필</span></a></nav>
+<sc-if value="{{sheetOpen}}" hint-placeholder-val="{{false}}"><div style="position:absolute;inset:0;z-index:30;display:flex;flex-direction:column;justify-content:flex-end"><button type="button" aria-label="닫기" onClick="{{closeSheet}}" style="position:absolute;inset:0;border:none;background:rgba(17,26,46,0.45)"></button><div role="dialog" aria-label="마이팀 선택" style="position:relative;background:#FFFFFF;border-radius:24px 24px 0 0;padding:12px 16px 24px;display:flex;flex-direction:column;gap:12px;max-height:720px;overflow-y:auto"><span aria-hidden="true" style="align-self:center;width:40px;height:4px;border-radius:2px;background:#D5DAE3"></span><sc-if value="{{pickStep}}" hint-placeholder-val="{{true}}"><div style="display:flex;flex-direction:column;gap:12px"><h2 style="margin:0;font-size:18px;font-weight:900">마이팀 선택</h2><span style="font-size:13px;font-weight:700;color:#3D4452">K리그1</span><div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px"><sc-for list="{{pickK1}}" as="t" hint-placeholder-count="14"><button type="button" onClick="{{t.pick}}" aria-pressed="{{t.on}}" style="{{t.box}}">{{t.label}}</button></sc-for></div><span style="font-size:13px;font-weight:700;color:#3D4452">K리그2</span><div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px"><sc-for list="{{pickK2}}" as="t" hint-placeholder-count="14"><button type="button" onClick="{{t.pick}}" aria-pressed="{{t.on}}" style="{{t.box}}">{{t.label}}</button></sc-for></div><button type="button" onClick="{{pickNone}}" style="{{noneBox}}">아직 좋아하는 팀이 없어요</button></div></sc-if><sc-if value="{{yearStep}}" hint-placeholder-val="{{false}}"><div style="display:flex;flex-direction:column;gap:16px;padding-top:4px"><div style="display:flex;flex-direction:column;gap:6px"><span style="align-self:flex-start;font-size:12px;font-weight:700;color:#FFFFFF;background:{{pendColor}};padding:3px 9px;border-radius:999px">{{pendFull}}</span><h2 style="margin:0;font-size:20px;font-weight:900;line-height:1.4">응원한 지 얼마나 됐나요?</h2><p style="margin:0;font-size:13px;color:#5B6475;line-height:1.6">마이팀 화면 상단에 "{{nickName}}님이 N년째 응원 중"으로 보여져요.</p></div><div style="display:flex;align-items:center;justify-content:space-between;gap:12px;background:#F3F5F8;border-radius:16px;padding:14px 16px"><button type="button" onClick="{{yrDown}}" disabled="{{yrMin}}" aria-label="1년 줄이기" style="{{yrDownBox}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 12h12"/></svg></button><div style="display:flex;flex-direction:column;align-items:center;gap:2px" aria-live="polite"><b style="font-size:28px;font-weight:900">{{pendYears}}년째</b><span style="font-size:12px;color:#5B6475">{{sinceText}}</span></div><button type="button" onClick="{{yrUp}}" disabled="{{yrMax}}" aria-label="1년 늘리기" style="{{yrUpBox}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 6v12M6 12h12"/></svg></button></div><div style="display:flex;gap:6px;flex-wrap:wrap"><sc-for list="{{yrQuick}}" as="q" hint-placeholder-count="4"><button type="button" onClick="{{q.pick}}" aria-pressed="{{q.on}}" style="{{q.box}}">{{q.label}}</button></sc-for></div><div style="display:flex;gap:8px"><button type="button" onClick="{{yrBack}}" style="flex:none;min-height:50px;padding:0 18px;border-radius:12px;border:1px solid #E2E6EE;background:#FFFFFF;color:#3D4452;font-size:15px;font-weight:700">이전</button><button type="button" onClick="{{yrSave}}" style="flex:1;min-height:50px;border:none;border-radius:12px;background:#001538;color:#FFFFFF;font-size:15px;font-weight:700">마이팀으로 설정</button></div></div></sc-if></div></div></sc-if>
+<sc-if value="{{pop.show}}" hint-placeholder-val="{{false}}"><div style="position:absolute;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:28px;background:rgba(17,26,46,0.55)"><div role="dialog" aria-modal="true" aria-label="{{pop.title}}" style="position:relative;width:100%;background:#FFFFFF;border-radius:22px;padding:22px 20px 12px;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center"><span style="align-self:flex-start;font-size:12px;font-weight:700;color:#8A93A5">{{pop.pos}}</span><span style="{{pop.iconBox}}"><sc-if value="{{pop.appl}}" hint-placeholder-val="{{false}}"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 20v-1a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v1"/><circle cx="9" cy="8" r="3.5"/><path d="M22 20v-1a4 4 0 0 0-3-3.9M16 4.2a3.5 3.5 0 0 1 0 6.6"/></svg></sc-if><sc-if value="{{pop.ok}}" hint-placeholder-val="{{false}}"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></sc-if><sc-if value="{{pop.notice}}" hint-placeholder-val="{{false}}"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4h3l7 4V6L7 10z"/><path d="M17.5 9a4 4 0 0 1 0 6"/></svg></sc-if><sc-if value="{{pop.review}}" hint-placeholder-val="{{false}}"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg></sc-if></span><span style="{{pop.chip}}">{{pop.kind}}</span><b style="font-size:19px;line-height:1.4;word-break:keep-all">{{pop.title}}</b><span style="font-size:14px;color:#3D4452;line-height:1.6;white-space:pre-line;word-break:keep-all">{{pop.body}}</span><a href="{{pop.href}}" onClick="{{pop.go}}" style="align-self:stretch;margin-top:8px;min-height:52px;display:flex;align-items:center;justify-content:center;border-radius:14px;background:#001538;color:#FFFFFF;font-size:16px;font-weight:700">{{pop.cta}}</a><div style="align-self:stretch;display:flex;justify-content:space-between;padding:2px 4px 0"><button type="button" onClick="{{pop.today}}" style="min-height:44px;border:none;background:none;font-size:13px;color:#5B6475;padding:0">오늘 하루 안 보기</button><button type="button" onClick="{{pop.close}}" style="min-height:44px;border:none;background:none;font-size:13px;font-weight:700;color:#111A2E;padding:0">닫기</button></div></div></div></sc-if>
+<div style="position:absolute;right:16px;bottom:152px;z-index:40"><dc-import name="Bot" hint-size="56px,56px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 390, "height": 844}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); const pf = this.loadProf(); this.state = { team: (pf && pf.team) || '서울', years: (pf && pf.years) || 6, nick: (pf && pf.nick) || '상암직관러', alarm: false, near: true, lgTab: null, sheet: false, fix: null, formSel: null, pend: null, pendYears: 1 };
+    const rd = (k) => { const c = []; try { if (window.top && window.top['__' + k]) c.push(window.top['__' + k]); } catch (e) {} try { c.push(JSON.parse(window.localStorage.getItem(k) || 'null')); } catch (e) {} try { c.push(JSON.parse(window.sessionStorage.getItem(k) || 'null')); } catch (e) {}
+      let b = null; c.forEach((v) => { if (v && typeof v === 'object' && (!b || (v.t || 0) > (b.t || 0))) b = v; }); return b; };
+    const back = rd('jg-back-v1'), ui = rd('jg-home-ui-v1');
+    if (back && back.to === 'Home' && Date.now() - (back.t || 0) < 600000 && ui) {
+      Object.assign(this.state, { fix: ui.fix, lgTab: ui.lgTab || null, alarm: !!ui.alarm });
+      this.restoreScroll = ui.scroll || 0;
+      const v = { to: null, t: Date.now() }; const raw = JSON.stringify(v);
+      try { window.localStorage.setItem('jg-back-v1', raw); } catch (e) {} try { window.sessionStorage.setItem('jg-back-v1', raw); } catch (e) {} try { window.top['__jg-back-v1'] = v; } catch (e) {}
+    }
+  }
+  componentDidMount() { if (this.restoreScroll) { const y = this.restoreScroll; setTimeout(() => { const m = document.querySelector('main'); if (m) m.scrollTop = y; }, 120); } }
+  loadProf() {
+    const c = [];
+    try { if (window.top && window.top.__jgProf) c.push(window.top.__jgProf); } catch (e) {}
+    try { if (window.__jgProf) c.push(window.__jgProf); } catch (e) {}
+    try { c.push(JSON.parse(window.localStorage.getItem('jg-profile-v1') || 'null')); } catch (e) {}
+    try { c.push(JSON.parse(window.sessionStorage.getItem('jg-profile-v1') || 'null')); } catch (e) {}
+    let b = null;
+    c.forEach((v) => { if (v && typeof v === 'object' && (!b || (v.t || 0) > (b.t || 0))) b = v; });
+    return b;
+  }
+  saveProf(patch) {
+    const d = Object.assign({}, this.loadProf() || {}, patch, { t: Date.now() });
+    const raw = JSON.stringify(d);
+    try { window.localStorage.setItem('jg-profile-v1', raw); } catch (e) {}
+    try { window.sessionStorage.setItem('jg-profile-v1', raw); } catch (e) {}
+    try { window.__jgProf = d; } catch (e) {}
+    try { window.top.__jgProf = d; } catch (e) {}
+  }
+
+  sget(k) {
+    const c = [];
+    try { if (window.top && window.top['__' + k]) c.push(window.top['__' + k]); } catch (e) {}
+    try { if (window['__' + k]) c.push(window['__' + k]); } catch (e) {}
+    try { c.push(JSON.parse(window.localStorage.getItem(k) || 'null')); } catch (e) {}
+    try { c.push(JSON.parse(window.sessionStorage.getItem(k) || 'null')); } catch (e) {}
+    let b = null;
+    c.forEach((v) => { if (v && typeof v === 'object' && (!b || (v.t || 0) > (b.t || 0))) b = v; });
+    return b;
+  }
+  sset(k, d) {
+    const v = Object.assign({}, d, { t: Date.now() });
+    const raw = JSON.stringify(v);
+    try { window.localStorage.setItem(k, raw); } catch (e) {}
+    try { window.sessionStorage.setItem(k, raw); } catch (e) {}
+    try { window['__' + k] = v; } catch (e) {}
+    try { window.top['__' + k] = v; } catch (e) {}
+    return v;
+  }
+  renderVals() {
+    const s = this.state;
+    const K1 = [['울산',18,7,5,21],['서울',17,8,5,18],['전북',16,8,6,14],['포항',14,9,7,8],['대전',13,8,9,5],['강원',12,9,9,3],['수원 삼성',12,7,11,1],
+      ['광주',11,8,11,-1],['제주',10,9,11,-3],['인천',9,10,11,-4],['안양',9,8,13,-8],['대구',8,9,13,-10],['수원FC',7,9,14,-13],['부천',6,8,16,-18]];
+    const K2 = [['서울 이랜드',19,8,5,22],['부산',17,9,6,15],['상무',16,9,7,12],['전남',15,9,8,9],['성남',14,10,8,7],['경남',13,10,9,4],['충남 아산',12,11,9,2],
+      ['천안',12,8,12,0],['김포',11,9,12,-2],['안산',10,10,12,-5],['충북 청주',9,11,12,-7],['화성',9,8,15,-11],['김해',8,9,15,-12],['용인',7,10,15,-14],['파주',5,9,18,-22]];
+    const COLOR = { '서울': '#B3122F', '울산': '#1A4FA0', '전북': '#0B6B37', '포항': '#141414', '대전': '#7A1F4E', '강원': '#C2510E', '광주': '#8A6A00', '제주': '#C25A0C', '안양': '#5A2D82', '인천': '#1B4FA0', '부천': '#8E1B2B', '대구': '#2F6FA8', '수원FC': '#A3122A',
+      '수원 삼성': '#1F4FB8', '부산': '#B01230', '서울 이랜드': '#24396B', '성남': '#222222', '전남': '#8E6A00', '경남': '#A31D2C', '충남 아산': '#1F57A5',
+      '천안': '#1A5E9C', '김포': '#1E6B45', '안산': '#3A2A7A', '충북 청주': '#6B2C3A', '화성': '#B0441A', '용인': '#2E6B3A', '파주': '#1C5D8C', '김해': '#B5121B', '상무': '#6B1E2E' };
+    const STAD = { '서울': '서울월드컵경기장', '울산': '울산문수축구경기장', '전북': '전주월드컵경기장', '수원 삼성': '수원월드컵경기장' };
+    const ZK1 = [{ c: '#1F4FB8', label: 'ACL 진출권', test: (i) => i < 3 }, { c: '#B04A12', label: '승강 플레이오프', test: (i) => i === 11 || i === 12 }, { c: '#C8102E', label: '강등', test: (i) => i === 13 }];
+    const ZK2 = [{ c: '#001538', label: '다이렉트 승격', test: (i) => i < 2 }, { c: '#1F4FB8', label: '승격 플레이오프', test: (i) => i >= 2 && i < 6 }];
+    const has = s.team !== 'none';
+    const inK1 = K1.some((r) => r[0] === s.team);
+    const myLg = has ? (inK1 ? 'K1' : 'K2') : 'K1';
+    const tab = s.lgTab || myLg;
+    const data = tab === 'K1' ? K1 : K2, Z = tab === 'K1' ? ZK1 : ZK2;
+    const c = has ? COLOR[s.team] : '#001538';
+    const mineIdx = data.findIndex((r) => r[0] === s.team);
+    let rows = data.map((r, i) => { const mine = i === mineIdx, z = Z.find((x) => x.test(i));
+      return { rank: i + 1, team: r[0], w: r[1], d: r[2], l: r[3], p: r[1] + r[2] + r[3], gd: r[4] > 0 ? '+' + r[4] : '' + r[4], pts: r[1] * 3 + r[2],
+        box: 'display:grid;grid-template-columns:28px minmax(0,1fr) 30px 24px 24px 24px 34px 36px;gap:2px;align-items:center;min-height:36px;padding:0 6px;font-size:13px;text-align:center;border-bottom:1px solid #EEF0F4;' +
+          (mine ? 'background:' + c + '1A;font-weight:700;color:' + c + ';border-radius:8px' : 'color:#111A2E'),
+        rankBox: 'font-weight:700;border-left:3px solid ' + (z ? z.c : 'transparent') + ';padding-left:2px' }; });
+    const canNear = mineIdx >= 0;
+    if (s.near && canNear) rows = rows.slice(Math.max(0, mineIdx - 2), mineIdx + 3);
+    const lgData = myLg === 'K1' ? K1 : K2;
+    const myIdx = lgData.findIndex((r) => r[0] === s.team);
+    const me = has ? lgData[myIdx] : ['', 0, 0, 0, 0];
+    const gf = me[1] * 2 + me[2] + 4, ga = gf - me[4];
+    const opp = has ? lgData[(myIdx + 3) % lgData.length][0] : '';
+    const apply = (t, y) => { this.saveProf(t === 'none' ? { team: t } : { team: t, years: y }); this.setState({ team: t, years: t === 'none' ? s.years : y, sheet: false, pend: null, lgTab: null, near: true, fix: null, formSel: null }); };
+    const pick = (t) => { if (t === 'none') { apply('none'); return; } this.setState({ pend: t, pendYears: t === s.team ? s.years : 1 }); };
+    const ML = { K1: K1.map((r) => r[0]), K2: K2.map((r) => r[0]) };
+    const SL = { K1: [[0, '14:00'], [0, '16:30'], [0, '19:00'], [1, '14:00'], [1, '14:00'], [1, '16:30'], [1, '19:00']],
+      K2: [[0, '13:30'], [0, '16:00'], [0, '16:00'], [0, '18:30'], [1, '13:30'], [1, '16:00'], [1, '18:30']] };
+    const SA = { '서울': '서울월드컵경기장', '울산': '울산문수축구경기장', '전북': '전주월드컵경기장', '포항': '포항스틸야드', '대전': '대전월드컵경기장',
+      '강원': '춘천송암스포츠타운', '김천': '김천종합운동장', '광주': '광주월드컵경기장', '제주': '제주월드컵경기장', '안양': '안양종합운동장', '인천': '인천축구전용경기장',
+      '부천': '부천종합운동장', '대구': '대구iM뱅크파크', '수원FC': '수원종합운동장', '수원 삼성': '수원월드컵경기장', '부산': '부산구덕운동장', '서울 이랜드': '목동운동장',
+      '성남': '탄천종합운동장', '전남': '광양축구전용구장', '경남': '창원축구센터', '충남 아산': '이순신종합운동장', '천안': '천안종합운동장', '김포': '김포솔터축구장',
+      '안산': '안산와스타디움', '충북 청주': '청주종합경기장', '화성': '화성종합경기타운', '용인': '용인미르스타디움', '파주': '[파주 홈구장]', '김해': '김해운동장', '상무': '[상무 홈구장]' };
+    const DW = ['일', '월', '화', '수', '목', '금', '토'];
+    const TD = new Date(2026, 11, 15).getTime();
+    const sh = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
+    const FX = [];
+    if (has) {
+      const T = ML[myLg]; let r = 0;
+      for (let sat = new Date(2026, 9, 31); sat <= new Date(2027, 0, 30); sat = sh(sat, 7)) {
+        if (sat.getMonth() === 10 && sat.getDate() === 14) continue;
+        const TT = T.length % 2 ? T.concat([null]) : T, n = TT.length;
+        const rest = TT.slice(1), k = r % (n - 1), arr = [TT[0]].concat(rest.slice(k), rest.slice(0, k));
+        for (let i = 0; i < n / 2; i++) {
+          let h = arr[i], a = arr[n - 1 - i];
+          if (!h || !a) continue;
+          if ((r + i) % 2) { const x = h; h = a; a = x; }
+          if (h === s.team || a === s.team) {
+            const seed = r * 7 + i * 3 + (myLg === 'K2' ? 5 : 0);
+            FX.push({ comp: myLg === 'K1' ? 'K리그1' : 'K리그2', cc: myLg === 'K1' ? '#1F4FB8' : '#B04A12', round: (27 + r) + '라운드', d: sh(sat, SL[myLg][i % 7][0]), time: SL[myLg][i % 7][1], home: h, away: a, seed, stadium: SA[h] || '[' + h + ' 홈구장]' });
+          }
+        }
+        r++;
+      }
+      if (['전북', '대전', '포항'].indexOf(s.team) >= 0) {
+        FX.push({ comp: 'ACL 엘리트', cc: '#4C1D95', round: '리그 스테이지 6차전', d: new Date(2026, 11, 9), time: '19:00', home: s.team, away: '[해외 클럽 A]', seed: 5, stadium: SA[s.team] });
+        FX.push({ comp: 'ACL 엘리트', cc: '#4C1D95', round: '리그 스테이지 7차전', d: new Date(2027, 0, 20), time: '21:00', home: '[해외 클럽 C]', away: s.team, seed: 3, stadium: '[해외 경기장]' });
+      }
+      FX.sort((x, y) => x.d - y.d);
+    }
+    const RC = { 승: '#1F4FB8', 무: '#5B6475', 패: '#C8102E' };
+    const doneIdx = FX.map((f, i) => (f.d.getTime() < TD ? i : -1)).filter((i) => i >= 0);
+    const FSEQ = ['승', '무', '승', '패', '승'], FSC = { 승: [[2, 1], [1, 0], [3, 1]], 무: [[1, 1]], 패: [[0, 2]] };
+    const fxv = FX.map((f, idx) => { const done = f.d.getTime() < TD; let hg = f.seed % 4, ag = (f.seed * 5 + 1) % 3;
+      const pos = doneIdx.indexOf(idx) - (doneIdx.length - 5);
+      if (done && pos >= 0) { const want = FSEQ[pos], sc = FSC[want][pos % FSC[want].length]; const mine = f.home === s.team; hg = mine ? sc[0] : sc[1]; ag = mine ? sc[1] : sc[0]; }
+      const my = f.home === s.team ? hg : ag, op = f.home === s.team ? ag : hg;
+      const res = my > op ? '승' : my === op ? '무' : '패';
+      const dd = Math.ceil((f.d.getTime() - TD) / 86400000);
+      return { ...f, done, upcoming: !done, mid: done ? hg + ' : ' + ag : 'VS', midSize: done ? '18px' : '13px', when: (f.d.getMonth() + 1) + '/' + f.d.getDate() + '(' + DW[f.d.getDay()] + ') ' + f.time,
+        whenBig: (f.d.getMonth() + 1) + '.' + f.d.getDate() + ' (' + DW[f.d.getDay()] + ') ' + f.time, homeMine: f.home === s.team, awayMine: f.away === s.team,
+        ddText: done ? '경기 종료' : dd === 0 ? 'D-DAY' : 'D-' + dd,
+        ddBox: 'font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;' + (done ? 'color:#5B6475;background:#EDF0F5' : 'color:#1D4ED8;background:#E7EEFF'),
+        mateLabel: '동행 ' + ((f.seed % 6) + 2) + '개',
+        res, short: res === '승' ? 'W' : res === '무' ? 'D' : 'L', dd,
+        badge: 'font-size:11px;font-weight:700;color:#FFFFFF;background:' + f.cc + ';padding:2px 7px;border-radius:5px',
+        resBox: 'font-size:12px;font-weight:700;color:#FFFFFF;background:' + RC[res] + ';padding:3px 10px;border-radius:999px' }; });
+    const firstUp = fxv.findIndex((f) => f.upcoming);
+    const fi = s.fix === null ? (firstUp < 0 ? fxv.length - 1 : firstUp) : s.fix;
+    const fix = fxv[fi] || { comp: '', round: '', home: '', away: '', mid: '', when: '', whenBig: '', stadium: '', done: false, upcoming: false, badge: '', resBox: '', res: '', ddText: '', ddBox: '', homeMine: false, awayMine: false, mateLabel: '', midSize: '15px' };
+    const arrowB = (dis) => 'flex:none;width:26px;height:44px;padding:0;display:flex;align-items:center;justify-content:center;border:none;border-radius:8px;background:none;color:' + (dis ? '#C9CFDA' : '#111A2E');
+    const past = fxv.filter((f) => f.done).slice(-5);
+    const fsel = s.formSel === null ? null : past[s.formSel];
+    const tBox = (on, col) => 'min-height:44px;border-radius:10px;font-size:13px;font-weight:700;border:1px solid ' + (on ? col : '#E2E6EE') + ';background:' + (on ? col : '#FFFFFF') + ';color:' + (on ? '#FFFFFF' : '#111A2E');
+    const CH = ['공지사항', '인스타그램', '구단 스토어', '블로그', '카카오톡 채널', '유튜브'];
+    const FORM = ['W', 'W', 'D', 'L', 'W', 'W', 'D'];
+    // [보조색, ...] · dual: 두 색 비중이 비슷한 팀 / 나머지는 메인색 위에 얇은 보조 띠
+    const PAL = { '서울': ['#141414'], '포항': ['#C8102E'], '인천': ['#141414'], '부천': ['#141414'], '성남': ['#FFFFFF'],
+      '수원 삼성': ['#FFFFFF', '#C8102E'], '울산': ['#F5C400'], '전북': ['#F2C230'], '대전': ['#0E8A55'], '강원': ['#1B2A55'], '광주': ['#C8102E'],
+      '제주': ['#E8202A'], '안양': ['#FFFFFF'], '대구': ['#0F2A4A', '#FFFFFF'], '수원FC': ['#0E2A5A'], '부산': ['#FFFFFF'], '서울 이랜드': ['#C9A54A'],
+      '전남': ['#141414'], '경남': ['#1B2A55'], '충남 아산': ['#F2C200'], '천안': ['#7FC8F0'], '김포': ['#E6C34A'], '안산': ['#2E8B57'],
+      '충북 청주': ['#C9A54A'], '화성': ['#1B2A55'], '용인': ['#C9A54A'], '파주': ['#F2C200'], '김해': ['#C9A54A'], '상무': ['#C9A54A'] };
+    const DUAL = { '서울': 1, '포항': 1, '인천': 1, '부천': 1 };
+    const pal = has ? (PAL[s.team] || []) : [];
+    let heroBg = c;
+    if (has && DUAL[s.team]) heroBg = 'linear-gradient(118deg,' + c + ' 0 62%,' + pal[0] + ' 62% 100%)';
+    else if (has && pal.length === 1) heroBg = 'linear-gradient(118deg,' + c + ' 0 76%,' + pal[0] + ' 76% 81%,' + c + ' 81% 100%)';
+    else if (has && pal.length >= 2) heroBg = 'linear-gradient(118deg,' + c + ' 0 74%,' + pal[0] + ' 74% 79%,' + pal[1] + ' 79% 82%,' + c + ' 82% 100%)';
+    const fc = { W: '#1F4FB8', D: '#5B6475', L: '#C8102E' };
+    const LT = [{ id: 'K1', label: 'K리그1' }, { id: 'K2', label: 'K리그2' }];
+    const on = s.alarm;
+    const FULL = { '서울': 'FC 서울', '울산': '울산 HD FC', '전북': '전북 현대 모터스', '포항': '포항 스틸러스', '대전': '대전하나시티즌', '강원': '강원 FC', '광주': '광주 FC', '제주': '제주 SK FC', '안양': 'FC 안양', '인천': '인천 유나이티드', '부천': '부천 FC 1995', '대구': '대구 FC', '수원 삼성': '수원 삼성 블루윙즈', '수원FC': '수원 FC',
+      '서울 이랜드': '서울 이랜드 FC', '부산': '부산 아이파크', '성남': '성남 FC', '전남': '전남 드래곤즈', '경남': '경남 FC', '충남 아산': '충남아산 FC', '천안': '천안 시티 FC', '김포': '김포 FC', '안산': '안산 그리너스 FC', '충북 청주': '충북청주 FC', '화성': '화성 FC', '용인': '용인 FC', '파주': '파주 프런티어 FC', '김해': '김해 FC 2008', '상무': '상무' };
+    // 구단별 외부 링크 [홈페이지(공지사항), 인스타그램 아이디, 구단 스토어, 블로그, 카카오톡 채널] · 빈 칸('')은 홈페이지로 연결
+    // ※ 프로토타입용으로 채운 주소예요. 출시 전 구단별로 실제 주소 확인이 필요해요.
+    const LINKS = {
+      '서울': ['https://www.fcseoul.com', 'fcseoul', '', '', ''], '울산': ['https://www.uhdfc.com', 'ulsanhdfc', '', '', ''], '전북': ['https://hyundai-motorsfc.com', 'jeonbuk1994', '', '', ''],
+      '포항': ['https://www.steelers.co.kr', 'fcpohangsteelers', '', '', ''], '대전': ['https://www.dhcfc.kr', 'daejeonhanacitizen', '', '', ''], '강원': ['https://www.gangwon-fc.com', 'gangwon_fc', '', '', ''],
+      '광주': ['https://www.gwangjufc.com', 'gwangjufc', '', '', ''], '제주': ['https://www.jejuskfc.com', 'jejuskfc', '', '', ''], '안양': ['https://www.fc-anyang.com', 'fcanyang', '', '', ''],
+      '인천': ['https://www.incheonutd.com', 'incheonutd', '', '', ''], '부천': ['https://www.bfc1995.com', 'bucheonfc1995', '', '', ''], '대구': ['https://www.daegufc.co.kr', 'daegufc', '', '', ''],
+      '수원 삼성': ['https://www.bluewings.kr', 'suwon_samsung_bluewings', '', '', ''], '수원FC': ['https://www.suwonfc.com', 'suwonfc', '', '', ''], '서울 이랜드': ['https://www.seoulelandfc.com', 'seouleland_fc', '', '', ''],
+      '부산': ['https://www.busanipark.com', 'busanipark', '', '', ''], '성남': ['https://www.seongnamfc.com', 'seongnamfc', '', '', ''], '전남': ['https://www.dragons.co.kr', 'jeonnamdragons', '', '', ''],
+      '경남': ['https://www.gyeongnamfc.com', 'gyeongnamfc', '', '', ''], '충남 아산': ['https://www.asanfc.com', 'chungnamasanfc', '', '', ''], '천안': ['https://www.cheonancityfc.kr', 'cheonancityfc', '', '', ''],
+      '김포': ['https://www.gimpofc.co.kr', 'gimpofc', '', '', ''], '안산': ['https://www.greenersfc.com', 'ansangreenersfc', '', '', ''], '충북 청주': ['https://www.cbcfc.kr', 'chungbukcheongjufc', '', '', ''],
+      '화성': ['https://www.hwaseongfc.com', 'hwaseongfc', '', '', ''], '용인': ['https://www.yonginfc.com', 'yonginfc', '', '', ''], '파주': ['https://www.pajufc.com', 'pajufrontierfc', '', '', ''],
+      '김해': ['https://www.gimhaefc.com', 'gimhaefc2008', '', '', ''], '상무': ['https://www.gimcheonfc.com', 'gimcheonsangmu', '', '', ''] };
+    const KAKAO_SAMPLE = 'https://pf.kakao.com/_PCkKM';
+    const fullName = has ? (FULL[s.team] || s.team) : '';
+    const L0 = LINKS[s.team] || ['https://www.kleague.com', 'kleague', '', '', ''];
+    const chHref = [L0[0], 'https://www.instagram.com/' + L0[1] + '/', L0[2] || L0[0], L0[3] || L0[0], L0[4] || KAKAO_SAMPLE, 'https://www.youtube.com/results?search_query=' + encodeURIComponent(fullName + ' 공식')];
+    const formArrowLeft = (i) => { const w = (324 - 28 - 56) / 5; return Math.round(14 + i * (w + 14) + w / 2 - 6); };
+    const recW = past.filter((f) => f.res === '승').length, recD = past.filter((f) => f.res === '무').length, recL = past.filter((f) => f.res === '패').length;
+    const rankRow = (first) => 'display:flex;align-items:center;gap:6px;min-height:34px;padding:0 8px;border-radius:8px;font-size:13px;background:' + (first ? '#EEF2FA' : 'transparent');
+    const yr = s.pendYears;
+    const stepBox = (dis) => 'flex:none;width:44px;height:44px;border-radius:22px;border:1px solid #E2E6EE;background:#FFFFFF;display:flex;align-items:center;justify-content:center;color:' + (dis ? '#C9CFDA' : '#111A2E');
+    const TODAY = '2026-12-22';
+    const hide = (this.sget('jg-pop-hide-v1') || {}); const hidden = (id) => hide[id] === TODAY;
+    const rvDone = (((this.sget('jg-review-v1') || {}).rated) || 0) > 0;
+    let seen = false; try { seen = !!(window.top && window.top.__jgPopSeen); } catch (e) {}
+    const POPS = [
+      { id: 'appl', kind: '동행 신청', color: ['#1F4FB8', '#E7EEFF'], title: '내 모집글에 새 신청자가 있어요', body: '"N석 응원석에서 같이 응원하실 분!"\n신청 대기 2명 · 수락하고 같이 직관 가요!', cta: '신청자 확인하기', href: 'MyMates.dc.html', go: () => {} },
+      { id: 'ok', kind: '참여 확정', color: ['#0F6B5C', '#E3F4EE'], title: '동행 참여가 확정됐어요!', body: '"테이블석에서 치킨 먹으며 봐요"\n3/1(월) 서울 vs 울산 · 모집장 상암치맥님이 수락했어요.', cta: '채팅방에서 인사하기', href: 'Chat.dc.html', go: () => {} },
+      { id: 'notice', kind: '공지', color: ['#C8102E', '#FDECEC'], title: '커뮤니티 게시판이 새로워졌어요', body: '직관후기에 경기장 태그·마이팀 보기가,\n자유게시판에 검색·대댓글이 생겼어요.', cta: '공지 보러 가기', href: 'Community.dc.html',
+        go: () => this.sset('jg-comm-ui-v1', { tab: 0, post: { type: 'n', i: 0 }, page: 1, back: true }) },
+      { id: 'review', kind: '동행 리뷰', color: ['#B07A00', '#FFF6D6'], title: '함께한 동행은 어땠나요?', body: '12/14 울산 vs 서울 동행 멤버 리뷰가 남아 있어요.\n리뷰를 남겨보세요~ 평가 마감까지 6일 남았어요.', cta: '리뷰 남기러 가기', href: 'MateReview.dc.html',
+        go: () => this.sset('jg-review-from-v1', { from: 'Home' }), skip: rvDone },
+    ];
+    const queue = seen ? [] : POPS.filter((p) => !p.skip && !hidden(p.id) && (this.state.popDone || []).indexOf(p.id) < 0);
+    const cur = queue[0];
+    const doneN = (this.state.popDone || []).length;
+    const total = doneN + queue.length;
+    const advance = (extra) => { const d = (this.state.popDone || []).concat(cur.id); if (queue.length <= 1) { try { window.top.__jgPopSeen = true; } catch (e) {} } if (extra) extra(); this.setState({ popDone: d }); };
+    const pop = cur ? { show: true, kind: cur.kind, title: cur.title, body: cur.body, cta: cur.cta, href: cur.href, [cur.id]: true, pos: total > 1 ? (doneN + 1) + ' / ' + total : '',
+      chip: 'font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;color:' + cur.color[0] + ';background:' + cur.color[1],
+      iconBox: 'width:68px;height:68px;border-radius:34px;display:flex;align-items:center;justify-content:center;color:' + cur.color[0] + ';background:' + cur.color[1],
+      go: () => { try { window.top.__jgPopSeen = true; } catch (e) {} cur.go(); },
+      close: () => advance(), today: () => advance(() => { const hv = this.sget('jg-pop-hide-v1') || {}; this.sset('jg-pop-hide-v1', { ...hv, [cur.id]: TODAY }); }) } : { show: false };
+    return {
+      pop,
+      fullName, cheer: s.nick + '님이 ' + s.years + '년째 응원 중', nickName: s.nick,
+      rec: { w: recW, d: recD, l: recL },
+      pickStep: !s.pend, yearStep: !!s.pend, pendFull: s.pend ? (FULL[s.pend] || s.pend) : '', pendColor: s.pend ? COLOR[s.pend] : '#001538', pendYears: yr,
+      sinceText: yr <= 1 ? '올해부터 응원 시작' : (2026 - yr + 1) + '년부터 응원',
+      yrMin: yr <= 1, yrMax: yr >= 50, yrDownBox: stepBox(yr <= 1), yrUpBox: stepBox(yr >= 50),
+      yrDown: () => { if (yr > 1) this.setState({ pendYears: yr - 1 }); }, yrUp: () => { if (yr < 50) this.setState({ pendYears: yr + 1 }); },
+      yrQuick: [[1, '올해부터'], [3, '3년째'], [5, '5년째'], [10, '10년째'], [20, '20년째']].map(([n, label]) => ({ label, on: yr === n, pick: () => this.setState({ pendYears: n }),
+        box: 'min-height:36px;padding:0 12px;border-radius:999px;font-size:13px;font-weight:700;border:1px solid ' + (yr === n ? '#001538' : '#E2E6EE') + ';background:' + (yr === n ? '#001538' : '#FFFFFF') + ';color:' + (yr === n ? '#FFFFFF' : '#3D4452') })),
+      yrBack: () => this.setState({ pend: null }), yrSave: () => apply(s.pend, yr),
+      hasTeam: has, noTeam: !has, team: s.team, color: c, short: has ? ({ '수원 삼성': '수원', '수원FC': '수FC', '서울 이랜드': '이랜드', '충남 아산': '아산', '충북 청주': '청주' }[s.team] || s.team.slice(0, 2)) : '',
+      lgName: myLg === 'K1' ? 'K리그1' : 'K리그2', rank: myIdx + 1, pts: me[1] * 3 + me[2],
+      goStadium: () => { let scroll = 0; try { const m = document.querySelector('main'); if (m) scroll = m.scrollTop; } catch (e) {}
+        const u = { fix: fi, lgTab: s.lgTab, alarm: s.alarm, scroll, t: Date.now() }; const ur = JSON.stringify(u);
+        try { window.localStorage.setItem('jg-home-ui-v1', ur); } catch (e) {} try { window.sessionStorage.setItem('jg-home-ui-v1', ur); } catch (e) {} try { window.top['__jg-home-ui-v1'] = u; } catch (e) {}
+        const d = { stadium: fix.stadium, team: fix.home, from: 'Home', t: Date.now() }; const raw = JSON.stringify(d);
+        try { window.localStorage.setItem('jg-stadium-v1', raw); } catch (e) {} try { window.sessionStorage.setItem('jg-stadium-v1', raw); } catch (e) {}
+        try { window.__jgStad = d; } catch (e) {} try { window.top.__jgStad = d; } catch (e) {} },
+      hero: 'display:flex;flex-direction:column;gap:14px;border-radius:20px;padding:18px;color:#FFFFFF;background:' + heroBg,
+      bar: 'flex:none;width:4px;height:16px;border-radius:2px;background:' + c,
+      fix, fixLabel: fix.done ? '지난 경기' : (fi === firstUp ? '다음 경기' : '예정 경기'),
+      noPrev: fi <= 0, noNext: fi >= fxv.length - 1, prevBox: arrowB(fi <= 0), nextBox: arrowB(fi >= fxv.length - 1),
+      fixPrev: () => { if (fi > 0) this.setState({ fix: fi - 1 }); }, fixNext: () => { if (fi < fxv.length - 1) this.setState({ fix: fi + 1 }); },
+      formOpen: !!fsel, closeForm: () => this.setState({ formSel: null }),
+      formSel: fsel ? { res: fsel.res, resBox: fsel.resBox, date: fsel.when + ' · ' + fsel.comp + ' ' + fsel.round + ' · ' + (fsel.home === s.team ? '홈' : '원정'),
+        text: fsel.home + ' ' + fsel.mid + ' ' + fsel.away, home: fsel.home, away: fsel.away, score: fsel.mid,
+        arrow: 'position:absolute;top:-6px;left:' + formArrowLeft(s.formSel) + 'px;width:12px;height:12px;background:#111A2E;transform:rotate(45deg)' } : { res: '', resBox: '', text: '', date: '', arrow: '', home: '', away: '', score: '' },
+      alarm: on, alarmLabel: on ? '예매 알림 ON' : '예매 알림', toggleAlarm: () => this.setState({ alarm: !on }),
+      alarmBtn: 'flex:1;display:flex;align-items:center;justify-content:center;gap:4px;min-height:40px;border-radius:10px;font-size:12px;font-weight:700;border:1px solid ' + (on ? '#001538' : '#E2E6EE') + ';background:' + (on ? '#001538' : '#FFFFFF') + ';color:' + (on ? '#FFFFFF' : '#3D4452'),
+      mateBtn: 'flex:1;display:flex;align-items:center;justify-content:center;min-height:42px;border-radius:10px;font-size:13px;font-weight:700;background:' + c + ';color:#FFFFFF',
+      channels: CH.map((label, i) => ({ label, ['i' + i]: true, href: chHref[i], aria: fullName + ' ' + label + ' (외부 브라우저로 열림)', iconBox: 'width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;color:' + c + ';background:' + c + '14' })),
+      news: [
+        { src: '공지', title: '2027 시즌권 판매 일정 안내', date: '12/10', href: chHref[0] },
+        { src: '인스타', title: '겨울 전지훈련 출발 현장 공개', date: '12/09', href: chHref[1] },
+        { src: '스토어', title: '2027 홈 유니폼 예약 판매 시작', date: '12/05', href: chHref[2] },
+      ].map((n) => ({ ...n, tag: 'flex:none;min-width:44px;text-align:center;font-size:11px;font-weight:700;padding:3px 6px;border-radius:6px;color:' + c + ';background:' + c + '14' })),
+      season: [{ v: (myIdx + 1) + '위', l: '현재 순위' }, { v: me[1] * 3 + me[2], l: '승점' }, { v: gf, l: '득점' }, { v: ga, l: '실점' }],
+      form: past.map((f, i) => ({ r: f.short, on: s.formSel === i, aria: f.when + ' ' + f.home + ' 대 ' + f.away + ' ' + f.res, pick: () => this.setState({ formSel: s.formSel === i ? null : i }),
+        box: 'width:100%;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:#FFFFFF;background:' + RC[f.res] + ';border:' + (s.formSel === i ? '2px solid #111A2E' : '2px solid transparent') })),
+      scorers: [['선수 A', 14], ['선수 B', 9], ['선수 C', 6]].map(([name, v], i) => ({ rank: i + 1, name, v, row: rankRow(i === 0), rankStyle: 'flex:none;width:12px;font-size:13px;color:' + (i === 0 ? '#1F4FB8' : '#5B6475'), nameStyle: 'flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:' + (i === 0 ? '700' : '400') })),
+      assists: [['선수 D', 8], ['선수 A', 5], ['선수 E', 4]].map(([name, v], i) => ({ rank: i + 1, name, v, row: rankRow(i === 0), rankStyle: 'flex:none;width:12px;font-size:13px;color:' + (i === 0 ? '#1F4FB8' : '#5B6475'), nameStyle: 'flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:' + (i === 0 ? '700' : '400') })),
+      rows, zones: Z.map((z) => ({ label: z.label, dot: 'width:10px;height:3px;border-radius:2px;background:' + z.c })),
+      canNear, near: s.near, nearLabel: s.near ? '전체 순위 보기' : '내 팀 주변만', toggleNear: () => this.setState({ near: !s.near }),
+      lgTabs: LT.map((t) => ({ ...t, on: tab === t.id, pick: () => this.setState({ lgTab: t.id }),
+        box: 'flex:1;min-height:36px;border:none;border-radius:8px;font-size:13px;font-weight:700;background:' + (tab === t.id ? '#FFFFFF' : 'transparent') + ';color:' + (tab === t.id ? '#111A2E' : '#5B6475') })),
+      sheetOpen: s.sheet, openSheet: () => this.setState({ sheet: true, pend: null }), closeSheet: () => this.setState({ sheet: false, pend: null }),
+      pickK1: K1.map((r) => r[0]).map((t) => ({ label: t, on: s.team === t, box: tBox(s.team === t, COLOR[t]), pick: () => pick(t) })),
+      pickK2: K2.map((r) => r[0]).map((t) => ({ label: t, on: s.team === t, box: tBox(s.team === t, COLOR[t]), pick: () => pick(t) })),
+      pickNone: () => pick('none'), noneBox: tBox(!has, '#3D4452') + ';width:100%',
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>채팅</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&amp;display=swap">
+<style>
+body{margin:0;overflow:hidden}
+*{scrollbar-width:none}*::-webkit-scrollbar{display:none}
+main{overflow-x:hidden}
+a{color:inherit;text-decoration:none}a:hover{color:inherit}
+button{font:inherit;cursor:pointer}
+input{font:inherit}
+</style>
+</helmet>
+<div style="width:390px;height:844px;box-sizing:border-box;display:flex;flex-direction:column;background:#F3F5F8;font-family:'Noto Sans KR',sans-serif;color:#111A2E;overflow:hidden;position:relative">
+<sc-if value="{{isList}}" hint-placeholder-val="{{true}}"><div style="flex:1;display:flex;flex-direction:column;min-height:0"><header style="flex:none;height:56px;display:flex;align-items:center;gap:4px;padding:0 16px;background:#FFFFFF;border-bottom:1px solid #E2E6EE"><a href="Home.dc.html" aria-label="뒤로" style="width:44px;height:44px;display:flex;align-items:center;justify-content:center;margin-left:-10px"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a><h1 style="margin:0;font-size:18px;font-weight:700;flex:1">채팅</h1></header>
+<main style="flex:1;overflow-y:auto;overflow-x:hidden;display:flex;flex-direction:column"><sc-for list="{{groups}}" as="g" hint-placeholder-count="2"><div style="display:flex;flex-direction:column"><span style="font-size:13px;font-weight:700;color:#5B6475;padding:16px 16px 6px">{{g.label}}</span><sc-for list="{{g.rooms}}" as="r" hint-placeholder-count="3"><button type="button" onClick="{{r.open}}" style="{{r.box}}"><span aria-hidden="true" style="{{r.av}}">{{r.initial}}</span><span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:3px;text-align:left"><span style="display:flex;align-items:center;gap:6px"><span style="{{r.tag}}">{{r.kind}}</span><span style="font-size:15px;font-weight:700;color:#111A2E;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{r.title}}</span><span style="flex:none;font-size:13px;color:#5B6475">{{r.members}}</span></span><span style="font-size:12px;color:#3D4452">{{r.match}}</span><span style="font-size:13px;color:#5B6475;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{r.last}}</span></span><span style="flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:6px"><span style="font-size:11px;color:#5B6475">{{r.time}}</span><sc-if value="{{r.hasUnread}}" hint-placeholder-val="{{false}}"><span style="min-width:20px;height:20px;padding:0 6px;box-sizing:border-box;border-radius:10px;background:#D93A0B;color:#FFFFFF;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center">{{r.unread}}</span></sc-if></span></button></sc-for></div></sc-for></main></div></sc-if><sc-if value="{{isRoom}}" hint-placeholder-val="{{false}}"><div style="flex:1;display:flex;flex-direction:column;min-height:0"><header style="flex:none;height:56px;display:flex;align-items:center;gap:4px;padding:0 16px;background:#FFFFFF;border-bottom:1px solid #E2E6EE"><button type="button" onClick="{{back}}" aria-label="채팅 목록으로" style="width:44px;height:44px;display:flex;align-items:center;justify-content:center;margin-left:-10px;border:none;background:none;color:#111A2E"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div style="flex:1;min-width:0;display:flex;flex-direction:column"><h1 style="margin:0;font-size:16px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{room.title}}</h1><span style="font-size:12px;color:#5B6475">{{room.kind}} · {{room.members}}</span></div></header><main id="chat-scroll" style="flex:1;overflow-y:auto;overflow-x:hidden;padding:16px;display:flex;flex-direction:column;gap:12px"><div style="align-self:center;font-size:12px;color:#3D4452;background:#E6E9F0;padding:6px 12px;border-radius:999px">{{room.system}}</div><section style="background:#FFFFFF;border:1px solid #E2E6EE;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:8px"><span style="font-size:12px;font-weight:700;color:#001538">모임 정보 (호스트 고정)</span><div style="display:flex;align-items:center;gap:8px;font-size:14px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>{{room.meet}}</span></div><div style="display:flex;align-items:center;gap:8px;font-size:14px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8a2 2 0 0 0 2-2h14a2 2 0 0 0 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 0-2 2H5a2 2 0 0 0-2-2v-2a2 2 0 0 0 0-4z"/><path d="M14 6v12" stroke-dasharray="2 2"/></svg><span>{{room.ticket}}</span></div></section><sc-for list="{{room.msgs}}" as="m" hint-placeholder-count="4"><sc-if value="{{m.sys}}" hint-placeholder-val="{{false}}"><div style="align-self:center;font-size:12px;color:#3D4452;background:#E6E9F0;padding:6px 12px;border-radius:999px">{{m.text}}</div></sc-if><sc-if value="{{m.mine}}" hint-placeholder-val="{{false}}"><div style="display:flex;justify-content:flex-end"><span style="max-width:240px;background:#001538;color:#FFFFFF;padding:10px 14px;border-radius:16px 16px 4px 16px;font-size:14px;line-height:1.5">{{m.text}}</span></div></sc-if><sc-if value="{{m.other}}" hint-placeholder-val="{{true}}"><div style="display:flex;gap:8px;align-items:flex-start"><span aria-hidden="true" style="{{m.av}}">{{m.initial}}</span><div style="display:flex;flex-direction:column;gap:4px"><span style="font-size:12px;color:#5B6475">{{m.who}}</span><span style="max-width:240px;background:#FFFFFF;border:1px solid #E2E6EE;padding:10px 14px;border-radius:4px 16px 16px 16px;font-size:14px;line-height:1.5">{{m.text}}</span></div></div></sc-if></sc-for><sc-if value="{{room.ended}}" hint-placeholder-val="{{false}}"><div style="align-self:center;font-size:12px;color:#3D4452;background:#E6E9F0;padding:6px 12px;border-radius:999px">동행이 종료됐어요 · 매너 평가를 남겨주세요</div></sc-if></main><sc-if value="{{canSend}}" hint-placeholder-val="{{true}}"><div style="flex:none;display:flex;gap:8px;align-items:center;padding:10px 12px 18px;background:#FFFFFF;border-top:1px solid #E2E6EE"><label for="msg" style="position:absolute;left:-9999px">메시지</label><input id="msg" value="{{draft}}" onChange="{{onDraft}}" placeholder="메시지 보내기" style="flex:1;height:44px;border:1px solid #E2E6EE;border-radius:22px;padding:0 16px;font-size:14px;background:#F3F5F8"><button type="button" onClick="{{send}}" aria-label="보내기" style="width:44px;height:44px;border-radius:22px;border:none;background:#001538;color:#FFFFFF;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l16-8-6 16-2.5-6.5z"/></svg></button></div></sc-if><sc-if value="{{room.ended}}" hint-placeholder-val="{{false}}"><div style="flex:none;padding:10px 16px 18px;background:#FFFFFF;border-top:1px solid #E2E6EE"><a href="MyMates.dc.html" style="display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:12px;background:#001538;color:#FFFFFF;font-size:15px;font-weight:700">매너 평가하러 가기</a></div></sc-if></div></sc-if><div style="position:absolute;right:16px;bottom:152px;z-index:40"><dc-import name="Bot" hint-size="56px,56px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 390, "height": 844}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { room: null, read: {}, sent: {}, draft: '' }; }
+  rooms() {
+    return [
+      { id: 'r1', kind: '직관', title: '서울 vs 수원 삼성 N석 응원팟', members: '3명', match: '서울 vs 수원 삼성 · 12/19(토) 14:00', time: '오후 9:12', unread: 2, color: '#B3122F',
+        meet: '12/19(토) 13:00 · 북측 광장 [만날 장소]', ticket: 'N석 응원석 · 모집 완료 후 함께 예매', system: '동행이 성사되어 채팅방이 열렸어요',
+        msgs: [['응원가장인', '#B3122F', '안녕하세요! 다들 일정 괜찮으시죠?'], ['서포터즈초보', '#6B4FA0', '네! 응원가 몇 개 외워갈게요 ㅎㅎ'], ['me', '', '저도 좋아요. 예매는 언제 같이 할까요?'], ['응원가장인', '#B3122F', '내일 2시 일반예매 열리면 제가 3연석 잡아볼게요!'], ['sys', '', '북측광장님이 동행에서 나갔어요.']] },
+      { id: 'r2', kind: '직관', title: '테이블석 치킨팟', members: '4명', match: '서울 vs 수원 삼성 · 12/19(토) 14:00', time: '오후 6:40', unread: 0, color: '#C2571A',
+        meet: '12/19(토) 12:30 · 경기장 앞 [치킨집]', ticket: 'W석 테이블석 4연석 · 호스트 보유', system: '상암치맥님의 동행에 참여했어요',
+        msgs: [['상암치맥', '#C2571A', '치킨은 반반으로 두 마리 갈게요'], ['me', '', '좋아요! 음료는 제가 챙길게요']] },
+      { id: 'r3', kind: '펍관', title: '마포 펍 원정 펍관', members: '5명', match: '전북 vs 서울 · 12/20(일) 14:00', time: '어제', unread: 5, color: '#6B4FA0',
+        meet: '12/20(일) 13:40 · [가게 이름] 마포구', ticket: '가게 예약 완료 · 6인석', system: '마포펍관러님의 펍관 모임에 참여했어요',
+        msgs: [['마포펍관러', '#6B4FA0', '가게 6인석 예약해뒀어요'], ['(알 수 없음)', '#8A93A5', '저 그날 조금 늦을 수도 있어요'], ['sys', '', '(알 수 없음)님이 채팅방을 나갔어요.'], ['원정은못가', '#2B6E8F', '유니폼 입고 가도 되나요?'], ['마포펍관러', '#6B4FA0', '물론이죠! 다 같이 입어요']] },
+      { id: 'r4', kind: '뒤풀이', title: '대구전 승리 국밥팟', members: '4명', match: '서울 vs 대구 · 12/5(토) 종료', time: '12/5', unread: 0, color: '#2B3550', ended: true,
+        meet: '12/5(토) 경기 종료 후 · [국밥집]', ticket: '해당 없음', system: '뒤풀이 모임 채팅방이 열렸어요',
+        msgs: [['상암야행', '#2B3550', '오늘 즐거웠습니다!'], ['me', '', '다음 홈경기 때 또 봬요']] },
+    ];
+  }
+  renderVals() {
+    const s = this.state;
+    const R = this.rooms();
+    const tag = (k) => { const m = { '직관': ['#001538', '#E6EBF4'], '펍관': ['#A23C0C', '#FFE9DD'], '뒤풀이': ['#3D4452', '#EDF0F5'] }[k];
+      return 'flex:none;font-size:11px;font-weight:700;padding:2px 6px;border-radius:5px;color:' + m[0] + ';background:' + m[1]; };
+    const av = (c, size) => 'flex:none;width:' + size + 'px;height:' + size + 'px;border-radius:' + (size / 2) + 'px;background:' + c + ';color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-size:' + Math.round(size * 0.4) + 'px;font-weight:700';
+    const card = (r) => { const unread = s.read[r.id] ? 0 : r.unread; const mine = (s.sent[r.id] || []);
+      const last = mine.length ? mine[mine.length - 1] : r.msgs[r.msgs.length - 1][2];
+      return { ...r, unread, hasUnread: unread > 0, last, initial: r.title[0], tag: tag(r.kind), av: av(r.color, 48),
+        box: 'display:flex;align-items:center;gap:12px;width:100%;padding:12px 16px;border:none;border-bottom:1px solid #EEF0F4;background:' + (r.ended ? '#F7F8FA' : '#FFFFFF'),
+        open: () => { this.setState({ room: r.id, read: { ...s.read, [r.id]: true }, draft: '' }); this.toBottom(); } }; };
+    const cur = R.find((r) => r.id === s.room);
+    let room = null;
+    if (cur) {
+      const msgs = cur.msgs.map(([who, c, text]) => ({ who, text, sys: who === 'sys', mine: who === 'me', other: who !== 'me' && who !== 'sys', initial: who === '(알 수 없음)' ? '?' : who[0], av: av(c || '#2B3550', 32) }))
+        .concat((s.sent[cur.id] || []).map((t) => ({ who: 'me', text: t, sys: false, mine: true, other: false })));
+      room = { ...cur, msgs, ended: !!cur.ended };
+    }
+    return {
+      isList: !cur, isRoom: !!cur,
+      groups: [{ label: '진행 중인 동행', rooms: R.filter((r) => !r.ended).map(card) }, { label: '종료된 동행', rooms: R.filter((r) => r.ended).map(card) }],
+      room: room || { title: '', kind: '', members: '', msgs: [], ended: false },
+      canSend: !!cur && !cur.ended,
+      back: () => this.setState({ room: null }),
+      draft: s.draft, onDraft: (e) => this.setState({ draft: e.target.value }),
+      send: () => { const t = s.draft.trim(); if (!t || !cur) return; this.setState({ sent: { ...s.sent, [cur.id]: (s.sent[cur.id] || []).concat(t) }, draft: '' }); this.toBottom(); },
+    };
+  }
+  toBottom() { setTimeout(() => { const m = document.getElementById('chat-scroll'); if (m) m.scrollTop = m.scrollHeight; }, 60); }
+}
+</script>
+</body>
+</html>

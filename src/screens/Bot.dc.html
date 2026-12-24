@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>직관갈래 도우미</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="{{rootStyle}}"><sc-if value="{{isFolded}}" hint-placeholder-val="{{false}}"><button type="button" onClick="{{unfold}}" aria-label="챗봇 아이콘 펼치기" title="챗봇 펼치기" style="display:flex;align-items:center;justify-content:center;width:18px;height:40px;padding:0;margin-right:-16px;border:none;border-radius:10px 0 0 10px;background:#001538;color:#FFFFFF;opacity:0.85;box-shadow:0 2px 6px rgba(0,21,56,0.25);cursor:pointer"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button></sc-if><sc-if value="{{isFab}}" hint-placeholder-val="{{true}}"><div style="position:relative;width:56px;height:56px"><button type="button" onClick="{{open}}" onPointerDown="{{dragStart}}" onPointerMove="{{dragMove}}" onPointerUp="{{dragEnd}}" onPointerCancel="{{dragEnd}}" aria-label="직관갈래 도우미 열기 (끌어서 위치 이동)" title="눌러서 열기 · 끌어서 이동" style="{{fabStyle}}"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8 8 0 0 1-11.6 7.1L4 20l1.3-4.4A8 8 0 1 1 21 11.5z"/><path d="M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01" stroke-width="2.6"/></svg></button><button type="button" onClick="{{fold}}" aria-label="챗봇 아이콘 접기" title="접기" style="position:absolute;top:-8px;left:-8px;width:24px;height:24px;border:2px solid #FFFFFF;border-radius:12px;background:#5B6475;color:#FFFFFF;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 12h12"/></svg></button></div></sc-if><sc-if value="{{isOpen}}" hint-placeholder-val="{{false}}"><section role="dialog" aria-label="직관갈래 도우미" style="width:340px;height:500px;display:flex;flex-direction:column;background:#FFFFFF;border:1px solid #E2E6EE;border-radius:20px;box-shadow:0 16px 40px rgba(0,21,56,0.28);overflow:hidden"><header style="flex:none;display:flex;align-items:center;gap:10px;padding:12px 8px 12px 14px;background:#001538;color:#FFFFFF"><span style="flex:none;width:36px;height:36px;border-radius:18px;background:#FFFFFF;color:#001538;display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8 8 0 0 1-11.6 7.1L4 20l1.3-4.4A8 8 0 1 1 21 11.5z"/><path d="M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01" stroke-width="2.6"/></svg></span><div style="flex:1;min-width:0;display:flex;flex-direction:column"><b style="font-size:15px">직관갈래 도우미</b><span style="font-size:12px;color:#C9D3E6">서비스에 대해 궁금한 점을 물어보세요</span></div><button type="button" onClick="{{minimize}}" aria-label="닫기" style="width:36px;height:36px;border:none;border-radius:10px;background:none;color:#FFFFFF;display:flex;align-items:center;justify-content:center;cursor:pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header><div id="bot-scroll" style="flex:1;overflow-y:auto;overflow-x:hidden;padding:14px 12px;display:flex;flex-direction:column;gap:10px;background:#F3F5F8"><sc-for list="{{msgs}}" as="m" hint-placeholder-count="2"><sc-if value="{{m.isBot}}" hint-placeholder-val="{{true}}"><div style="display:flex;flex-direction:column;align-items:flex-start;gap:6px;max-width:270px"><span style="background:#FFFFFF;border:1px solid #E2E6EE;padding:10px 12px;border-radius:4px 14px 14px 14px;font-size:14px;line-height:1.6;white-space:pre-line">{{m.text}}</span><sc-if value="{{m.hasLinks}}" hint-placeholder-val="{{false}}"><div style="display:flex;flex-wrap:wrap;gap:6px"><sc-for list="{{m.links}}" as="l" hint-placeholder-count="1"><a href="{{l.href}}" style="display:flex;align-items:center;min-height:32px;padding:0 12px;border-radius:999px;background:#E6EBF4;color:#001538;font-size:12px;font-weight:700;text-decoration:none">{{l.label}} ›</a></sc-for></div></sc-if><sc-if value="{{m.isFallback}}" hint-placeholder-val="{{false}}"><a href="#" style="display:flex;align-items:center;min-height:32px;padding:0 12px;border-radius:999px;background:#001538;color:#FFFFFF;font-size:12px;font-weight:700;text-decoration:none">1:1 문의하기 ›</a></sc-if></div></sc-if><sc-if value="{{m.isUser}}" hint-placeholder-val="{{false}}"><div style="display:flex;justify-content:flex-end"><span style="max-width:240px;background:#001538;color:#FFFFFF;padding:10px 12px;border-radius:14px 14px 4px 14px;font-size:14px;line-height:1.5;white-space:pre-line">{{m.text}}</span></div></sc-if><sc-if value="{{m.isFaq}}" hint-placeholder-val="{{false}}"><div style="display:flex;flex-direction:column;gap:6px;align-self:stretch"><span style="font-size:12px;font-weight:700;color:#5B6475">자주 묻는 질문</span><sc-for list="{{faqs}}" as="q" hint-placeholder-count="6"><button type="button" onClick="{{q.ask}}" style="display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:40px;padding:0 12px;border:1px solid #C9CFDA;border-radius:12px;background:#FFFFFF;color:#001538;font-size:13px;font-weight:700;text-align:left;cursor:pointer"><span>{{q.label}}</span><span aria-hidden="true">›</span></button></sc-for></div></sc-if><sc-if value="{{m.isTyping}}" hint-placeholder-val="{{false}}"><span style="align-self:flex-start;background:#FFFFFF;border:1px solid #E2E6EE;padding:10px 14px;border-radius:4px 14px 14px 14px;font-size:14px;color:#5B6475;letter-spacing:2px">입력 중 ···</span></sc-if></sc-for></div><div style="flex:none;display:flex;gap:6px;padding:8px 10px 4px;background:#FFFFFF;border-top:1px solid #E2E6EE"><button type="button" onClick="{{showFaq}}" style="min-height:30px;padding:0 10px;border:1px solid #E2E6EE;border-radius:999px;background:#FFFFFF;color:#3D4452;font-size:12px;font-weight:700;cursor:pointer">자주 묻는 질문</button><button type="button" onClick="{{reset}}" style="min-height:30px;padding:0 10px;border:1px solid #E2E6EE;border-radius:999px;background:#FFFFFF;color:#3D4452;font-size:12px;font-weight:700;cursor:pointer">대화 초기화</button></div><form onSubmit="{{send}}" style="flex:none;display:flex;gap:6px;align-items:center;padding:6px 10px 12px;background:#FFFFFF"><label for="bot-input" style="position:absolute;left:-9999px">질문 입력</label><input id="bot-input" value="{{draft}}" onChange="{{onDraft}}" placeholder="궁금한 점을 입력하세요" autocomplete="off" style="flex:1;min-width:0;height:42px;border:1px solid #E2E6EE;border-radius:21px;padding:0 14px;font-family:inherit;font-size:14px;background:#F3F5F8;color:#111A2E"><button type="submit" aria-label="보내기" style="{{sendBox}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l16-8-6 16-2.5-6.5z"/></svg></button></form></section></sc-if></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":360,"height":560}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    const v = this.load() || {};
+    this.state = { mode: v.mode === 'folded' || v.mode === 'open' ? v.mode : 'fab', draft: '',
+      msgs: Array.isArray(v.msgs) && v.msgs.length ? v.msgs : this.initial(),
+      pos: v.pos && typeof v.pos.x === 'number' ? v.pos : { x: 0, y: 0 }, dragging: false };
+    this.drag = null; this.suppress = false;
+  }
+  load() {
+    const c = [];
+    try { if (window.top && window.top.__jgBot) c.push(window.top.__jgBot); } catch (e) {}
+    try { if (window.__jgBot) c.push(window.__jgBot); } catch (e) {}
+    try { c.push(JSON.parse(window.localStorage.getItem('jg-bot-v1') || 'null')); } catch (e) {}
+    try { c.push(JSON.parse(window.sessionStorage.getItem('jg-bot-v1') || 'null')); } catch (e) {}
+    let best = null;
+    c.forEach((v) => { if (v && typeof v === 'object' && (!best || (v.t || 0) > (best.t || 0))) best = v; });
+    return best;
+  }
+  save(st) {
+    const s = st || this.state;
+    const data = { t: Date.now(), mode: s.mode, pos: s.pos, msgs: (s.msgs || []).filter((m) => m.type !== 'typing') };
+    const raw = JSON.stringify(data);
+    try { window.localStorage.setItem('jg-bot-v1', raw); } catch (e) {}
+    try { window.sessionStorage.setItem('jg-bot-v1', raw); } catch (e) {}
+    try { window.__jgBot = data; } catch (e) {}
+    try { window.top.__jgBot = data; } catch (e) {}
+  }
+  upd(patch) { const next = Object.assign({}, this.state, patch); this.setState(patch); this.save(next); }
+  componentDidMount() {
+    this.onStorage = (e) => { if (e.key !== 'jg-bot-v1') return; const v = this.load(); if (v) this.setState({ mode: v.mode || 'fab', pos: v.pos || { x: 0, y: 0 }, msgs: v.msgs && v.msgs.length ? v.msgs : this.initial() }); };
+    try { window.addEventListener('storage', this.onStorage); } catch (e) {}
+    if (this.state.mode === 'open') this.toStart();
+  }
+  componentWillUnmount() { try { window.removeEventListener('storage', this.onStorage); } catch (e) {} }
+  clamp(x, y) { return { x: Math.max(-310, Math.min(8, Math.round(x))), y: Math.max(-620, Math.min(72, Math.round(y))) }; }
+  initial() {
+    return [
+      { type: 'bot', text: '안녕하세요! 직관갈래 도우미예요.\n동행 구하기, 프로필, 경기 일정 등 서비스에 대해 궁금한 점을 물어보세요.' },
+      { type: 'faq' },
+    ];
+  }
+  kb() {
+    return [
+      { id: 'safety', kw: ['안전', '위험', '무서워', '무섭', '무서', '걱정', '여성만', '여자만', '모르는사람'],
+        a: '처음 만나는 사람이라 걱정될 수 있어요. 직관갈래는 이런 장치를 두고 있어요.\n· 본인인증 · 인스타 연동 표시로 신원 확인\n· 성별(예: 여성만) · 연령대 조건으로 모집\n· 매너점수와 노쇼 횟수, 받은 후기 공개\n· 문제가 있으면 프로필에서 바로 신고\n\n첫 만남은 경기장 앞처럼 사람이 많은 곳에서 하는 걸 추천해요.' },
+      { id: 'find', kw: ['동행구', '동행을구', '동행찾', '동행참여', '참여하', '신청하', '같이갈사람', '같이볼사람', '혼자가', '혼직관', '동행어떻게'],
+        a: '동행은 이렇게 구할 수 있어요.\n\n1. 하단 [동행] 탭에서 직관 · 펍관 · 뒷풀이 중 하나를 골라요.\n2. 경기 · 연령대 · 좌석 · 직관 유형 · 인원 필터로 맞는 모집글을 찾아요. (마이팀 경기만 보기는 기본으로 켜져 있어요)\n3. 모집글에서 [참여 신청하기]를 누르면 호스트에게 신청이 가요.\n4. 호스트가 수락하면 채팅방이 자동으로 열려요.\n\n원하는 글이 없다면 직접 모집글을 올려보세요!',
+        links: [{ label: '동행 찾으러 가기', href: 'Mates.dc.html' }] },
+      { id: 'create', kw: ['모집', '만들', '모집글올', '호스트', '글쓰', '방만들', '동행만들'],
+        a: '동행 모집글은 [동행] 탭 오른쪽 아래 [모집하기] 버튼으로 만들 수 있어요.\n\n유형(직관 · 펍관 · 뒷풀이), 제목, 경기, 동행 활동(경기만 보기 · 식사 · 뒷풀이 · 근처 나들이), 티켓 보유 여부, 성별 · 연령대 · 최대 인원 · 선호 사항, 참여 방식(자동 / 직접)을 정하면 돼요.\n펍관 · 뒷풀이는 모이는 장소를 지도로 함께 등록할 수 있어요.',
+        links: [{ label: '동행 만들기', href: 'Create.dc.html' }] },
+      { id: 'verify', kw: ['인증', '본인확인', '본인인증', '인스타', '프로필인증', '신원'],
+        a: '프로필 인증은 믿을 수 있는 동행을 위한 장치예요.\n\n· 본인인증: 휴대폰 본인확인을 마치면 프로필에 [본인인증] 표시가 붙어요.\n· 인스타그램 연동: 내 인스타 계정을 연결하면 [인스타 연동] 표시가 붙어요.\n\n인증한 회원은 모집글과 프로필에서 바로 구분돼서, 동행 수락을 받을 때 훨씬 유리해요. 인증은 [내 프로필 > 프로필 수정 > 계정 인증]에서 할 수 있어요.',
+        links: [{ label: '프로필 수정', href: 'ProfileEdit.dc.html' }] },
+      { id: 'manner', kw: ['매너', '매너점수', '평가', '후기칩', '친절'],
+        a: '매너점수는 동행이 끝난 뒤 함께한 멤버들이 남긴 평가로 계산돼요. (5점 만점)\n\n점수를 올리려면\n· 약속 시간과 장소를 잘 지켜요.\n· 못 가게 되면 미리 채팅방에 알리고 신청을 취소해요.\n· 채팅에 빠르게 답하고, 경기장에서 서로 배려해요.\n· 동행이 끝나면 멤버들에게 매너 평가를 남겨요. 서로 평가를 남길수록 점수가 정확해져요.\n\n받은 평가는 [매너가 좋아요] [친절해요] 같은 후기 칩으로 프로필에 쌓여요.',
+        links: [{ label: '내가 참여한 동행', href: 'MyMates.dc.html' }] },
+      { id: 'noshow', kw: ['노쇼', '못가', '못갈', '안가', '취소', '불참', '늦'],
+        a: '사정이 생겨 못 가게 되면, 경기 전에 꼭 채팅방에 알리고 [내 프로필 > 내가 만든 · 참여한 동행]에서 신청을 취소해 주세요.\n\n연락 없이 나타나지 않으면 노쇼로 기록돼 프로필의 노쇼 횟수에 반영되고, 반복되면 이용이 제한될 수 있어요. 노쇼를 당했다면 상대 프로필에서 신고할 수 있어요.',
+        links: [{ label: '내 동행 관리', href: 'MyMates.dc.html' }] },
+      { id: 'report', kw: ['신고', '차단', '비매너', '사기', '괴롭', '불쾌', '허위'],
+        a: '불편을 겪으셨다면 상대방 프로필 오른쪽 위 [신고하기]를 눌러 주세요.\n노쇼, 비매너 행동, 불쾌한 메시지, 허위 프로필, 티켓 거래 사기 의심 중 사유를 고르고 상세 내용을 남길 수 있어요.\n\n신고자는 상대에게 공개되지 않고, 운영팀이 확인 후 결과를 알림으로 알려드려요.' },
+      { id: 'style', kw: ['직관유형', '직관스타일', '스타일', '성향', '응원단장', '전술분석', '피크닉', '몰입형', '서포터형', '플래너', '번개', '올라운더', '산책', '유형', '테스트'],
+        a: '직관 유형은 가입할 때 4가지 질문으로 정해져요.\n주로 앉는 좌석과 직관에서 중요한 것(경기장 안 스타일), 경기 후 동선과 준비 방식(경기장 밖 스타일)을 조합해서\n응원단장형 · 열혈 서포터형 · 직관 플래너형 · 번개 직관형 · 올라운더형 · 직관 피크닉형 · 산책 관람형 · 조용한 몰입형 · 전술 분석가형 중 하나가 나와요.\n\n유형이 잘 맞는 사람끼리 동행을 추천해 드리고, [프로필 수정]에서 테스트를 다시 할 수 있어요.',
+        links: [{ label: '테스트 다시 하기', href: 'Style.dc.html' }] },
+      { id: 'ticket', kw: ['티켓이없', '티켓없', '티켓', '예매', '연석', '좌석', '자리', '표'],
+        a: '동행은 같이 앉아서 보는 게 기본이라, 모집할 때 티켓 상태를 정해요.\n\n· 티켓 있어요: 호스트가 이미 가진 좌석(예: E석 2연석)을 함께 써요.\n· 티켓 없어요: 예매할 구역(응원석 · 일반석 · 미정 등)을 정해두고, 모집이 끝나면 채팅방에서 함께 연석으로 예매해요.\n\n경기별 선예매 · 일반예매 일정과 예매처는 [경기] 탭 경기 카드의 느낌표(!) 아이콘을 누르면 볼 수 있어요.',
+        links: [{ label: '경기 일정 보기', href: 'Match.dc.html' }] },
+      { id: 'schedule', kw: ['일정', '경기언제', '언제', '예매오픈', '알림', '라운드', '달력', '코리아컵', 'acl', '국가대표'],
+        a: '[경기] 탭에서 달력 또는 날짜별 목록으로 일정을 볼 수 있어요.\nK리그1 · K리그2 · 컵·ACL · 국가대표가 색으로 구분되고, [마이팀만] 체크로 내 팀 경기만 볼 수도 있어요.\n\n경기 카드의 [예매 알림]을 켜두면 예매가 열릴 때 알려드려요.',
+        links: [{ label: '경기 일정 보기', href: 'Match.dc.html' }] },
+      { id: 'myteam', kw: ['마이팀', '응원팀', '팀변경', '팀바꾸', '좋아하는팀', '중립'],
+        a: '마이팀은 가운데 [마이팀] 탭에서 [팀 변경]으로 언제든 바꿀 수 있어요.\n마이팀을 정하면 다음 경기, 우리 팀 소식, 리그 순위, 매치센터가 그 팀 기준으로 보이고 화면 색도 팀 컬러로 바뀌어요.\n\n아직 좋아하는 팀이 없다면 [아직 좋아하는 팀이 없어요]를 고르면 돼요. 그때는 리그 순위만 보여드려요.',
+        links: [{ label: '마이팀 보기', href: 'Home.dc.html' }] },
+      { id: 'chat', kw: ['채팅', '대화방', '메시지', '단톡'],
+        a: '동행 신청이 수락되면 채팅방이 자동으로 만들어져요.\n화면 위쪽 말풍선 아이콘을 누르면 내가 참여한 채팅방 목록이 나오고, 방마다 만날 시간 · 장소 · 티켓 정보가 위에 고정돼 있어요.\n동행이 끝나면 그 방에서 바로 매너 평가로 이동할 수 있어요.',
+        links: [{ label: '채팅 목록', href: 'Chat.dc.html' }] },
+      { id: 'level', kw: ['활동점수', '레벨', '등급', 'lv', '레벨올'],
+        a: '활동 점수는 앱에서 꾸준히 활동할수록 쌓이는 점수예요. (매너점수와는 달라요)\n\n· 직관 인증 +10\n· 동행 완료 +20\n· 직관 후기 작성 +5\n· 커뮤니티 글 · 댓글 +1\n\n레벨은 새내기(Lv.1~2) → 직관러 → 단골 → 서포터 → 레전드(Lv.9~10) 순으로 올라가요.',
+        links: [{ label: '내 프로필', href: 'My.dc.html' }] },
+      { id: 'badge', kw: ['배지', '뱃지'],
+        a: '배지는 첫 동행, 직관 10회, 예측 적중, 원정러, 매너왕처럼 특정 활동을 달성하면 받을 수 있어요.\n받은 배지 중 3개를 대표 배지로 골라 프로필과 피드에 보여줄 수 있어요. 아직 못 받은 배지는 진행도가 함께 보여요.',
+        links: [{ label: '활동 배지 보기', href: 'Badges.dc.html' }] },
+      { id: 'predict', kw: ['승부예측', '예측', '맞히', '맞추'],
+        a: '승부예측은 [커뮤니티 > 이벤트]에서 참여할 수 있어요.\n라운드마다 K리그1 · K리그2 경기 결과(홈 승 / 무 / 원정 승)를 고르고 제출하면 돼요. 마감 전까지는 수정할 수 있고, 3연속 적중하면 한정 배지를 드려요.',
+        links: [{ label: '승부예측 하러 가기', href: 'Predict.dc.html' }] },
+      { id: 'seat', kw: ['좌석', '응원석', '테이블석', '중립석', '특성화석', '경기장정보', '구역'],
+        a: '경기 카드의 경기장 이름을 누르면 [경기장 정보]로 이동해요.\n[좌석 안내]에서 응원석 · 일반석(E/W) · 테이블석 · 중립석 · 특성화석을 하나씩 골라 위치와 특징을 볼 수 있어요. 지도 · 길찾기와 주변 정보도 같은 화면에 있어요.',
+        links: [{ label: '경기 일정 보기', href: 'Match.dc.html' }] },
+      { id: 'place', kw: ['펍관', '집관', '뒷풀이', '뒤풀이', '모이는장소', '장소', '지도', '길찾기', '위치'],
+        a: '펍관 · 뒷풀이 모집글에는 모이는 장소가 표시돼요.\n카드의 [지도 보기]를 누르면 지도와 주소, 모이는 시간, 만날 위치를 볼 수 있고, 카카오맵으로 바로 길찾기도 할 수 있어요.\n경기장 위치는 [경기장 정보 > 지도 · 길찾기]에서 확인하세요.',
+        links: [{ label: '펍관 · 뒷풀이 보기', href: 'Mates.dc.html' }] },
+      { id: 'record', kw: ['직관기록', '기록', '승률', '굿즈', '유니폼', '선수기록'],
+        a: '직관 기록과 굿즈는 [마이팀 > 나의 직관]에서 볼 수 있어요.\n· 직관 기록: 내가 간 경기, 직관 승률, 사진, 화남 지수를 모아 보여줘요.\n· 내 굿즈 현황: 유니폼 · 머플러 등을 등록하고, 그 굿즈를 입고 간 경기 승률도 볼 수 있어요.\n선수 기록은 [마이팀 > 매치센터 > 전체 선수 기록 보기]에 있어요.',
+        links: [{ label: '직관 기록', href: 'Record.dc.html' }, { label: '내 굿즈', href: 'Goods.dc.html' }] },
+      { id: 'community', kw: ['커뮤니티', '후기', '게시판', '인기글', '매거진', '가이드', '공지', '이벤트'],
+        a: '[커뮤니티] 탭은 공지 · 이벤트 · 직관후기 · 가이드 · 매거진 · 자유 게시판으로 나뉘어 있어요.\n직관후기와 자유 게시판에는 누구나 글을 쓸 수 있고, 직관후기는 인기글 3개가 위에 고정돼요. [인기글만 보기]로 인기글만 모아볼 수도 있어요.',
+        links: [{ label: '커뮤니티 가기', href: 'Community.dc.html' }] },
+      { id: 'profile', kw: ['프로필', '사진변경', '닉네임', '피드', '소개글'],
+        a: '[내 프로필]에서 프로필 사진(카메라 버튼), 닉네임, 소개글, 응원팀, 직관 유형을 바꿀 수 있어요.\n[내 피드 꾸미기]에서는 직관 사진을 올려 나만의 피드를 만들 수 있어요.',
+        links: [{ label: '내 프로필', href: 'My.dc.html' }] },
+      { id: 'hello', kw: ['안녕', '하이', 'hello', 'hi', '반가'],
+        a: '안녕하세요! 직관갈래 도우미예요. 동행, 프로필, 경기 일정 등 궁금한 걸 편하게 물어보세요.' },
+      { id: 'thanks', kw: ['고마', '감사', '땡큐', 'thank'],
+        a: '도움이 됐다니 다행이에요! 즐거운 직관 되세요. 더 궁금한 게 있으면 언제든 물어보세요.' },
+    ];
+  }
+  answer(q) {
+    const norm = q.toLowerCase().replace(/[\s?？!.,~]/g, '');
+    const fallback = { type: 'bot', fallback: true,
+      text: '죄송해요, 질문을 정확히 이해하지 못했어요.\n조금 더 구체적으로 물어봐 주시거나, 자세한 내용은 [내 프로필 > 고객센터 · 신고하기]에서 1:1 문의를 남겨 주세요. 운영팀이 확인 후 답변드릴게요.' };
+    if (norm.length < 2) return fallback;
+    let best = null, score = 0;
+    this.kb().forEach((it) => {
+      let sc = 0;
+      it.kw.forEach((k) => { if (norm.indexOf(k) >= 0) sc += k.length; });
+      if (sc > score) { score = sc; best = it; }
+    });
+    if (!best) return fallback;
+    return { type: 'bot', text: best.a, links: best.links || [] };
+  }
+  ask(text) {
+    const t = (text || '').trim();
+    if (!t) return;
+    const msgs = this.state.msgs.filter((m) => m.type !== 'typing').concat([{ type: 'user', text: t }, { type: 'typing' }]);
+    this.upd({ msgs, draft: '' });
+    this.toBottom();
+    setTimeout(() => {
+      const cur = this.state.msgs.filter((m) => m.type !== 'typing');
+      this.upd({ msgs: cur.concat([this.answer(t)]) });
+      this.toBottom();
+    }, 650);
+  }
+  toStart() { if (this.state.msgs.some((m) => m.type === 'user')) this.toBottom(); else this.toTop(); }
+  toTop() { [0, 40, 120].forEach((d) => setTimeout(() => { const el = document.getElementById('bot-scroll'); if (el) el.scrollTop = 0; }, d)); }
+  toBottom() { setTimeout(() => { const el = document.getElementById('bot-scroll'); if (el) el.scrollTop = el.scrollHeight; }, 40); }
+  renderVals() {
+    const s = this.state;
+    const FAQ = ['동행을 구하려면 어떻게 해야 하나요?', '프로필 인증이 뭔가요?', '매너 점수를 올리려면 어떻게 해야 하나요?',
+      '티켓이 없어도 동행을 만들 수 있나요?', '노쇼하면 어떻게 되나요?', '직관 유형은 어떻게 정해지나요?'];
+    const has = !!s.draft.trim();
+    const p = s.pos || { x: 0, y: 0 };
+    const tx = s.mode === 'open' ? 'none' : s.mode === 'folded' ? 'translate(0px,' + p.y + 'px)' : 'translate(' + p.x + 'px,' + p.y + 'px)';
+    return {
+      rootStyle: "display:flex;flex-direction:column;align-items:flex-end;font-family:'Noto Sans KR',sans-serif;color:#111A2E;transform:" + tx,
+      fabStyle: 'width:56px;height:56px;border:none;border-radius:28px;background:#001538;color:#FFFFFF;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(0,21,56,0.35);touch-action:none;user-select:none;cursor:' + (s.dragging ? 'grabbing' : 'grab'),
+      dragStart: (e) => { this.drag = { sx: e.clientX, sy: e.clientY, ox: p.x, oy: p.y, moved: false }; try { e.currentTarget.setPointerCapture(e.pointerId); } catch (err) {} },
+      dragMove: (e) => { const d = this.drag; if (!d) return; const dx = e.clientX - d.sx, dy = e.clientY - d.sy;
+        if (!d.moved && Math.abs(dx) + Math.abs(dy) < 6) return; d.moved = true; this.setState({ dragging: true, pos: this.clamp(d.ox + dx, d.oy + dy) }); },
+      dragEnd: () => { const d = this.drag; this.drag = null; if (d && d.moved) { this.suppress = true; this.upd({ dragging: false }); } },
+      isFab: s.mode === 'fab', isFolded: s.mode === 'folded', isOpen: s.mode === 'open',
+      open: () => { if (this.suppress) { this.suppress = false; return; } this.upd({ mode: 'open' }); this.toStart(); },
+      minimize: () => this.upd({ mode: 'fab' }),
+      fold: () => this.upd({ mode: 'folded' }),
+      unfold: () => this.upd({ mode: 'fab' }),
+      msgs: s.msgs.map((m) => ({ text: m.text || '', isBot: m.type === 'bot', isUser: m.type === 'user', isFaq: m.type === 'faq', isTyping: m.type === 'typing',
+        isFallback: !!m.fallback, links: m.links || [], hasLinks: !!(m.links && m.links.length) })),
+      faqs: FAQ.map((label) => ({ label, ask: () => this.ask(label) })),
+      showFaq: () => { this.upd({ msgs: s.msgs.filter((m) => m.type !== 'typing').concat([{ type: 'faq' }]) }); this.toBottom(); },
+      reset: () => this.upd({ mode: 'fab', pos: { x: 0, y: 0 }, msgs: this.initial(), draft: '' }),
+      draft: s.draft, onDraft: (e) => this.setState({ draft: e.target.value }),
+      send: (e) => { if (e && e.preventDefault) e.preventDefault(); this.ask(s.draft); },
+      sendBox: 'flex:none;width:42px;height:42px;border:none;border-radius:21px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:#FFFFFF;background:' + (has ? '#001538' : '#C9CFDA'),
+    };
+  }
+}
+</script>
+</body>
+</html>

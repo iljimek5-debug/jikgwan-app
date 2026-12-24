@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>신고하기</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&amp;display=swap">
+<style>
+body{margin:0;overflow:hidden}
+*{scrollbar-width:none}*::-webkit-scrollbar{display:none}
+main{overflow-x:hidden}
+a{color:inherit;text-decoration:none}a:hover{color:inherit}
+button{font:inherit;cursor:pointer}
+input{font:inherit}
+</style>
+</helmet>
+<div style="width:390px;height:844px;box-sizing:border-box;display:flex;flex-direction:column;background:#F3F5F8;font-family:'Noto Sans KR',sans-serif;color:#111A2E;overflow:hidden;position:relative">
+<header style="flex:none;height:56px;display:flex;align-items:center;gap:4px;padding:0 16px;background:#FFFFFF;border-bottom:1px solid #E2E6EE"><a href="{{backHref}}" aria-label="뒤로" style="width:44px;height:44px;display:flex;align-items:center;justify-content:center;margin-left:-10px"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a><h1 style="margin:0;font-size:18px;font-weight:700;flex:1">신고하기</h1></header>
+<sc-if value="{{notDone}}" hint-placeholder-val="{{true}}"><main style="flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px"><section style="background:#FFFFFF;border:1px solid #E2E6EE;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px"><sc-if value="{{isUser}}" hint-placeholder-val="{{false}}"><div style="display:flex;align-items:center;gap:12px"><span aria-hidden="true" style="flex:none;width:44px;height:44px;border-radius:22px;background:#C9D1DD;display:flex;align-items:flex-end;justify-content:center;overflow:hidden"><svg viewBox="0 0 24 24" width="36" height="36" aria-hidden="true"><circle cx="12" cy="9" r="4.2" fill="#FFFFFF"/><path d="M3.5 22c.6-4.6 4.1-7.4 8.5-7.4s7.9 2.8 8.5 7.4z" fill="#FFFFFF"/></svg></span><div style="display:flex;flex-direction:column;gap:2px"><b style="font-size:16px">{{target}}</b><span style="font-size:13px;color:#5B6475">이 회원을 신고해요</span></div></div></sc-if><sc-if value="{{isContent}}" hint-placeholder-val="{{false}}"><div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:12px;font-weight:700;color:#5B6475">{{kindLabel}}</span><p style="margin:0;background:#F3F5F8;border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.5;color:#3D4452;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">“{{excerpt}}”</p><span style="font-size:12px;color:#5B6475">작성자 {{target}}</span></div></sc-if></section><section style="background:#FFFFFF;border:1px solid #E2E6EE;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px"><div style="display:flex;align-items:baseline;gap:4px"><b style="font-size:16px">신고 사유</b><span style="font-size:12px;color:#C62828">(필수)</span></div><div role="radiogroup" style="display:flex;flex-direction:column"><sc-for list="{{reasons}}" as="r" hint-placeholder-count="7"><button type="button" role="radio" aria-checked="{{r.on}}" onClick="{{r.pick}}" style="display:flex;align-items:center;gap:12px;min-height:46px;border:none;border-bottom:1px solid #F0F2F6;background:none;padding:0;font-size:15px;color:#111A2E;text-align:left"><span style="{{r.dot}}"></span><span style="flex:1">{{r.label}}</span><sc-if value="{{r.severe}}" hint-placeholder-val="{{false}}"><span style="flex:none;font-size:11px;font-weight:700;padding:2px 7px;border-radius:999px;color:#C62828;background:#FDE8E8">즉시 정지 대상</span></sc-if></button></sc-for></div></section><section style="background:#FFFFFF;border:1px solid #E2E6EE;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px"><div style="display:flex;align-items:baseline;gap:4px"><b style="font-size:16px">상세 내용</b><span style="{{detailReqStyle}}">{{detailReq}}</span></div><span style="font-size:13px;color:#5B6475;line-height:1.5">언제, 어디서, 어떤 일이 있었는지 구체적으로 적어 주시면 빠르게 확인할 수 있어요.</span><textarea value="{{detail}}" onChange="{{onDetail}}" maxlength="500" rows="5" placeholder="신고 내용을 입력해 주세요." style="border:1px solid #E2E6EE;border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.55;resize:none;font-family:inherit;color:#111A2E;background:#FFFFFF"></textarea><span style="align-self:flex-end;font-size:12px;color:#8A93A5">{{detailLen}}/500</span></section><section style="background:#FFFFFF;border:1px solid #E2E6EE;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px"><div style="display:flex;align-items:baseline;gap:4px"><b style="font-size:16px">증빙 자료 첨부</b><span style="font-size:12px;color:#5B6475">(선택)</span></div><span style="font-size:13px;color:#5B6475;line-height:1.5">채팅 캡처, 게시글 캡처, 티켓·송금 내역처럼 사실관계를 확인할 수 있는 자료를 첨부해 주세요.</span><div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" onClick="{{addPhoto}}" aria-label="사진 추가" style="width:76px;height:76px;border-radius:12px;border:1px solid #D5DAE3;background:#F7F8FA;color:#5B6475;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:12px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span>{{photoN}}/4</span></button><sc-for list="{{photos}}" as="ph" hint-placeholder-count="1"><span style="position:relative;width:76px;height:76px;border-radius:12px;background:linear-gradient(135deg,#D9E2F0,#B9C6DA);display:flex;align-items:center;justify-content:center;color:#5B6475"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 8"/></svg><button type="button" onClick="{{ph.del}}" aria-label="사진 삭제" style="position:absolute;top:-6px;right:-6px;width:22px;height:22px;border-radius:11px;border:2px solid #FFFFFF;background:#111A2E;color:#FFFFFF;font-size:12px;line-height:1;padding:0">×</button></span></sc-for></div></section><button type="button" role="checkbox" aria-checked="{{block}}" onClick="{{toggleBlock}}" style="display:flex;align-items:flex-start;gap:12px;text-align:left;background:#FFFFFF;border:1px solid #E2E6EE;border-radius:16px;padding:16px;color:#111A2E"><span style="{{blockBox}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span style="display:flex;flex-direction:column;gap:4px"><b style="font-size:15px">{{target}}님 차단하기 <span style="font-weight:400;color:#5B6475;font-size:13px">(선택)</span></b><span style="font-size:13px;line-height:1.5;color:#5B6475">차단하면 서로 검색되지 않고, 이 회원의 모집글·커뮤니티 글과 이 회원이 참여 중인 동행이 보이지 않아요. 고객센터 › 차단 계정 관리에서 해제할 수 있어요.</span></span></button><div style="background:#E9EDF6;border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:6px;font-size:13px;line-height:1.6;color:#3D4452"><b style="display:flex;align-items:center;gap:6px;font-size:14px;color:#111A2E"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.01"/></svg>신고 처리 안내</b><span>· 신고 내용은 운영팀이 확인한 뒤 처리돼요.</span><span>· {{severeNote}}처럼 중대한 위반은 1회만 확인돼도 즉시 영구 정지될 수 있어요.</span><span>· 그 밖의 위반은 누적 횟수에 따라 경고 → 7일 → 30일 이용 제한 → 영구 정지 순으로 조치돼요.</span><span>· 사실과 다른 허위 신고는 신고한 분에게 제재가 적용될 수 있어요.</span><span>· 신고자 정보는 상대에게 공개되지 않아요.</span></div><div style="height:8px"></div></main><div style="flex:none;padding:12px 16px 20px;background:#FFFFFF;border-top:1px solid #E2E6EE"><button type="button" onClick="{{submit}}" disabled="{{cant}}" style="{{submitBox}}">신고 접수하기</button></div></sc-if><sc-if value="{{isDone}}" hint-placeholder-val="{{false}}"><main style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;text-align:center"><span style="width:64px;height:64px;border-radius:32px;background:#DDF3EE;color:#0F6B5C;display:flex;align-items:center;justify-content:center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><b style="font-size:21px">신고가 접수되었어요</b><span style="font-size:14px;line-height:1.6;color:#3D4452">운영팀이 내용을 확인한 뒤<br>처리 결과를 앱 알림으로 알려드려요.</span><sc-if value="{{blocked}}" hint-placeholder-val="{{false}}"><span style="font-size:13px;color:#5B6475;background:#EDF0F5;border-radius:999px;padding:6px 12px">{{target}}님을 차단했어요</span></sc-if><a href="{{backHref}}" style="margin-top:12px;align-self:stretch;display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:12px;background:#001538;color:#FFFFFF;font-size:16px;font-weight:700">확인</a></main></sc-if>
+<sc-if value="{{rOpen}}" hint-placeholder-val="{{false}}"><div style="position:absolute;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(17,26,46,0.55)"><div role="alertdialog" aria-modal="true" aria-label="이용 제한 중" style="width:100%;background:#FFFFFF;border-radius:20px;padding:24px 20px 18px;display:flex;flex-direction:column;gap:10px;text-align:center"><span style="align-self:center;width:56px;height:56px;border-radius:28px;background:#FDE8E8;color:#C62828;display:flex;align-items:center;justify-content:center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z"/><path d="M12 8v5M12 16.5v.01"/></svg></span><b style="font-size:18px">이용 제한 중이에요</b><span style="font-size:14px;line-height:1.6;color:#3D4452;white-space:pre-line">{{rText}}</span><div style="display:flex;gap:8px;margin-top:6px"><a href="Restrict.dc.html" style="flex:1;display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:12px;background:#E6E9F0;color:#3D4452;font-size:14px;font-weight:700">제한 내역 보기</a><button type="button" onClick="{{rClose}}" style="flex:1;min-height:48px;border-radius:12px;border:none;background:#001538;color:#FFFFFF;font-size:14px;font-weight:700">확인</button></div></div></div></sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 390, "height": 844}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { reason: '', detail: '', photos: 0, block: false, done: false }; }
+  sget(k) {
+    const c = [];
+    try { if (window.top && window.top['__' + k]) c.push(window.top['__' + k]); } catch (e) {}
+    try { if (window['__' + k]) c.push(window['__' + k]); } catch (e) {}
+    try { c.push(JSON.parse(window.localStorage.getItem(k) || 'null')); } catch (e) {}
+    try { c.push(JSON.parse(window.sessionStorage.getItem(k) || 'null')); } catch (e) {}
+    let b = null;
+    c.forEach((v) => { if (v && typeof v === 'object' && (!b || (v.t || 0) > (b.t || 0))) b = v; });
+    return b;
+  }
+  sset(k, d) {
+    const v = Object.assign({}, d, { t: Date.now() });
+    const raw = JSON.stringify(v);
+    try { window.localStorage.setItem(k, raw); } catch (e) {}
+    try { window.sessionStorage.setItem(k, raw); } catch (e) {}
+    try { window['__' + k] = v; } catch (e) {}
+    try { window.top['__' + k] = v; } catch (e) {}
+    return v;
+  }
+  radio(opts, cur, key, severe) { return opts.map((o) => ({ label: o, on: cur === o, severe: (severe || []).indexOf(o) >= 0, pick: () => this.setState({ [key]: o }), dot: 'flex:none;width:20px;height:20px;border-radius:10px;box-sizing:border-box;border:' + (cur === o ? '6px solid #111A2E' : '1.5px solid #C9CFDA') })); }
+  restr() { const r = this.sget('jg-restrict-v1'); return r && r.on ? r : null; }
+  guard(fn) { return () => { if (this.restr()) { this.setState({ rOpen: true }); return; } fn && fn(); }; }
+  renderVals() {
+    const s = this.state;
+    const r = this.sget('jg-report-v1') || {};
+    const mode = r.mode || 'user';
+    const target = r.target || (this.sget('jg-userprof-v1') || {}).nick || '응원가장인';
+    const U = ['티켓 사기, 부당한 금전 요구', '노쇼, 무단 불참', '허위 프로필', '욕설, 비방, 불쾌한 언행', '성희롱, 부적절한 만남 요구', '개인정보 요구, 무단 유포', '기타'];
+    const C = ['선정적 사진, 음란물', '스팸, 홍보, 도배', '타팀 비방', '암표 거래', '개인정보 노출', '욕설, 인신 공격', '혐오, 차별적 표현 사용', '기타'];
+    const isUser = mode === 'user';
+    const opts = isUser ? U : C;
+    const severe = isUser ? ['티켓 사기, 부당한 금전 요구', '성희롱, 부적절한 만남 요구', '개인정보 요구, 무단 유포'] : ['선정적 사진, 음란물', '개인정보 노출'];
+    const needText = s.reason === '기타';
+    const cant = !s.reason || (needText && !s.detail.trim());
+    const back = (r.from || 'UserProfile') + '.dc.html';
+    return {
+      backHref: back, notDone: !s.done, isDone: s.done, isUser, isContent: !isUser, target, excerpt: r.excerpt || '',
+      kindLabel: mode === 'comment' ? '신고할 댓글' : '신고할 게시글 · ' + (r.board || '커뮤니티'),
+      reasons: this.radio(opts, s.reason, 'reason', severe),
+      detailReq: needText ? '(필수)' : '(선택)', detailReqStyle: 'font-size:12px;color:' + (needText ? '#C62828' : '#5B6475'),
+      detail: s.detail, detailLen: s.detail.length, onDetail: (e) => this.setState({ detail: e.target.value.slice(0, 500) }),
+      photoN: s.photos, addPhoto: () => this.setState({ photos: Math.min(4, s.photos + 1) }),
+      photos: Array.from({ length: s.photos }, (_, i) => ({ del: () => this.setState({ photos: s.photos - 1 }) })),
+      block: s.block, toggleBlock: () => this.setState({ block: !s.block }),
+      blockBox: 'flex:none;width:22px;height:22px;margin-top:1px;border-radius:6px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;color:#FFFFFF;' + (s.block ? 'background:#001538;border:none' : 'background:#FFFFFF;border:1.5px solid #C9CFDA;color:transparent'),
+      severeNote: isUser ? '티켓 사기, 성희롱, 개인정보 유포' : '음란물, 불법 촬영물, 개인정보 노출',
+      cant, submitBox: 'width:100%;min-height:52px;border:none;border-radius:12px;font-size:16px;font-weight:700;color:#FFFFFF;background:' + (cant ? '#C9CFDA' : '#C62828'),
+      submit: () => { if (cant) return; if (this.restr()) { this.setState({ rOpen: true }); return; }
+        if (s.block) { const b = (this.sget('jg-blocks-v1') || {}).list; const list = Array.isArray(b) ? b : [{ nick: 'N석빌런', at: '2026.12.10 14:22' }, { nick: '티켓팝니다', at: '2026.11.30 09:10' }];
+          if (!list.some((x) => x.nick === target)) this.sset('jg-blocks-v1', { list: [{ nick: target, at: '2026.12.24 02:10' }].concat(list) }); }
+        this.setState({ done: true }); },
+      blocked: s.block,
+      rOpen: !!this.state.rOpen, rClose: () => this.setState({ rOpen: false }), rText: '동행 무단 불참으로 12/29(화) 15:00까지\n동행 모집·신청, 커뮤니티 작성, 기록 추가가 제한돼요.',
+    };
+  }
+}
+</script>
+</body>
+</html>

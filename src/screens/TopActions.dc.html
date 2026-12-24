@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>상단 알림·채팅</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&amp;display=swap">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}a:hover{color:inherit}
+button{font:inherit;cursor:pointer}
+</style>
+</helmet>
+<div style="position:relative;display:flex;align-items:center;justify-content:flex-end;font-family:'Noto Sans KR',sans-serif;color:#111A2E">
+<button type="button" onClick="{{toggle}}" aria-expanded="{{open}}" aria-label="{{bellAria}}" style="{{bellBtn}}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><sc-if value="{{hasUnread}}" hint-placeholder-val="{{true}}"><span aria-hidden="true" style="position:absolute;top:7px;right:5px;min-width:16px;height:16px;padding:0 4px;box-sizing:border-box;border-radius:8px;background:#D93A0B;color:#FFFFFF;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;border:1.5px solid #FFFFFF">{{unread}}</span></sc-if></button>
+<a href="Chat.dc.html" aria-label="채팅 (안 읽은 대화 2개)" style="position:relative;width:44px;height:44px;display:flex;align-items:center;justify-content:center;color:#111A2E"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><span aria-hidden="true" style="position:absolute;top:7px;right:5px;min-width:16px;height:16px;padding:0 4px;box-sizing:border-box;border-radius:8px;background:#D93A0B;color:#FFFFFF;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;border:1.5px solid #FFFFFF">2</span></a>
+<sc-if value="{{open}}" hint-placeholder-val="{{false}}"><section role="dialog" aria-label="알림" style="position:absolute;top:50px;right:-6px;z-index:90;width:344px;max-height:560px;display:flex;flex-direction:column;background:#FFFFFF;border:1px solid #E2E6EE;border-radius:18px;box-shadow:0 16px 40px rgba(17,26,46,0.22);overflow:hidden">
+<span aria-hidden="true" style="position:absolute;top:-7px;right:64px;width:12px;height:12px;background:#FFFFFF;border-left:1px solid #E2E6EE;border-top:1px solid #E2E6EE;transform:rotate(45deg)"></span>
+<div style="flex:none;display:flex;align-items:center;gap:6px;padding:14px 8px 10px 18px;border-bottom:1px solid #EEF0F4"><h2 style="margin:0;font-size:17px;font-weight:900;flex:1">알림 <span style="font-size:14px;color:#D93A0B">{{unreadText}}</span></h2><button type="button" onClick="{{readAll}}" disabled="{{noUnread}}" style="{{readAllBtn}}">모두 읽음</button><button type="button" onClick="{{close}}" aria-label="알림 닫기" style="width:40px;height:40px;border:none;background:none;color:#5B6475;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div role="tablist" style="flex:none;display:flex;gap:6px;padding:10px 14px 4px"><sc-for list="{{filters}}" as="f" hint-placeholder-count="4"><button type="button" role="tab" aria-selected="{{f.on}}" onClick="{{f.pick}}" style="{{f.box}}">{{f.label}}</button></sc-for></div>
+<div style="flex:1;overflow-y:auto;padding:4px 0 6px">
+<sc-for list="{{items}}" as="n" hint-placeholder-count="5"><a href="{{n.href}}" onClick="{{n.read}}" style="{{n.row}}"><span aria-hidden="true" style="{{n.iconBox}}"><sc-if value="{{n.isMate}}" hint-placeholder-val="{{true}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 20v-1a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v1"/><circle cx="9.5" cy="8" r="3.5"/><path d="M21 20v-1a4 4 0 0 0-3-3.9M16 4.3a3.5 3.5 0 0 1 0 6.5"/></svg></sc-if><sc-if value="{{n.isMatch}}" hint-placeholder-val="{{false}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9a2 2 0 0 0 0 6v3h18v-3a2 2 0 0 0 0-6V6H3z"/><path d="M14 6v12" stroke-dasharray="2 2.5"/></svg></sc-if><sc-if value="{{n.isTalk}}" hint-placeholder-val="{{false}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg></sc-if><sc-if value="{{n.isTeam}}" hint-placeholder-val="{{false}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg></sc-if></span><span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:3px"><span style="display:flex;align-items:center;gap:6px"><span style="{{n.kindStyle}}">{{n.kind}}</span><span style="font-size:11px;color:#5B6475">{{n.ago}}</span></span><span style="{{n.textStyle}}">{{n.text}}</span></span><sc-if value="{{n.unread}}" hint-placeholder-val="{{true}}"><span role="img" aria-label="안 읽음" style="flex:none;width:8px;height:8px;margin-top:6px;border-radius:4px;background:#D93A0B"></span></sc-if></a></sc-for>
+<sc-if value="{{empty}}" hint-placeholder-val="{{false}}"><p style="margin:0;padding:36px 16px;text-align:center;font-size:14px;color:#5B6475">이 분류의 알림이 없어요</p></sc-if>
+</div>
+<div style="flex:none;padding:10px 14px 14px;border-top:1px solid #EEF0F4"><a href="#" style="display:flex;align-items:center;justify-content:center;gap:4px;min-height:42px;border-radius:10px;background:#F3F5F8;font-size:13px;font-weight:700;color:#3D4452">알림 설정</a></div>
+</section></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"startOpen":{"editor":"boolean","default":false},"$preview":{"width":360,"height":620}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { open: !!props.startOpen, filter: 'all', tick: 0 }; }
+  sget(k) {
+    const c = [];
+    try { if (window.top && window.top['__' + k]) c.push(window.top['__' + k]); } catch (e) {}
+    try { if (window['__' + k]) c.push(window['__' + k]); } catch (e) {}
+    try { c.push(JSON.parse(window.localStorage.getItem(k) || 'null')); } catch (e) {}
+    try { c.push(JSON.parse(window.sessionStorage.getItem(k) || 'null')); } catch (e) {}
+    let b = null;
+    c.forEach((v) => { if (v && typeof v === 'object' && (!b || (v.t || 0) > (b.t || 0))) b = v; });
+    return b;
+  }
+  sset(k, d) {
+    const v = Object.assign({}, d, { t: Date.now() });
+    const raw = JSON.stringify(v);
+    try { window.localStorage.setItem(k, raw); } catch (e) {}
+    try { window.sessionStorage.setItem(k, raw); } catch (e) {}
+    try { window['__' + k] = v; } catch (e) {}
+    try { window.top['__' + k] = v; } catch (e) {}
+    return v;
+  }
+  readIds() { const v = this.sget('jg-noti-v1'); return (v && Array.isArray(v.read)) ? v.read : []; }
+  markRead(ids) { const r = this.readIds(); ids.forEach((id) => { if (r.indexOf(id) < 0) r.push(id); }); this.sset('jg-noti-v1', { read: r }); this.setState({ tick: Date.now() }); }
+  renderVals() {
+    const s = this.state;
+    const ALL = [
+      { id: 'n0', type: 'mate', kind: '동행 평가', ago: '방금', text: '12/14 "문수 원정 같이 가요" 동행은 어땠나요? 함께한 멤버를 평가해 주세요. (마감 D-6)', href: 'MateReview.dc.html' },
+      { id: 'n0b', type: 'mate', kind: '동행', ago: '20분 전', text: '북측광장님이 "N석 응원석에서 같이 응원하실 분!" 동행에서 나갔어요. (사유: 일정 변경)', href: 'MyMates.dc.html' },
+      { id: 'n1', type: 'mate', kind: '동행', ago: '5분 전', text: '서포터즈초보님이 "N석 응원석에서 같이 응원하실 분!" 동행에 참여를 신청했어요.', href: 'MyMates.dc.html' },
+      { id: 'n2', type: 'mate', kind: '동행', ago: '1시간 전', text: '"테이블석에서 치킨 먹으며 봐요" 동행 참여가 확정됐어요. 채팅방에서 인사해 보세요.', href: 'Chat.dc.html' },
+      { id: 'n3', type: 'match', kind: '예매', ago: '3시간 전', text: '서울 vs 울산 (3/1) 일반 예매가 내일 오전 10시에 열려요.', href: 'Match.dc.html' },
+      { id: 'n4', type: 'team', kind: '마이팀', ago: '어제', text: '마이팀 공지: 2027 시즌권 판매 일정이 올라왔어요.', href: 'Home.dc.html' },
+      { id: 'n5', type: 'talk', kind: '커뮤니티', ago: '2일 전', text: '내 직관후기에 댓글 3개가 달렸어요.', href: 'Community.dc.html' },
+      { id: 'n5b', type: 'team', kind: '운영', ago: '2일 전', text: '[문의 답변] "동행 신청 알림이 늦게 와요" 문의에 답변이 등록됐어요.', href: 'Support.dc.html' },
+      { id: 'n6', type: 'mate', kind: '동행', ago: '3일 전', text: '찜한 동행 "처음 직관이라 같이 가주실 분 구해요"가 마감 1자리 남았어요.', href: 'MateDetail.dc.html' },
+    ];
+    const C = { mate: ['#1D4ED8', '#E7EEFF'], match: ['#9A5B00', '#FFF1D6'], team: ['#001538', '#E6EBF4'], talk: ['#6D28D9', '#F0E8FF'] };
+    const read = this.readIds();
+    const unread = ALL.filter((n) => read.indexOf(n.id) < 0).length;
+    const F = [{ id: 'all', label: '전체' }, { id: 'mate', label: '동행' }, { id: 'match', label: '경기·예매' }, { id: 'etc', label: '기타' }];
+    const pass = (n) => s.filter === 'all' || (s.filter === 'etc' ? (n.type === 'team' || n.type === 'talk') : n.type === s.filter);
+    const list = ALL.filter(pass);
+    return {
+      open: s.open, toggle: () => this.setState({ open: !s.open }), close: () => this.setState({ open: false }),
+      hasUnread: unread > 0, unread: unread > 9 ? '9+' : '' + unread, unreadText: unread ? unread + '개 안 읽음' : '',
+      noUnread: unread === 0, bellAria: '알림' + (unread ? ' (안 읽은 알림 ' + unread + '개)' : ''),
+      bellBtn: 'position:relative;width:44px;height:44px;border:none;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#111A2E;background:' + (s.open ? '#EEF1F6' : 'transparent'),
+      readAll: () => this.markRead(ALL.map((n) => n.id)),
+      readAllBtn: 'min-height:36px;padding:0 8px;border:none;background:none;font-size:13px;font-weight:700;color:' + (unread ? '#1D4ED8' : '#A8B0BE'),
+      filters: F.map((f) => ({ ...f, on: s.filter === f.id, pick: () => this.setState({ filter: f.id }),
+        box: 'min-height:32px;padding:0 12px;border-radius:999px;font-size:12px;font-weight:700;border:1px solid ' + (s.filter === f.id ? '#001538' : '#E2E6EE') + ';background:' + (s.filter === f.id ? '#001538' : '#FFFFFF') + ';color:' + (s.filter === f.id ? '#FFFFFF' : '#3D4452') })),
+      empty: list.length === 0,
+      items: list.map((n) => { const un = read.indexOf(n.id) < 0; const c = C[n.type];
+        return { ...n, unread: un, isMate: n.type === 'mate', isMatch: n.type === 'match', isTalk: n.type === 'talk', isTeam: n.type === 'team',
+          read: () => this.markRead([n.id]),
+          row: 'display:flex;align-items:flex-start;gap:10px;padding:12px 16px;background:' + (un ? '#F5F8FF' : '#FFFFFF'),
+          iconBox: 'flex:none;width:36px;height:36px;border-radius:12px;display:flex;align-items:center;justify-content:center;color:' + c[0] + ';background:' + c[1],
+          kindStyle: 'font-size:11px;font-weight:700;color:' + c[0],
+          textStyle: 'font-size:13px;line-height:1.5;word-break:keep-all;color:' + (un ? '#111A2E' : '#5B6475') + ';font-weight:' + (un ? '500' : '400') }; }),
+    };
+  }
+}
+</script>
+</body>
+</html>

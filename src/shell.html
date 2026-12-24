@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#FFFFFF">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="직관갈래">
+<title>직관갈래</title>
+<meta name="claude:search" content="직관갈래: a mobile app for Korean football fans to find companions for match-day stadium visits. Tabs for match schedule, companion posts, my team, community and profile, plus chat, notifications and a help chatbot. Navy and white mobile UI built from a clickable prototype.">
+<!--PWA_HEAD-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
+<style>
+html,body{margin:0;height:100%;background:#E9ECF2;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;overscroll-behavior:none}
+#frame{position:fixed;inset:0;display:flex;justify-content:center}
+#app{position:relative;width:100%;max-width:480px;height:100%;background:#FFFFFF;overflow:hidden;
+  padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom);box-sizing:border-box;
+  font-family:'Noto Sans KR',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo',sans-serif}
+@media (min-width:520px){#app{box-shadow:0 0 0 1px #DADFE8,0 12px 40px rgba(0,21,56,.12)}}
+</style>
+<style id="screen-css"></style>
+</head>
+<body>
+<div id="frame"><div id="app"></div></div>
+<script>/*PREACT*/</script>
+<script>/*RUNTIME*/</script>
+<script>window.__SCREENS__ = /*SCREENS*/;</script>
+<script>
+DCApp.start(window.__SCREENS__, { entry: 'Main' });
+<!--PWA_REGISTER-->
+</script>
+</body>
+</html>

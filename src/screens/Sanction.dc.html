@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>제재 안내 팝업</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&amp;display=swap">
+<style>
+body{margin:0;overflow:hidden}
+*{scrollbar-width:none}*::-webkit-scrollbar{display:none}
+main{overflow-x:hidden}
+a{color:inherit;text-decoration:none}a:hover{color:inherit}
+button{font:inherit;cursor:pointer}
+input{font:inherit}
+</style>
+</helmet>
+<div style="width:390px;height:844px;box-sizing:border-box;display:flex;flex-direction:column;background:#F3F5F8;font-family:'Noto Sans KR',sans-serif;color:#111A2E;overflow:hidden;position:relative">
+<div style="position:absolute;inset:0;background:linear-gradient(180deg,#F3F5F8,#E6EAF1)"></div><div style="position:relative;z-index:5;flex:none;padding:14px 16px;display:flex;flex-direction:column;gap:10px;background:#FFFFFF;border-bottom:1px solid #E2E6EE"><span style="font-size:12px;font-weight:700;color:#5B6475">시연용 · 앱 진입 시 뜨는 제재 안내 팝업</span><div role="tablist" style="display:flex;background:#E6E9F0;border-radius:12px;padding:4px;gap:4px"><sc-for list="{{kinds}}" as="k" hint-placeholder-count="3"><button type="button" role="tab" aria-selected="{{k.on}}" onClick="{{k.pick}}" style="{{k.box}}">{{k.label}}</button></sc-for></div><button type="button" role="switch" aria-checked="{{rOn}}" onClick="{{toggleR}}" style="display:flex;align-items:center;gap:10px;min-height:44px;border:none;background:none;padding:0;text-align:left;color:#111A2E"><span style="flex:1;display:flex;flex-direction:column"><b style="font-size:14px">이용 제한 상태로 앱 체험하기</b><span style="font-size:12px;color:#5B6475">켜면 동행·커뮤니티·기록 화면에서 작성이 막혀요</span></span><span style="{{rTrack}}"><span style="{{rKnob}}"></span></span></button></div><div style="{{dimBox}}"><sc-if value="{{isWarn}}" hint-placeholder-val="{{false}}"><div role="alertdialog" aria-modal="true" aria-label="경고 안내" style="width:100%;background:#FFFFFF;border-radius:28px;padding:28px 20px 20px;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center"><span style="width:76px;height:76px;border-radius:38px;background:#FFF1D6;color:#C27A00;display:flex;align-items:center;justify-content:center"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17v.01"/></svg></span><b style="font-size:22px">경고 안내</b><span style="font-size:15px;line-height:1.55;color:#5B6475;white-space:pre-line">운영정책 위반이 확인되어
+경고 1회가 부여되었어요.</span><div style="align-self:stretch;background:#F0F2F6;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:14px"><div style="display:flex;justify-content:space-between;gap:12px;font-size:15px"><span style="color:#5B6475">위반 사유</span><b style="text-align:right">동행 지각·연락 두절</b></div><div style="display:flex;justify-content:space-between;gap:12px;font-size:15px"><span style="color:#5B6475">누적 경고</span><b style="text-align:right">1회</b></div><div style="display:flex;justify-content:space-between;gap:12px;font-size:15px"><span style="color:#5B6475">소멸 예정</span><b style="text-align:right">2027.05.01</b></div></div><span style="font-size:13px;line-height:1.55;color:#5B6475;white-space:pre-line">경고가 2회 쌓이면 7일 동안 이용이 제한돼요.
+앞으로 운영정책을 꼭 지켜 주세요.</span><div style="align-self:stretch;display:flex;gap:10px;margin-top:4px"><a href="Restrict.dc.html" onClick="{{goAppeal}}" style="flex:1;display:flex;align-items:center;justify-content:center;min-height:56px;border-radius:16px;font-size:16px;font-weight:700;background:#E8EBF2;color:#3D4452">이의 신청</a><button type="button" onClick="{{close}}" style="flex:1;display:flex;align-items:center;justify-content:center;min-height:56px;border-radius:16px;font-size:16px;font-weight:700;border:none;background:#14295A;color:#FFFFFF">확인</button></div></div></sc-if><sc-if value="{{isRestrict}}" hint-placeholder-val="{{false}}"><div role="alertdialog" aria-modal="true" aria-label="서비스 이용 제한 안내" style="width:100%;background:#FFFFFF;border-radius:28px;padding:28px 20px 20px;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center"><span style="width:76px;height:76px;border-radius:38px;background:#FBE3E3;color:#C62828;display:flex;align-items:center;justify-content:center"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z"/><path d="M12 8v5M12 16.5v.01"/></svg></span><b style="font-size:22px">서비스 이용 제한 안내</b><span style="font-size:15px;line-height:1.55;color:#5B6475;white-space:pre-line">운영정책 위반으로 일부 서비스 이용이 제한되었어요.</span><div style="align-self:stretch;background:#F0F2F6;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:14px"><div style="display:flex;justify-content:space-between;gap:12px;font-size:15px"><span style="color:#5B6475">제재 사유</span><b style="text-align:right">동행 무단 불참</b></div><div style="display:flex;justify-content:space-between;gap:12px;font-size:15px"><span style="color:#5B6475">제한 기능</span><b style="text-align:right">동행·커뮤니티 작성 등</b></div><div style="display:flex;justify-content:space-between;gap:12px;font-size:15px"><span style="color:#5B6475">제재 기간</span><b style="text-align:right">7일</b></div><div style="display:flex;justify-content:space-between;gap:12px;font-size:15px"><span style="color:#5B6475">해제 일시</span><b style="text-align:right">12/29 15:00</b></div></div><span style="font-size:13px;line-height:1.55;color:#5B6475;white-space:pre-line">경기 일정·직관 기록 보기는 계속 이용할 수 있어요.
+부당한 제재라면 7일 안에 이의를 신청할 수 있어요.
+사실과 다른 소명은 더 큰 제재로 이어질 수 있어요.</span><div style="align-self:stretch;display:flex;gap:10px;margin-top:4px"><a href="Restrict.dc.html" onClick="{{goAppeal}}" style="flex:1;display:flex;align-items:center;justify-content:center;min-height:56px;border-radius:16px;font-size:16px;font-weight:700;background:#E8EBF2;color:#3D4452">이의 신청</a><button type="button" onClick="{{close}}" style="flex:1;display:flex;align-items:center;justify-content:center;min-height:56px;border-radius:16px;font-size:16px;font-weight:700;border:none;background:#14295A;color:#FFFFFF">확인</button></div></div></sc-if><sc-if value="{{isBan}}" hint-placeholder-val="{{false}}"><div role="alertdialog" aria-modal="true" aria-label="계정이 영구 정지되었어요" style="width:100%;background:#FFFFFF;border-radius:28px;padding:28px 20px 20px;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center"><span style="width:76px;height:76px;border-radius:38px;background:#2B2F3A;color:#FFFFFF;display:flex;align-items:center;justify-content:center"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg></span><b style="font-size:22px">계정이 영구 정지되었어요</b><span style="font-size:15px;line-height:1.55;color:#5B6475;white-space:pre-line">중대한 운영정책 위반이 확인되어
+서비스를 더 이상 이용할 수 없어요.</span><div style="align-self:stretch;background:#F0F2F6;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:14px"><div style="display:flex;justify-content:space-between;gap:12px;font-size:15px"><span style="color:#5B6475">정지 사유</span><b style="text-align:right">티켓 사기</b></div><div style="display:flex;justify-content:space-between;gap:12px;font-size:15px"><span style="color:#5B6475">정지 일시</span><b style="text-align:right">2026.12.22 15:00</b></div></div><span style="font-size:13px;line-height:1.55;color:#5B6475;white-space:pre-line">영구 정지된 계정은 탈퇴 처리되며,
+같은 본인인증 정보로 다시 가입할 수 없어요.
+문의: help@[서비스 이메일]</span><div style="align-self:stretch;display:flex;gap:10px;margin-top:4px"><a href="Main.dc.html" style="flex:1;display:flex;align-items:center;justify-content:center;min-height:56px;border-radius:16px;font-size:16px;font-weight:700;background:#14295A;color:#FFFFFF">확인</a></div></div></sc-if><sc-if value="{{closed}}" hint-placeholder-val="{{false}}"><div style="display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;color:#5B6475;font-size:14px"><span>팝업을 닫았어요.</span><button type="button" onClick="{{reopen}}" style="min-height:44px;padding:0 18px;border-radius:12px;border:none;background:#14295A;color:#FFFFFF;font-size:14px;font-weight:700">다시 보기</button></div></sc-if></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 390, "height": 844}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { kind: 'restrict', closed: false, tick: 0 }; }
+  sget(k) {
+    const c = [];
+    try { if (window.top && window.top['__' + k]) c.push(window.top['__' + k]); } catch (e) {}
+    try { if (window['__' + k]) c.push(window['__' + k]); } catch (e) {}
+    try { c.push(JSON.parse(window.localStorage.getItem(k) || 'null')); } catch (e) {}
+    try { c.push(JSON.parse(window.sessionStorage.getItem(k) || 'null')); } catch (e) {}
+    let b = null;
+    c.forEach((v) => { if (v && typeof v === 'object' && (!b || (v.t || 0) > (b.t || 0))) b = v; });
+    return b;
+  }
+  sset(k, d) {
+    const v = Object.assign({}, d, { t: Date.now() });
+    const raw = JSON.stringify(v);
+    try { window.localStorage.setItem(k, raw); } catch (e) {}
+    try { window.sessionStorage.setItem(k, raw); } catch (e) {}
+    try { window['__' + k] = v; } catch (e) {}
+    try { window.top['__' + k] = v; } catch (e) {}
+    return v;
+  }
+  renderVals() {
+    const s = this.state;
+    const rOn = !!((this.sget('jg-restrict-v1') || {}).on);
+    const K = [{ id: 'warn', label: '경고 (1회)' }, { id: 'restrict', label: '이용 제한' }, { id: 'ban', label: '영구 정지' }];
+    return {
+      kinds: K.map((k) => ({ ...k, on: s.kind === k.id, pick: () => this.setState({ kind: k.id, closed: false }),
+        box: 'flex:1;min-height:38px;border:none;border-radius:9px;font-size:13px;font-weight:700;background:' + (s.kind === k.id ? '#FFFFFF' : 'transparent') + ';color:' + (s.kind === k.id ? '#001538' : '#5B6475') })),
+      isWarn: !s.closed && s.kind === 'warn', isRestrict: !s.closed && s.kind === 'restrict', isBan: !s.closed && s.kind === 'ban', closed: s.closed,
+      dimBox: 'position:relative;z-index:4;flex:1;display:flex;align-items:center;justify-content:center;padding:20px;background:' + (s.closed ? 'transparent' : 'rgba(17,26,46,0.55)'),
+      close: () => this.setState({ closed: true }), reopen: () => this.setState({ closed: false }),
+      goAppeal: () => this.sset('jg-restrict-view-v1', { view: 'detail' }),
+      rOn, toggleR: () => { this.sset('jg-restrict-v1', { on: !rOn }); this.setState({ tick: Date.now() }); },
+      rTrack: 'flex:none;width:48px;height:28px;border-radius:14px;padding:3px;box-sizing:border-box;display:flex;transition:background .15s;background:' + (rOn ? '#C62828' : '#C9CFDA') + ';justify-content:' + (rOn ? 'flex-end' : 'flex-start'),
+      rKnob: 'width:22px;height:22px;border-radius:11px;background:#FFFFFF;box-shadow:0 1px 3px rgba(0,0,0,0.25)',
+    };
+  }
+}
+</script>
+</body>
+</html>

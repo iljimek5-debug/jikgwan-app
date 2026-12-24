@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>프로필 만들기</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&amp;display=swap">
+<style>
+body{margin:0;overflow:hidden}
+*{scrollbar-width:none}*::-webkit-scrollbar{display:none}
+main{overflow-x:hidden}
+a{color:inherit;text-decoration:none}a:hover{color:inherit}
+button{font:inherit;cursor:pointer}
+input{font:inherit}
+</style>
+</helmet>
+<div style="width:390px;height:844px;box-sizing:border-box;display:flex;flex-direction:column;background:#F3F5F8;font-family:'Noto Sans KR',sans-serif;color:#111A2E;overflow:hidden">
+<header style="flex:none;display:flex;flex-direction:column;background:#FFFFFF"><div style="height:56px;display:flex;align-items:center;padding:0 16px;gap:4px"><sc-if value="{{s0}}" hint-placeholder-val="{{true}}"><a href="Main.dc.html" aria-label="뒤로" style="width:44px;height:44px;display:flex;align-items:center;justify-content:center;margin-left:-10px"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a></sc-if><sc-if value="{{canBack}}" hint-placeholder-val="{{false}}"><button type="button" onClick="{{back}}" aria-label="이전 단계" style="width:44px;height:44px;display:flex;align-items:center;justify-content:center;margin-left:-10px;border:none;background:none;color:#111A2E"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button></sc-if><h1 style="margin:0;font-size:18px;font-weight:700;flex:1">프로필 만들기</h1><span style="font-size:13px;color:#5B6475">{{stepLabel}}</span></div><div style="height:4px;background:#E6E9F0"><div style="{{bar}}"></div></div></header>
+<main style="flex:1;overflow-y:auto;padding:20px 20px 24px;display:flex;flex-direction:column;gap:20px"><sc-if value="{{s0}}" hint-placeholder-val="{{true}}"><div style="display:flex;flex-direction:column;gap:24px"><div style="display:flex;flex-direction:column;gap:8px;padding-top:8px"><span style="font-size:13px;font-weight:700;color:#001538">기본 정보</span><h2 style="margin:0;font-size:24px;font-weight:900;line-height:1.35;white-space:pre-line">닉네임을 정해주세요</h2><p style="margin:0;font-size:14px;color:#5B6475;line-height:1.6">동행 모집글과 채팅에서 보여지는 이름이에요.</p></div><div style="display:flex;flex-direction:column;gap:8px"><label for="nick" style="font-size:13px;font-weight:700">닉네임</label><input id="nick" value="{{nick}}" onChange="{{onNick}}" placeholder="한글, 영문, 숫자 2~10자" maxlength="10" autocomplete="off" style="{{nickBox}}"><sc-if value="{{nickHasErr}}" hint-placeholder-val="{{false}}"><span style="font-size:13px;font-weight:500;color:#C8102E">{{nickErr}}</span></sc-if><sc-if value="{{nickOk}}" hint-placeholder-val="{{false}}"><span style="font-size:13px;font-weight:500;color:#0F6B5C">사용할 수 있는 닉네임이에요</span></sc-if><ul style="margin:4px 0 0;padding-left:18px;font-size:13px;color:#5B6475;line-height:1.7"><li>한글, 영문, 숫자만 쓸 수 있어요</li><li>띄어쓰기, 특수문자, 자음·모음만 따로 쓰기는 안 돼요</li></ul></div><div style="display:flex;align-items:flex-start;gap:8px;background:#EEF2F8;border-radius:12px;padding:12px 14px;font-size:13px;color:#3D4452;line-height:1.6"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#001538" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:1px"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span>닉네임은 나중에 <b style="color:#111A2E">내 프로필 › 프로필 수정</b>에서 언제든지 바꿀 수 있어요.</span></div></div></sc-if><sc-if value="{{s1}}" hint-placeholder-val="{{false}}"><div style="display:flex;flex-direction:column;gap:24px"><div style="display:flex;flex-direction:column;gap:8px;padding-top:8px"><span style="font-size:13px;font-weight:700;color:#001538">기본 정보</span><h2 style="margin:0;font-size:24px;font-weight:900;line-height:1.35;white-space:pre-line">나이, 성별, MBTI를
+알려주세요</h2><p style="margin:0;font-size:14px;color:#5B6475;line-height:1.6">비슷한 또래와 성향의 동행을 찾는 데 쓰여요.</p></div><div style="display:flex;flex-direction:column;gap:8px"><label for="age" style="font-size:13px;font-weight:700">나이</label><select id="age" value="{{age}}" onChange="{{onAge}}" style="height:52px;border:1px solid #E2E6EE;border-radius:12px;padding:0 14px;font-size:16px;background:#FFFFFF;color:#111A2E"><option value="">나이를 선택해 주세요</option><option value="14">14세</option><option value="15">15세</option><option value="16">16세</option><option value="17">17세</option><option value="18">18세</option><option value="19">19세</option><option value="20">20세</option><option value="21">21세</option><option value="22">22세</option><option value="23">23세</option><option value="24">24세</option><option value="25">25세</option><option value="26">26세</option><option value="27">27세</option><option value="28">28세</option><option value="29">29세</option><option value="30">30세</option><option value="31">31세</option><option value="32">32세</option><option value="33">33세</option><option value="34">34세</option><option value="35">35세</option><option value="36">36세</option><option value="37">37세</option><option value="38">38세</option><option value="39">39세</option><option value="40">40세</option><option value="41">41세</option><option value="42">42세</option><option value="43">43세</option><option value="44">44세</option><option value="45">45세</option><option value="46">46세</option><option value="47">47세</option><option value="48">48세</option><option value="49">49세</option><option value="50">50세</option><option value="51">51세</option><option value="52">52세</option><option value="53">53세</option><option value="54">54세</option><option value="55">55세</option><option value="56">56세</option><option value="57">57세</option><option value="58">58세</option><option value="59">59세</option><option value="60">60세</option><option value="61">61세</option><option value="62">62세</option><option value="63">63세</option><option value="64">64세</option><option value="65">65세</option><option value="66">66세</option><option value="67">67세</option><option value="68">68세</option><option value="69">69세</option><option value="70">70세</option><option value="71">71세</option><option value="72">72세</option><option value="73">73세</option><option value="74">74세</option><option value="75">75세</option><option value="76">76세</option><option value="77">77세</option><option value="78">78세</option><option value="79">79세</option><option value="80">80세</option><option value="81">81세</option><option value="82">82세</option><option value="83">83세</option><option value="84">84세</option><option value="85">85세</option><option value="86">86세</option><option value="87">87세</option><option value="88">88세</option><option value="89">89세</option><option value="90">90세</option><option value="91">91세</option><option value="92">92세</option><option value="93">93세</option><option value="94">94세</option><option value="95">95세</option><option value="96">96세</option><option value="97">97세</option><option value="98">98세</option><option value="99">99세</option></select><sc-if value="{{ageHasErr}}" hint-placeholder-val="{{false}}"><span style="font-size:13px;color:#C8102E">{{ageErr}}</span></sc-if></div><div style="display:flex;flex-direction:column;gap:8px"><span style="font-size:13px;font-weight:700">성별</span><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><sc-for list="{{genders}}" as="g" hint-placeholder-count="2"><button type="button" onClick="{{g.pick}}" aria-pressed="{{g.on}}" style="{{g.box}}">{{g.label}}</button></sc-for></div></div><div style="display:flex;flex-direction:column;gap:8px"><label for="mbti" style="font-size:13px;font-weight:700">MBTI <span style="font-weight:400;color:#5B6475">· 선택</span></label><select id="mbti" value="{{mbti}}" onChange="{{onMbti}}" style="height:52px;border:1px solid #E2E6EE;border-radius:12px;padding:0 14px;font-size:16px;background:#FFFFFF;color:#111A2E"><option value="">선택 안 함</option><option value="ISTJ">ISTJ</option><option value="ISFJ">ISFJ</option><option value="INFJ">INFJ</option><option value="INTJ">INTJ</option><option value="ISTP">ISTP</option><option value="ISFP">ISFP</option><option value="INFP">INFP</option><option value="INTP">INTP</option><option value="ESTP">ESTP</option><option value="ESFP">ESFP</option><option value="ENFP">ENFP</option><option value="ENTP">ENTP</option><option value="ESTJ">ESTJ</option><option value="ESFJ">ESFJ</option><option value="ENFJ">ENFJ</option><option value="ENTJ">ENTJ</option></select></div></div></sc-if><sc-if value="{{s2}}" hint-placeholder-val="{{false}}"><div style="display:flex;flex-direction:column;gap:24px"><div style="display:flex;flex-direction:column;gap:8px;padding-top:8px"><span style="font-size:13px;font-weight:700;color:#001538">기본 정보</span><h2 style="margin:0;font-size:24px;font-weight:900;line-height:1.35;white-space:pre-line">응원하는 팀은 어디인가요?</h2><p style="margin:0;font-size:14px;color:#5B6475;line-height:1.6">고른 팀이 마이팀 홈에 바로 설정돼요.</p></div><span style="font-size:13px;font-weight:700;color:#3D4452">K리그1</span><div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:-12px"><sc-for list="{{teamsK1}}" as="t" hint-placeholder-count="14"><button type="button" onClick="{{t.pick}}" aria-pressed="{{t.on}}" style="{{t.box}}">{{t.label}}</button></sc-for></div><span style="font-size:13px;font-weight:700;color:#3D4452">K리그2</span><div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:-12px"><sc-for list="{{teamsK2}}" as="t" hint-placeholder-count="15"><button type="button" onClick="{{t.pick}}" aria-pressed="{{t.on}}" style="{{t.box}}">{{t.label}}</button></sc-for></div><button type="button" onClick="{{noTeam.pick}}" aria-pressed="{{noTeam.on}}" style="{{noTeam.box}}">아직 좋아하는 팀이 없어요</button><sc-if value="{{teamPicked}}" hint-placeholder-val="{{false}}"><div style="display:flex;flex-direction:column;gap:10px;background:#FFFFFF;border:1px solid #E2E6EE;border-radius:16px;padding:16px"><span style="font-size:15px;font-weight:700">{{team}}을(를) 응원한 지 얼마나 됐나요?</span><div style="display:flex;align-items:center;justify-content:space-between;gap:12px;background:#F3F5F8;border-radius:14px;padding:12px 14px"><button type="button" onClick="{{yrDown}}" disabled="{{yrMin}}" aria-label="1년 줄이기" style="{{yrDownBox}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 12h12"/></svg></button><div style="display:flex;flex-direction:column;align-items:center;gap:2px" aria-live="polite"><b style="font-size:24px;font-weight:900">{{years}}년째</b><span style="font-size:12px;color:#5B6475">{{sinceText}}</span></div><button type="button" onClick="{{yrUp}}" disabled="{{yrMax}}" aria-label="1년 늘리기" style="{{yrUpBox}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 6v12M6 12h12"/></svg></button></div><span style="font-size:12px;color:#5B6475">마이팀 화면에 "{{nickShow}}님이 {{years}}년째 응원 중"으로 보여져요.</span></div></sc-if></div></sc-if><sc-if value="{{s3}}" hint-placeholder-val="{{false}}"><div style="flex:1;min-height:560px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:18px"><span style="width:96px;height:96px;border-radius:32px;background:#001538;color:#FFFFFF;display:flex;align-items:center;justify-content:center"><svg width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8l1 2h2v14H5V6h2z"/><path d="M9 11l2 2 4-4M9 16.5h6"/></svg></span><span style="font-size:13px;font-weight:700;color:#001538;background:#E6EBF4;padding:4px 12px;border-radius:999px">기본 정보 입력 완료</span><h2 style="margin:0;font-size:26px;font-weight:900;line-height:1.4">지금부터<br>직관 유형 테스트를 해볼게요</h2><p style="margin:0;font-size:15px;color:#5B6475;line-height:1.7">4개의 질문에 답하면<br>{{nickShow}}님의 직관 유형과<br>잘 맞는 동행을 알려드려요.</p><div style="display:flex;gap:8px;font-size:13px;color:#3D4452"><span style="background:#FFFFFF;border:1px solid #E2E6EE;padding:6px 12px;border-radius:999px">질문 4개</span><span style="background:#FFFFFF;border:1px solid #E2E6EE;padding:6px 12px;border-radius:999px">약 1분</span></div></div></sc-if><sc-if value="{{isQuiz}}" hint-placeholder-val="{{false}}"><div style="display:flex;flex-direction:column;gap:24px"><div style="display:flex;flex-direction:column;gap:8px;padding-top:8px"><span style="font-size:13px;font-weight:700;color:#001538">직관 유형 테스트 · {{qNum}}/4</span><h2 style="margin:0;font-size:24px;font-weight:900;line-height:1.35;white-space:pre-line">{{qTitle}}</h2></div><div style="display:flex;flex-direction:column;gap:10px"><sc-for list="{{qOpts}}" as="o" hint-placeholder-count="3"><button type="button" onClick="{{o.pick}}" aria-pressed="{{o.on}}" style="{{o.box}}"><span>{{o.label}}</span><sc-if value="{{o.on}}" hint-placeholder-val="{{false}}"><span style="color:#001538;display:flex"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></sc-if></button></sc-for></div><p style="margin:0;font-size:13px;color:#5B6475">가장 가까운 답을 고른 뒤 아래 버튼을 눌러주세요.</p></div></sc-if><sc-if value="{{s8}}" hint-placeholder-val="{{false}}"><div style="display:flex;flex-direction:column;gap:16px"><section style="background:#001538;color:#FFFFFF;border-radius:20px;padding:24px 20px;display:flex;flex-direction:column;gap:12px;align-items:flex-start"><span style="font-size:13px;color:#C9D3E6">{{nickShow}}님의 직관 유형은</span><span style="font-size:32px;font-weight:900">{{resultName}}</span><p style="margin:0;font-size:15px;line-height:1.7;color:#E3E9F4">{{resultDesc}}</p></section><section style="background:#FFFFFF;border:1px solid #E2E6EE;border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:8px"><span style="font-size:13px;font-weight:700;color:#3D4452">잘 맞는 동행</span><div style="display:flex;gap:6px;flex-wrap:wrap"><sc-for list="{{matches}}" as="g" hint-placeholder-count="2"><span style="font-size:13px;font-weight:700;background:#E6EBF4;color:#001538;padding:5px 10px;border-radius:999px">{{g}}</span></sc-for></div></section><section style="background:#FFFFFF;border:1px solid #E2E6EE;border-radius:16px;padding:6px 16px"><sc-for list="{{answers}}" as="a" hint-placeholder-count="4"><div style="display:flex;gap:12px;padding:12px 0;border-bottom:1px solid #EEF0F4;font-size:14px"><span style="width:76px;flex:none;color:#5B6475">{{a.k}}</span><span style="font-weight:500">{{a.v}}</span></div></sc-for></section><p style="margin:0;font-size:13px;color:#5B6475;line-height:1.6">직관 유형은 프로필과 동행 모집글에 표시되고, 성향이 맞는 동행을 추천하는 데 쓰여요.</p></div></sc-if></main><div style="flex:none;padding:12px 20px 20px;background:#FFFFFF;border-top:1px solid #E2E6EE"><sc-if value="{{showNext}}" hint-placeholder-val="{{true}}"><button type="button" onClick="{{next}}" disabled="{{nextDisabled}}" style="{{nextBox}}">{{nextLabel}}</button></sc-if><sc-if value="{{s8}}" hint-placeholder-val="{{false}}"><div style="display:flex;gap:8px"><button type="button" onClick="{{retry}}" style="flex:none;border:none;border-radius:12px;min-height:48px;font-size:15px;font-weight:700;padding:0 18px;background:#F3F5F8;color:#3D4452">다시 하기</button><a href="Home.dc.html" style="flex:1;display:flex;align-items:center;justify-content:center;border:none;border-radius:12px;min-height:48px;font-size:15px;font-weight:700;background:#001538;color:#FFFFFF">직관갈래 시작하기</a></div></sc-if></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 390, "height": 844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { step: 0, nick: '', age: '', gender: null, mbti: '', team: null, years: 1, q: [null, null, null, null] };
+  }
+  loadProf() {
+    const c = [];
+    try { if (window.top && window.top.__jgProf) c.push(window.top.__jgProf); } catch (e) {}
+    try { if (window.__jgProf) c.push(window.__jgProf); } catch (e) {}
+    try { c.push(JSON.parse(window.localStorage.getItem('jg-profile-v1') || 'null')); } catch (e) {}
+    try { c.push(JSON.parse(window.sessionStorage.getItem('jg-profile-v1') || 'null')); } catch (e) {}
+    let b = null;
+    c.forEach((v) => { if (v && typeof v === 'object' && (!b || (v.t || 0) > (b.t || 0))) b = v; });
+    return b;
+  }
+  saveProf(patch) {
+    const d = Object.assign({}, this.loadProf() || {}, patch, { t: Date.now() });
+    const raw = JSON.stringify(d);
+    try { window.localStorage.setItem('jg-profile-v1', raw); } catch (e) {}
+    try { window.sessionStorage.setItem('jg-profile-v1', raw); } catch (e) {}
+    try { window.__jgProf = d; } catch (e) {}
+    try { window.top.__jgProf = d; } catch (e) {}
+  }
+  nickCheck(v) {
+    if (!v) return { ok: false, err: '' };
+    if (/\s/.test(v)) return { ok: false, err: '띄어쓰기는 쓸 수 없어요' };
+    if (/[^가-힣ㄱ-ㅎㅏ-ㅣa-zA-Z0-9]/.test(v)) return { ok: false, err: '특수문자는 쓸 수 없어요' };
+    if (/[ㄱ-ㅎㅏ-ㅣ]/.test(v.slice(0, -1))) return { ok: false, err: '자음이나 모음만 따로 쓸 수 없어요' };
+    if (/[ㄱ-ㅎㅏ-ㅣ]/.test(v)) return { ok: false, err: '' };
+    if (v.length < 2) return { ok: false, err: '2자 이상 입력해 주세요' };
+    return { ok: true, err: '' };
+  }
+  renderVals() {
+    const s = this.state;
+    const go = (patch) => this.setState(patch);
+    const K1T = ['서울', '울산', '전북', '포항', '대전', '강원', '광주', '제주', '안양', '인천', '부천', '대구', '수원 삼성', '수원FC'];
+    const K2T = ['서울 이랜드', '부산', '성남', '전남', '경남', '충남 아산', '천안', '김포', '안산', '충북 청주', '화성', '용인', '파주', '김해', '상무'];
+    const Q = [
+      { k: '좌석', t: '경기장에서는 주로\n어느 좌석에서 보나요?', o: ['응원석에서 함께 응원하며 봐요', '일반석에서 편하게 앉아서 봐요', '그때 그때 달라요'] },
+      { k: '경기 날', t: '경기 날, 경기장 말고\n또 들르는 곳이 있나요?', o: ['경기만 보고 바로 돌아와요', '맛집 또는 술집까지 코스로 즐겨요', '그때 그때 달라요'] },
+      { k: '관전 포인트', t: '직관에서\n더 중요한 건 무엇인가요?', o: ['경기장 분위기와 함께 즐기는 재미', '전술, 선수 플레이 같은 축구 그 자체', '둘 다 중요해요'] },
+      { k: '직관 준비', t: '직관 준비는\n어떻게 하나요?', o: ['예매부터 입장 시간, 동선, 좌석 시야까지 미리 계획해요', '즉흥적으로 예매하고 나머지는 분위기 따라 정해요', '그때 그때 달라요'] },
+    ];
+    // 관전 축 = 1번 + 3번 (응원석·분위기 +1, 일반석·축구 -1, 그때그때·둘다 0)
+    // 일정 축 = 2번 + 4번 (코스·즉흥 +1, 바로귀가·계획 -1, 그때그때 0)
+    const TYPES = {
+      '1,1': ['응원단장형', '목청 높여 응원하고, 뒤풀이는 그날 분위기 따라 즉석에서 정하는 분위기 메이커예요.'],
+      '1,0': ['열혈 서포터형', '응원석에서 90분 내내 뜨겁게 응원하고, 경기 후 일정은 상황에 맞추는 진심 서포터예요.'],
+      '1,-1': ['직관 플래너형', '응원 준비부터 입장 시간, 동선까지 빈틈없이 챙기는 직관의 설계자예요.'],
+      '0,1': ['번개 직관형', '끌리면 일단 경기장으로 달려가고, 끝나고도 발길 닿는 대로 즐기는 행동파예요.'],
+      '0,0': ['올라운더형', '응원석도 일반석도, 계획도 즉흥도 OK. 누구와 가도 잘 어울리는 만능형이에요.'],
+      '0,-1': ['직관 피크닉형', '좋은 자리와 먹거리까지 챙겨서 경기장 나들이를 제대로 즐기는 타입이에요.'],
+      '-1,1': ['산책 관람형', '날씨 좋은 날 가볍게 들러 경기와 하루를 함께 즐기는 여유파예요.'],
+      '-1,0': ['조용한 몰입형', '편한 자리에서 경기 흐름에 푹 빠져, 골 순간에만 크게 기뻐하는 타입이에요.'],
+      '-1,-1': ['전술 분석가형', '미리 고른 자리에서 포메이션과 교체 타이밍을 읽으며 보는 타입이에요.'],
+    };
+    const MATCH = { '응원단장형': ['열혈 서포터형', '번개 직관형'], '열혈 서포터형': ['응원단장형', '직관 플래너형'], '직관 플래너형': ['열혈 서포터형', '직관 피크닉형'],
+      '번개 직관형': ['응원단장형', '산책 관람형'], '올라운더형': ['모든 유형과 잘 맞아요'], '직관 피크닉형': ['직관 플래너형', '전술 분석가형'],
+      '산책 관람형': ['번개 직관형', '조용한 몰입형'], '조용한 몰입형': ['산책 관람형', '전술 분석가형'], '전술 분석가형': ['조용한 몰입형', '직관 피크닉형'] };
+    const sc = (a, plus, minus) => (a === plus ? 1 : a === minus ? -1 : 0);
+    const sign = (n) => (n > 0 ? 1 : n < 0 ? -1 : 0);
+    const typeOf = (q) => {
+      const watch = sc(q[0], 0, 1) + sc(q[2], 0, 1);
+      const plan = sc(q[1], 1, 0) + sc(q[3], 1, 0);
+      return TYPES[sign(watch) + ',' + sign(plan)];
+    };
+    const opt = (on) => 'display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:64px;padding:16px 18px;border-radius:16px;font-size:16px;font-weight:700;text-align:left;line-height:1.45;color:#111A2E;background:' + (on ? '#E6EBF4' : '#FFFFFF') + ';border:' + (on ? '2px solid #001538' : '1px solid #E2E6EE');
+    const teamBox = (on) => 'min-height:52px;border-radius:12px;font-size:14px;font-weight:700;color:' + (on ? '#FFFFFF' : '#111A2E') + ';background:' + (on ? '#001538' : '#FFFFFF') + ';border:1px solid ' + (on ? '#001538' : '#E2E6EE');
+
+    const nc = this.nickCheck(s.nick);
+    const ageN = parseInt(s.age, 10);
+    const ageOk = !isNaN(ageN) && ageN >= 14 && ageN <= 99;
+    const ageErr = s.age === '' ? '' : (isNaN(ageN) ? '숫자로 입력해 주세요' : ageN < 14 ? '만 14세 이상부터 가입할 수 있어요' : ageN > 99 ? '나이를 다시 확인해 주세요' : '');
+    const qi = s.step - 4;
+    const isQuiz = qi >= 0 && qi < 4;
+    const cur = isQuiz ? Q[qi] : Q[0];
+    const done = s.q.every((x) => x !== null);
+    const res = done ? typeOf(s.q) : ['', ''];
+    const canNext = isQuiz ? s.q[qi] !== null : [nc.ok, ageOk && s.gender !== null, s.team !== null, true][s.step];
+    const prog = [1, 2, 3, 3, 4, 5, 6, 7, 7][s.step] || 7;
+    const nextLabels = ['다음', '다음', '다음', '테스트 시작하기'];
+    return {
+      s0: s.step === 0, s1: s.step === 1, s2: s.step === 2, s3: s.step === 3, s8: s.step === 8,
+      isQuiz, showNext: s.step <= 7, canBack: s.step > 0,
+      stepLabel: s.step < 3 ? (s.step + 1) + ' / 3' : isQuiz ? (qi + 1) + ' / 4' : '',
+      bar: 'height:4px;background:#001538;transition:width .25s;width:' + Math.round(prog / 7 * 100) + '%',
+      back: () => go({ step: Math.max(0, s.step - 1) }),
+      nick: s.nick, onNick: (e) => go({ nick: e.target.value }),
+      nickErr: nc.err, nickHasErr: !!nc.err, nickOk: nc.ok,
+      nickBox: 'height:52px;border:1px solid ' + (nc.err ? '#C8102E' : nc.ok ? '#0F6B5C' : '#E2E6EE') + ';border-radius:12px;padding:0 14px;font-size:16px;background:#FFFFFF;color:#111A2E',
+      nickShow: s.nick.trim() || '직관러',
+      age: s.age, onAge: (e) => go({ age: e.target.value }), ageErr, ageHasErr: !!ageErr,
+      genders: ['남성', '여성'].map((g) => ({ label: g, on: s.gender === g, box: teamBox(s.gender === g), pick: () => go({ gender: g }) })),
+      mbti: s.mbti, onMbti: (e) => go({ mbti: e.target.value }),
+      teamsK1: K1T.map((t) => ({ label: t, on: s.team === t, box: teamBox(s.team === t), pick: () => go({ team: t }) })),
+      teamsK2: K2T.map((t) => ({ label: t, on: s.team === t, box: teamBox(s.team === t), pick: () => go({ team: t }) })),
+      noTeam: { on: s.team === 'none', pick: () => go({ team: 'none' }), box: teamBox(s.team === 'none') + ';width:100%' },
+      teamPicked: !!s.team && s.team !== 'none', team: s.team || '', years: s.years,
+      sinceText: s.years <= 1 ? '올해부터 응원 시작' : (2026 - s.years + 1) + '년부터 응원',
+      yrMin: s.years <= 1, yrMax: s.years >= 50,
+      yrDownBox: 'flex:none;width:44px;height:44px;border-radius:22px;border:1px solid #E2E6EE;background:#FFFFFF;display:flex;align-items:center;justify-content:center;color:' + (s.years <= 1 ? '#C9CFDA' : '#111A2E'),
+      yrUpBox: 'flex:none;width:44px;height:44px;border-radius:22px;border:1px solid #E2E6EE;background:#FFFFFF;display:flex;align-items:center;justify-content:center;color:' + (s.years >= 50 ? '#C9CFDA' : '#111A2E'),
+      yrDown: () => { if (s.years > 1) go({ years: s.years - 1 }); }, yrUp: () => { if (s.years < 50) go({ years: s.years + 1 }); },
+      qNum: qi + 1, qTitle: cur.t,
+      qOpts: cur.o.map((t, i) => ({ label: t, on: isQuiz && s.q[qi] === i, box: opt(isQuiz && s.q[qi] === i),
+        pick: () => { const q = s.q.slice(); q[qi] = i; go({ q }); } })),
+      next: () => {
+        if (!canNext) return;
+        if (s.step === 2) this.saveProf({ nick: s.nick.trim(), age: ageN, gender: s.gender, mbti: s.mbti, team: s.team, years: s.years });
+        if (qi === 3) this.saveProf({ nick: s.nick.trim(), age: ageN, gender: s.gender, mbti: s.mbti, team: s.team, years: s.years, type: typeOf(s.q)[0] });
+        go({ step: s.step + 1 });
+      },
+      nextDisabled: !canNext,
+      nextLabel: isQuiz ? (qi === 3 ? '결과 보기' : '다음') : (nextLabels[s.step] || '다음'),
+      nextBox: 'width:100%;border:none;border-radius:12px;min-height:52px;font-size:15px;font-weight:700;background:' + (canNext ? '#001538' : '#C9CFDA') + ';color:#FFFFFF;cursor:' + (canNext ? 'pointer' : 'default'),
+      resultName: res[0], resultDesc: res[1], matches: MATCH[res[0]] || [],
+      answers: Q.map((x, i) => ({ k: x.k, v: s.q[i] === null ? '-' : x.o[s.q[i]] })),
+      retry: () => go({ step: 4, q: [null, null, null, null] }),
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>직관 히스토리</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&amp;display=swap">
+<style>
+body{margin:0;overflow:hidden}
+*{scrollbar-width:none}*::-webkit-scrollbar{display:none}
+main{overflow-x:hidden}main>*{flex-shrink:0}
+a{color:inherit;text-decoration:none}a:hover{color:inherit}
+button{font:inherit;cursor:pointer}
+</style>
+</helmet>
+<div style="width:390px;height:844px;box-sizing:border-box;display:flex;flex-direction:column;background:#F3F5F8;font-family:'Noto Sans KR',sans-serif;color:#111A2E;overflow:hidden;position:relative">
+<header style="flex:none;background:#FFFFFF;border-bottom:1px solid #E2E6EE;padding:0 16px 12px;display:flex;flex-direction:column;gap:8px"><div style="height:56px;display:flex;align-items:center;gap:4px"><a href="Record.dc.html" aria-label="뒤로" style="width:44px;height:44px;display:flex;align-items:center;justify-content:center;margin-left:-10px;color:#111A2E"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a><h1 style="margin:0;font-size:18px;font-weight:700;flex:1">직관 히스토리</h1></div><div role="tablist" style="display:flex;background:#E6E9F0;border-radius:12px;padding:4px;gap:4px"><sc-for list="{{tabs}}" as="t" hint-placeholder-count="3"><button type="button" role="tab" aria-selected="{{t.on}}" onClick="{{t.pick}}" style="{{t.box}}">{{t.label}}</button></sc-for></div></header>
+<main style="flex:1;overflow-y:auto;padding:16px 16px 32px;display:flex;flex-direction:column;gap:14px">
+<span style="font-size:13px;color:#5B6475">{{countText}}</span><sc-for list="{{groups}}" as="g" hint-placeholder-count="2"><section style="display:flex;flex-direction:column;gap:8px"><h2 style="margin:0;font-size:15px;font-weight:900">{{g.label}}</h2><div style="background:#FFFFFF;border:1px solid #E2E6EE;border-radius:16px;padding:0 16px;overflow:hidden"><div style="margin-top:-1px;display:flex;flex-direction:column"><sc-for list="{{g.rows}}" as="h" hint-placeholder-count="3"><a href="RecordDetail.dc.html" onClick="{{h.open}}" style="display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid #EEF0F4;color:#111A2E;text-decoration:none"><span aria-hidden="true" style="{{h.thumb}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg><sc-if value="{{h.more}}" hint-placeholder-val="{{false}}"><span style="position:absolute;right:4px;bottom:4px;font-size:10px;font-weight:700;padding:1px 5px;border-radius:6px;background:rgba(17,26,46,0.7);color:#FFFFFF">{{h.moreN}}</span></sc-if></span><span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:4px"><span style="font-size:12px;color:#5B6475">{{h.date}}</span><span style="display:flex;align-items:baseline;gap:6px;min-width:0"><span style="flex:none;font-size:12px;font-weight:700;color:#1F4FB8">{{h.comp}}</span><span style="font-size:14px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{h.match}}</span></span><span style="font-size:12px;color:#5B6475;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{h.meta}}</span></span><span style="{{h.chip}}">{{h.tag}}</span></a></sc-for></div></div></section></sc-for><sc-if value="{{empty}}" hint-placeholder-val="{{false}}"><div style="background:#FFFFFF;border:1px dashed #C9CFDA;border-radius:16px;padding:32px 16px;text-align:center;font-size:14px;color:#5B6475">아직 남긴 직관 기록이 없어요.</div></sc-if>
+</main>
+<nav aria-label="하단 메뉴" style="flex:none;height:72px;display:flex;align-items:stretch;background:#FFFFFF;border-top:1px solid #E2E6EE;padding:0 4px 8px"><a href="Match.dc.html" style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#5B6475;font-size:11px;font-weight:500"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>경기</span></a><a href="Mates.dc.html" style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#5B6475;font-size:11px;font-weight:500"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 20v-1a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v1"/><circle cx="9" cy="8" r="3.5"/><path d="M22 20v-1a4 4 0 0 0-3-3.9M16 4.2a3.5 3.5 0 0 1 0 6.6"/></svg><span>동행</span></a><a href="Home.dc.html" style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:2px;color:#5B6475;font-size:11px;font-weight:700"><span style="width:52px;height:52px;margin-top:-16px;border-radius:26px;background:#2B3550;color:#FFFFFF;display:flex;align-items:center;justify-content:center;border:4px solid #FFFFFF"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5l4 2.9-1.5 4.6h-5L8 10.4z"/><path d="M12 3v4.5M16 10.4l4.3-1.4M14.5 15l2.6 3.6M9.5 15l-2.6 3.6M8 10.4L3.7 9"/></svg></span>마이팀</a><a href="Community.dc.html" style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#5B6475;font-size:11px;font-weight:500"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg><span>커뮤니티</span></a><a href="My.dc.html" style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#001538;font-size:11px;font-weight:700"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></svg><span>내 프로필</span></a></nav>
+
+<div style="position:absolute;right:16px;bottom:88px;z-index:40"><dc-import name="Bot" hint-size="56px,56px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 390, "height": 844}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); const u = this.sget('jg-reclist-v1'); this.state = { tab: (u && u.tab) || 'all' }; }
+  sget(k) {
+    const c = [];
+    try { if (window.top && window.top['__' + k]) c.push(window.top['__' + k]); } catch (e) {}
+    try { if (window['__' + k]) c.push(window['__' + k]); } catch (e) {}
+    try { c.push(JSON.parse(window.localStorage.getItem(k) || 'null')); } catch (e) {}
+    try { c.push(JSON.parse(window.sessionStorage.getItem(k) || 'null')); } catch (e) {}
+    let b = null;
+    c.forEach((v) => { if (v && typeof v === 'object' && (!b || (v.t || 0) > (b.t || 0))) b = v; });
+    return b;
+  }
+  sset(k, d) {
+    const v = Object.assign({}, d, { t: Date.now() });
+    const raw = JSON.stringify(v);
+    try { window.localStorage.setItem(k, raw); } catch (e) {}
+    try { window.sessionStorage.setItem(k, raw); } catch (e) {}
+    try { window['__' + k] = v; } catch (e) {}
+    try { window.top['__' + k] = v; } catch (e) {}
+    return v;
+  }
+  // ---- 직관 기록 공통 데이터 (직관 기록 · 전체 기록 · 기록 상세에서 같이 씀) ----
+  angerLv(a) {
+    const L = [[20, '매우 좋음', '#1B7F3B', '#1B7F3B', '#E3F4E8'], [40, '좋음', '#4CAF50', '#2E7D32', '#EAF6EA'], [60, '보통', '#E6B400', '#9A7400', '#FFF6D6'], [80, '화남', '#F08A24', '#C25E00', '#FFEEDD'], [100, '매우 화남', '#D93025', '#C0261C', '#FFE4E1']];
+    const x = L.find((l) => a <= l[0]) || L[4];
+    return { label: x[1], bar: x[2], text: x[3], bg: x[4] };
+  }
+  goodsAll() {
+    const BASE = [
+      { id: 'g1', cat: '유니폼', name: '2026 홈 유니폼', season: '2026시즌', no: '10', mark: '' },
+      { id: 'g2', cat: '유니폼', name: '2026 원정 유니폼', season: '2026시즌', no: '', mark: '' },
+      { id: 'g3', cat: '유니폼', name: '2025 홈 유니폼', season: '2025시즌', no: '7', mark: '' },
+      { id: 'g4', cat: '머플러', name: '구단 머플러', season: '', no: '', mark: '' },
+      { id: 'g5', cat: '머플러', name: '슬로건 타월 머플러', season: '2026시즌', no: '', mark: '' },
+      { id: 'g6', cat: '의류', name: '구단 트레이닝 재킷', season: '2026시즌', no: '', mark: '' },
+      { id: 'g7', cat: '기타', name: '구단 볼캡', season: '', no: '', mark: '' },
+      { id: 'g8', cat: '기타', name: '키링 세트', season: '2026시즌', no: '', mark: '' },
+    ];
+    const NC = { '머플러·타월': '머플러', '모자·의류': '의류', '액세서리': '기타' };
+    return ((this.sget('jg-goods-v1') || {}).list || []).map((g) => ({ ...g, cat: NC[g.cat] || g.cat })).concat(BASE);
+  }
+  catTag(c) {
+    const C = { 유니폼: ['#1F4FB8', '#E7EEFF'], 머플러: ['#C8102E', '#FFE4E4'], 의류: ['#0F6B5C', '#DDF3EE'], 기타: ['#6D28D9', '#F0E8FF'] }[c] || ['#5B6475', '#EDF0F5'];
+    return 'flex:none;align-self:flex-start;font-size:11px;font-weight:700;padding:2px 8px;border-radius:6px;color:' + C[0] + ';background:' + C[1];
+  }
+  recs(MY) {
+    const DOW = ['일', '월', '화', '수', '목', '금', '토'];
+    const fmt = (ts, time) => { const y = Math.floor(ts / 10000), m = Math.floor(ts / 100) % 100, d = ts % 100; return y + '.' + m + '.' + d + ' (' + DOW[new Date(y, m - 1, d).getDay()] + ')' + (time ? ' ' + time : ''); };
+    const HOME = { '서울': '서울월드컵경기장' };
+    const base = [
+      { id: 'b1', mine: true, comp: 'K리그1', round: '38R', home: MY, away: '대구', hs: 2, as: 1, ts: 20261122, time: '14:00', stadium: HOME[MY] || MY + ' 홈구장', result: '승리', anger: 12, withMate: true, photos: 4, cover: 1, goods: ['g1', 'g4'], review: '시즌 마지막 홈경기! 후반 추가시간 결승골에 다 같이 소리 질렀다. 동행분들이랑 끝나고 국밥까지 완벽한 하루.' },
+      { id: 'b2', mine: true, comp: 'K리그1', round: '36R', home: MY, away: '포항', hs: 0, as: 0, ts: 20261108, time: '16:30', stadium: HOME[MY] || MY + ' 홈구장', result: '무승부', anger: 45, withMate: false, photos: 1, cover: 0, goods: ['g4'], review: '슈팅은 많았는데 골이 안 터졌다. 비 와서 우비 필수.' },
+      { id: 'b3', mine: true, comp: 'K리그1', round: '35R', home: '강원', away: MY, hs: 2, as: 0, ts: 20261025, time: '14:00', stadium: '춘천송암스포츠타운', result: '패배', anger: 88, withMate: true, photos: 2, cover: 0, goods: ['g2', 'g7'], review: '원정까지 갔는데 완패… 그래도 원정석 응원 분위기는 최고였다.' },
+      { id: 'b4', mine: true, comp: '코리아컵', round: '4강', home: MY, away: '전북', hs: 3, as: 2, ts: 20261001, time: '19:30', stadium: HOME[MY] || MY + ' 홈구장', result: '승리', anger: 30, withMate: true, photos: 3, cover: 2, goods: ['g1', 'g5', 'g6'], review: '연장까지 간 혈투. 역전승이라 화났다가 웃었다가 정신없었음.' },
+      { id: 'b5', mine: true, comp: 'K리그1', round: '30R', home: '인천', away: MY, hs: 1, as: 1, ts: 20260913, time: '19:00', stadium: '인천축구전용경기장', result: '무승부', anger: 58, withMate: false, photos: 2, cover: 0, goods: [], review: '' },
+      { id: 'n1', mine: false, comp: 'K리그1', round: '38R', home: '울산', away: '전북', hs: 3, as: 2, ts: 20261129, time: '14:00', stadium: '울산문수축구경기장', rating: 5, withMate: true, photos: 3, cover: 0, goods: ['g7'], review: '현대가 더비 직관! 5골 터진 미친 경기.' },
+      { id: 'n2', mine: false, comp: '국가대표', round: 'A매치 친선', home: '대한민국', away: '[상대국 C]', hs: 2, as: 0, ts: 20261114, time: '20:00', stadium: '고양종합운동장', rating: 4.5, withMate: true, photos: 2, cover: 1, goods: ['g6', 'g8'], review: '대표팀 경기는 응원 분위기가 또 다르다. 붉은 물결 최고.' },
+      { id: 'n3', mine: false, comp: 'K리그1', round: '37R', home: '포항', away: '대전', hs: 1, as: 1, ts: 20261107, time: '16:30', stadium: '포항스틸야드', rating: 3.5, withMate: false, photos: 1, cover: 0, goods: [], review: '' },
+      { id: 'n4', mine: false, comp: 'K리그1', round: '34R', home: '인천', away: '제주', hs: 2, as: 0, ts: 20261018, time: '14:00', stadium: '인천축구전용경기장', rating: 4, withMate: true, photos: 2, cover: 0, goods: [], review: '전용구장이라 시야가 정말 좋다.' },
+      { id: 'n5', mine: false, comp: 'K리그2', round: '33R', home: '수원 삼성', away: '부산', hs: 2, as: 2, ts: 20260927, time: '18:30', stadium: '수원월드컵경기장', rating: 4, withMate: false, photos: 1, cover: 0, goods: [], review: '' },
+    ];
+    const added = ((this.sget('jg-records-v1') || {}).list || []).map((r, i) => {
+      const p = String(r.dateShort || '').split('/'); const ts = r.ts || (20260000 + (parseInt(p[0], 10) || 12) * 100 + (parseInt(p[1], 10) || 31));
+      return { id: r.id || 'a' + i, mine: !!r.mine, comp: r.comp || 'K리그', round: r.round || '', home: r.home, away: r.away, hs: null, as: null, ts, time: r.time || '', stadium: r.stadium || '',
+        result: r.result || null, anger: r.anger || 0, rating: r.rating || 0, withMate: !!r.withMate, photos: r.photos || 1, cover: Math.min(r.cover || 0, Math.max((r.photos || 1) - 1, 0)), goods: r.goods || [], review: r.review || '', fresh: true };
+    });
+    return added.concat(base).sort((a, b) => b.ts - a.ts).map((r) => ({ ...r,
+      dateShort: Math.floor(r.ts / 100) % 100 + '/' + r.ts % 100, dateFull: fmt(r.ts, r.time),
+      score: r.hs === null || r.hs === undefined ? r.home + ' vs ' + r.away : r.home + ' ' + r.hs + ' : ' + r.as + ' ' + r.away }));
+  }
+  photoTint(r, i) { const P = ['#DCE1EA', '#D8E6DF', '#E9DFD3', '#DCD9EA', '#E6D9DE', '#D3DDE8']; let h = 0; String(r.id).split('').forEach((c) => { h += c.charCodeAt(0); }); return P[(h + i) % P.length]; }
+  histRow(r, from) {
+    const RC = { 승리: ['승', '#1F4FB8', '#E7EEFF'], 무승부: ['무', '#5B6475', '#EDF0F5'], 패배: ['패', '#C8102E', '#FFE4E4'] };
+    const chip = (c, bg) => 'flex:none;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;color:' + c + ';background:' + bg;
+    const rc = r.mine ? (RC[r.result] || ['-', '#5B6475', '#EDF0F5']) : null;
+    return { id: r.id, date: r.dateShort, comp: r.comp, match: r.score,
+      meta: [r.stadium, r.withMate ? '동행 직관' : '혼자 직관'].filter(Boolean).join(' · '),
+      thumb: 'position:relative;flex:none;width:58px;height:58px;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#6B7487;background:' + this.photoTint(r, r.cover),
+      more: r.photos > 1, moreN: '+' + (r.photos - 1),
+      tag: r.mine ? rc[0] : '★ ' + r.rating, chip: r.mine ? chip(rc[1], rc[2]) : chip('#8A5D00', '#FFF1D6'),
+      open: () => this.sset('jg-recdetail-v1', { id: r.id, from }) };
+  }
+  renderVals() {
+    const s = this.state;
+    const pf = this.sget('jg-profile-v1') || {};
+    const MY = pf.team && pf.team !== 'none' ? pf.team : '서울';
+    const R = this.recs(MY).filter((r) => s.tab === 'all' || (s.tab === 'mine' ? r.mine : !r.mine));
+    const groups = [];
+    R.forEach((r) => { const key = Math.floor(r.ts / 10000) + '년 ' + Math.floor(r.ts / 100) % 100 + '월'; let g = groups.find((x) => x.label === key); if (!g) { g = { label: key, rows: [] }; groups.push(g); } g.rows.push(this.histRow(r, 'RecordList')); });
+    const T = [['all', '전체'], ['mine', '마이팀 직관'], ['neutral', '마이팀 외 직관']];
+    return {
+      tabs: T.map(([id, l]) => ({ label: l, on: s.tab === id, pick: () => { this.sset('jg-reclist-v1', { tab: id }); this.setState({ tab: id }); },
+        box: 'flex:1;min-height:40px;border:none;border-radius:9px;font-size:14px;font-weight:700;background:' + (s.tab === id ? '#FFFFFF' : 'transparent') + ';color:' + (s.tab === id ? '#001538' : '#5B6475') })),
+      groups, empty: R.length === 0, countText: '총 ' + R.length + '경기 · 최근 직관 순',
+    };
+  }
+}
+</script>
+</body>
+</html>

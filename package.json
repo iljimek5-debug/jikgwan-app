@@ -1,0 +1,16 @@
+{
+  "name": "jikgwan-app",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "build": "node build.mjs",
+    "build:single": "node build.mjs --single"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "preact": "^10.29.8"
+  }
+}
